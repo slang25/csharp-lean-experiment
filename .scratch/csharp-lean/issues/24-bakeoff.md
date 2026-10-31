@@ -7,3 +7,13 @@ Blocked by: —
 ## Question
 
 Stu's bar for usefulness (2026-10-31): "catch something that typical unit tests, property tests, or mutation tests otherwise wouldn't find". Being proved strictly correct also counts. Take a realistic pricing/billing module (`prototype/walking-skeleton/bakeoff/Pricing/`) containing correct methods and realistic bugs of different kinds: region bugs, needle bugs, and controls tests should catch easily. An independent agent, not told about the bugs, writes the test suite it would ship: unit tests plus FsCheck and CsCheck property tests. Measure that suite with Stryker and with property tests at heavier iteration counts. Compare with LeanVerify on detection, counterexamples, and proofs of the correct methods.
+
+## Comments
+
+- 2026-10-31, round 1. [Report](https://stu-devbox.mongoose-escalator.ts.net/share/2026-10-31-1927-leanverify-bakeoff-round1.html). The tester's suite is on branch `bakeoff/tests` and copied to `bakeoff/Pricing.Tests/`.
+  - **Result:** the bar is not met. The independent tester's unit tests found all 8 bugs, including the needles `int.MinValue / -1` and exactly £150.
+  - **Property tests:** at 100 iterations they missed both needles; at 10,000 iterations they found them only in some runs.
+  - **Mutation testing:** Stryker killed 19 of 20 body mutants, and the survivor is the fix itself.
+  - **LeanVerify:** flagged 7 of 8, all with confirmed counterexamples, and proved the 3 correct methods.
+  - **LeanVerify's miss:** `SplitThreeWays` breaks its doc comment but not its weaker `Ensures`.
+  - **Lesson:** the bugs sat on boundaries a careful engineer enumerates. Round 2 needs non-boundary triggers (interactions, equalities, decimal 96-bit/28-digit limits) or real corpus code (see **Target corpus: what real C# must v1 verify to be useful?**).
