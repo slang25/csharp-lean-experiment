@@ -22,7 +22,7 @@ sealed partial class Translator
                && m.Parameters.Length > 0 && IsDecimal(m.Parameters[0].Type);
     }
 
-    static string DecLiteral(decimal value)
+    internal static string DecLiteral(decimal value)
     {
         var bits = decimal.GetBits(value);
         var mant = (System.Numerics.BigInteger)(uint)bits[0]

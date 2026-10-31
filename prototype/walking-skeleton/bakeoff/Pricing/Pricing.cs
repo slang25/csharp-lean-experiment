@@ -62,7 +62,7 @@ public static class Pricing
     }
 
     static bool IsNearestPennyHalvesUp(decimal amount, decimal result) =>
-        Math.Round(result, 2) == result && result - amount < 0.005m && amount - result <= 0.005m;
+        Math.Round(result, 2) == result && amount - result < 0.005m && result - amount <= 0.005m;
 
     /// <summary>Delivery charge: £4.99, or free for orders of £150 or more.</summary>
     [LeanVerify]

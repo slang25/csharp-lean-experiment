@@ -126,12 +126,18 @@ foreach (var e in errors)
 
 // Confirm candidate counterexamples by *running* the generated Lean (the faithful model) on them.
 var confirmed = ConfirmCounterexamples(pending.Select(p => (p.Ob, p.Model)).ToList(), outDir, lake);
+// Where the prover gave no usable model, search boundary values (type extremes, constants from the code
+// and contracts ± one step, rounding midpoints), again by running the model. Detection never depends on this.
+var searched = SearchCounterexamples(pending.Select((p, i) => confirmed[i] ? null : p.Ob).ToList(), outDir, lake);
 for (var i = 0; i < pending.Count; i++)
 {
     var (ob, code, text, message, model) = pending[i];
-    Report(ob.CSharpLocation, code, confirmed[i] && model is not null
-        ? $"{text}. Counterexample (confirmed by running the model): {ShowModel(model, ob.Parameters)} [Lean: {ob.LeanName}]"
-        : $"{text}: {message} [Lean: {ob.LeanName}]");
+    if (confirmed[i] && model is not null)
+        Report(ob.CSharpLocation, code, $"{text}. Counterexample (confirmed by running the model): {ShowModel(model, ob.Parameters)} [Lean: {ob.LeanName}]");
+    else if (searched[i] is { } found)
+        Report(ob.CSharpLocation, code, $"{text}. Counterexample (found by boundary search, confirmed by running the model): {found} [Lean: {ob.LeanName}]");
+    else
+        Report(ob.CSharpLocation, code, $"{text}: {message} [Lean: {ob.LeanName}]");
 }
 if (proc.ExitCode != 0 && errors.Count == 0)
     return Fail("LV9003", $"lake build failed without a Lean error (see {logPath})");
@@ -249,6 +255,66 @@ static string? LeanArg(string value, ITypeSymbol type)
         return mant >= System.Numerics.BigInteger.Pow(2, 96) ? null : $"(Dec.lit {(v.Sign < 0 ? "true" : "false")} {mant} {s})";
     }
     return null;
+}
+
+static List<(string Lean, string Show)> Candidates(ITypeSymbol type, IReadOnlyList<decimal> seeds)
+{
+    var list = new List<decimal>();
+    if (type.SpecialType == SpecialType.System_Int32)
+    {
+        list.AddRange([0, 1, -1, 2, -2, int.MinValue, int.MinValue + 1, int.MaxValue, int.MaxValue - 1, 1 << 30, -(1 << 30), (1 << 30) + 1, 46341, 65536]);
+        foreach (var s in seeds.Where(s => s == decimal.Truncate(s)))
+            list.AddRange([s, s - 1, s + 1, -s, s / 2 == decimal.Truncate(s / 2) ? s / 2 : s]);
+        return list.Where(v => v >= int.MinValue && v <= int.MaxValue).Distinct()
+            .Select(v => ($"({(int)v} : Int32)", v == int.MinValue ? "int.MinValue" : v == int.MaxValue ? "int.MaxValue" : ((int)v).ToString())).ToList();
+    }
+    list.AddRange([0m, 1m, -1m, 0.5m, 0.01m, 0.005m, 0.015m, 0.025m, 0.125m, 2.345m, 2.355m, 1.005m, 3m, 10m, 100m,
+        decimal.MaxValue, decimal.MinValue, 0.0000000000000000000000000001m]);
+    foreach (var s in seeds)
+        foreach (var d in new[] { s, s - 0.01m, s + 0.01m, s - 0.005m, s + 0.005m, -s, s + 0.0000000000000000000000000001m })
+            list.Add(d);
+    return list.Distinct().Select(v => (Translator.DecLiteral(v), v.ToString(System.Globalization.CultureInfo.InvariantCulture) + "m")).ToList();
+}
+
+static string?[] SearchCounterexamples(List<Obligation?> items, string outDir, string lake)
+{
+    var result = new string?[items.Count];
+    var sb = new System.Text.StringBuilder("import Defs\nopen LeanVerify\n");
+    var jobs = new List<(int Index, List<List<(string Lean, string Show)>> Cands)>();
+    for (var i = 0; i < items.Count; i++)
+    {
+        var ob = items[i];
+        if (ob?.CheckTemplate is null || ob.Parameters.Count is 0 or > 3) continue;
+        if (ob.Parameters.Any(p => p.Type.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Decimal))) continue;
+        var cands = ob.Parameters.Select(p => Candidates(p.Type, ob.Seeds)).ToList();
+        var k = jobs.Count;
+        for (var j = 0; j < cands.Count; j++)
+        {
+            var t = ob.Parameters[j].Type.SpecialType == SpecialType.System_Int32 ? "Int32" : "Dec";
+            sb.AppendLine($"def cand{k}_{j} : Array {t} := #[{string.Join(", ", cands[j].Select(c => c.Lean))}]");
+        }
+        var loops = string.Concat(Enumerable.Range(0, cands.Count).Select(j => $"{new string(' ', 2 + 2 * j)}for i{j} in [0:cand{k}_{j}.size] do\n"));
+        var lets = string.Join("; ", Enumerable.Range(0, cands.Count).Select(j => $"let x{j} := cand{k}_{j}[i{j}]!"));
+        var ind = new string(' ', 2 + 2 * cands.Count);
+        var check = ob.CheckTemplate.Replace("{ARGS}", string.Join(" ", Enumerable.Range(0, cands.Count).Select(j => $"x{j}")));
+        var idx = string.Join(",", Enumerable.Range(0, cands.Count).Select(j => $"{{i{j}}}"));
+        sb.AppendLine($"#eval Id.run do\n{loops}{ind}{lets}\n{ind}if {check} then return s!\"found {k}:{idx}\"\n  return \"none {k}\"");
+        jobs.Add((i, cands));
+    }
+    if (jobs.Count == 0) return result;
+    File.WriteAllText(Path.Combine(outDir, "Search.lean"), sb.ToString());
+    var psi = new ProcessStartInfo(lake, "env lean Search.lean") { WorkingDirectory = outDir, RedirectStandardOutput = true, RedirectStandardError = true };
+    using var proc = Process.Start(psi)!;
+    var output = proc.StandardOutput.ReadToEnd() + proc.StandardError.ReadToEnd();
+    proc.WaitForExit();
+    foreach (Match m in Regex.Matches(output, "found (?<k>\\d+):(?<idx>[\\d,]+)"))
+    {
+        var (index, cands) = jobs[int.Parse(m.Groups["k"].Value)];
+        var ids = m.Groups["idx"].Value.Split(',').Select(int.Parse).ToList();
+        var ob = items[index]!;
+        result[index] = string.Join(", ", ob.Parameters.Select((p, j) => $"{p.Name} = {cands[j][ids[j]].Show}"));
+    }
+    return result;
 }
 
 static bool[] ConfirmCounterexamples(List<(Obligation Ob, Dictionary<string, string>? Model)> items, string outDir, string lake)

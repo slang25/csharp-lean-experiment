@@ -933,6 +933,17 @@ theorem div_ne (a b : Dec) (e : DecError) (h : Dec.div a b = .error e)
     (hb1 : 10000000000000000000000000000 ≤ b.units ∨ b.units ≤ -10000000000000000000000000000) : False :=
   div_ne_error a b e h ha.2 (mant_ge_of_abs_ge_one b hb hb1)
 
+/-- Division by zero raises DivideByZeroException, never OverflowException. -/
+theorem div_overflow_nonzero (a b : Dec) (h : Dec.div a b = .error .overflow) : b.units ≠ 0 := by
+  intro hu
+  have hm : b.mant = 0 := by
+    have := units_abs b; rw [hu] at this; simp at this
+    rcases Nat.mul_eq_zero.mp (by exact_mod_cast this.symm) with h0 | h0
+    · exact h0
+    · exact absurd h0 (Nat.pos_iff_ne_zero.mp (Nat.pow_pos (by omega)))
+  unfold Dec.div at h; rw [if_pos hm] at h; cases h
+grind_pattern div_overflow_nonzero => Dec.div a b, Except.error DecError.overflow
+
 grind_pattern div_ok => Dec.div a b, Except.ok d
 grind_pattern div_ne => Dec.div a b, Except.error e
 

@@ -23,6 +23,8 @@ sealed record Obligation(string LeanName, ObligationKind Kind, string Descriptio
     /// <summary>A Lean `Bool` term, with `{ARGS}` for the arguments, that is true exactly when the
     /// arguments are a genuine counterexample (precondition holds, and the fault/postcondition failure happens).</summary>
     public string? CheckTemplate { get; init; }
+    /// <summary>Numeric literals from the method, its contracts and the predicate: seeds for counterexample search.</summary>
+    public IReadOnlyList<decimal> Seeds { get; init; } = [];
     public int LeanStartLine { get; set; }
     public int LeanEndLine { get; set; }
 }
@@ -183,7 +185,7 @@ sealed partial class Translator(Compilation compilation)
                 var kind = site.FaultKind == "precondition" ? ObligationKind.Precondition : ObligationKind.Safety;
                 var ob = new Obligation(name, kind, site.Description + via, site.Location)
                 {
-                    LeanStartLine = Line(), Parameters = Params(m),
+                    LeanStartLine = Line(), Parameters = Params(m), Seeds = SeedsOf(m),
                     CheckTemplate = WithPre(mi, $"(match {LeanName(m)} {{ARGS}} with | .error f => decide (f = (⟨.{site.FaultKind}, {site.Id}⟩ : Fault)) | _ => false)"),
                 };
                 sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
@@ -203,7 +205,7 @@ sealed partial class Translator(Compilation compilation)
             var ob = new Obligation(name, ObligationKind.Ensures, $"Postcondition '{pred.Name}' of '{m.Name}'",
                 attr.ApplicationSyntaxReference!.GetSyntax().GetLocation())
             {
-                LeanStartLine = Line(), Parameters = Params(m),
+                LeanStartLine = Line(), Parameters = Params(m), Seeds = SeedsOf(m, pred),
                 CheckTemplate = WithPre(mi, $"(match {LeanName(m)} {{ARGS}} with | .ok r => (match {LeanName(pred)} {{ARGS}} r with | .ok true => false | _ => true) | _ => false)"),
             };
             sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
@@ -264,6 +266,14 @@ sealed partial class Translator(Compilation compilation)
         Reachable(mi, null).Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires");
 
     string Hyp(MethodInfo mi) => ValidityHyps(mi.Symbol) + (mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)");
+    static IReadOnlyList<decimal> SeedsOf(params IMethodSymbol[] methods) =>
+        methods.SelectMany(m => m.DeclaringSyntaxReferences)
+            .SelectMany(r => r.GetSyntax().DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax>())
+            .Select(l => l.Token.Value)
+            .Where(v => v is int or long or decimal)
+            .Select(v => Convert.ToDecimal(v))
+            .Distinct().ToList();
+
     string WithPre(MethodInfo mi, string body) => mi.RequiresDef is null ? body
         : $"(match {LeanName(mi.Symbol)}.requires {{ARGS}} with | .ok true => {body} | _ => false)";
 
