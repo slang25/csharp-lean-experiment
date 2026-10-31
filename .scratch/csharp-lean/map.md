@@ -12,7 +12,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - Skills: consult `domain-modeling` (keep GLOSSARY.md and `docs/adr/` current) on every ticket. Grilling tickets also use `grilling`.
 - **Override of plan-only mode:** prototype tickets may produce real, working code (the walking skeleton and hand-written Lean samples). The full implementation still stays off the map.
 - Tracker: local markdown (this directory). Tickets are in `issues/`. Research findings go on throwaway `research/<slug>` branches.
-- Toolchain on this box: .NET 10 / 11-rc via dotnetup (read `~/.claude/docs/dotnetup.md`). Lean is not installed until **Install Lean (elan) and confirm a hello-world Lake project builds** is resolved.
+- Toolchain on this box: .NET 10 / 11-rc via dotnetup (read `~/.claude/docs/dotnetup.md`). Lean v4.35.0 is installed via elan in `~/.elan`; non-login shells need `export PATH=$HOME/.elan/bin:$PATH`.
 - Settled while charting (2026-10-31). These are the destination's premises:
   - Contracts are written in C#. Automatic discharge is tried first, and companion proofs cover the rest.
   - Faithful semantics by default, with opt-in idealisation that turns its assumptions into proof obligations.
@@ -36,6 +36,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - [What Roslyn analyzers, MSBuild tasks and NuGet packaging allow, including bootstrapping Lean](issues/04-roslyn-msbuild-nuget.md): the analyzer only reports diagnostics; the translator works on `IOperation` and runs in a separate `leanverify` process launched by a `ToolTask`, which rebuilds the Compilation from `CscCommandLineArgs`; errors go out in canonical MSBuild format; two NuGet packages; elan fetches the pinned Lean, which isn't bundled
 - [Modelling .NET strings and collections faithfully in Lean](issues/03-strings-collections.md): `string` = bounded `Array UInt16` (not Lean `String`), `char` = `UInt16`; arrays/spans are bounded `Array` structures with `ImmutableArray` as `Option`; `T?` = `Option` with hand-written lifted operators; enums wrap their underlying integer; reference `==` is rejected
 - [Prior art: Aeneas, Hax, Verus, Dafny, SPARK and any .NET→prover efforts](issues/01-prior-art.md): copy Aeneas (opaque `Result`, `loop.spec` with invariant and measure); unchecked C# overflow wraps rather than erroring; ship our own contract class; differential testing needs proof-hygiene checks alongside it; no source-level C# translator exists, the nearest being LeanCIL (IL-level)
+- [Install Lean (elan) and confirm a hello-world Lake project builds](issues/05-install-lean.md): Lean v4.35.0 via elan is the default here; an `Int32` `clamp` postcondition proves with `grind` or with `simp`+`omega` in about 0.4 s cold; Lake rebuilds by content hash; raw `grind` failures print unreadable `BitVec` goals
 
 ## Not yet specified
 
@@ -48,7 +49,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - How companion proofs opt into Mathlib, and what that costs in CI.
 - Null: nullable reference types and how null is handled.
 - AI-assisted proof search for companion proofs.
-- How Lake handles incremental rebuilds of regenerated `.lean` files, and races when several projects trigger the first toolchain install at once.
+- How Lake handles incremental rebuilds of regenerated `.lean` files at scale (it does rebuild by content hash, so rewriting identical output is free), and races when several projects trigger the first toolchain install at once.
 - The CI story: Lean toolchain caching and build times.
 
 ## Out of scope

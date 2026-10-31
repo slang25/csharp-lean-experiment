@@ -1,7 +1,7 @@
 # Walking skeleton: `Clamp` end to end
 
 Type: prototype
-Status: open
+Status: claimed
 Blocked by: 04, 05
 
 ## Question
