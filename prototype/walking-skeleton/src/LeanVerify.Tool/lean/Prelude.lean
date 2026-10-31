@@ -6,6 +6,10 @@ namespace LeanVerify
 
 inductive FaultKind where
   | overflow | divideByZero | switchNoMatch | precondition
+  /-- An explicit `throw` in the C# (a guard clause): intentional, so no proof obligation. -/
+  | thrown
+  /-- Strict mode only: unchecked arithmetic that silently wrapped (not an exception in C#). -/
+  | wrap
   deriving Repr, DecidableEq, Inhabited
 
 /-- A C# exception (or a violated callee precondition), tagged with the throw site. -/
@@ -50,6 +54,109 @@ namespace I32
   else pure (a % b)
 end I32
 
+namespace I32
+@[inline] def wrapAdd (a b : Int32) (site : Nat) : Result Int32 :=
+  if BitVec.saddOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a + b)
+@[inline] def wrapSub (a b : Int32) (site : Nat) : Result Int32 :=
+  if BitVec.ssubOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a - b)
+@[inline] def wrapMul (a b : Int32) (site : Nat) : Result Int32 :=
+  if BitVec.smulOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a * b)
+@[inline] def checkedNeg (a : Int32) (site : Nat) : Result Int32 :=
+  if a = Int32.minValue then fault .overflow site else pure (-a)
+@[inline] def wrapNeg (a : Int32) (site : Nat) : Result Int32 :=
+  if a = Int32.minValue then fault .wrap site else pure (-a)
+/-- `Math.Abs`: throws OverflowException on int.MinValue. -/
+@[inline] def abs (a : Int32) (site : Nat) : Result Int32 :=
+  if a = Int32.minValue then fault .overflow site else pure (if a < 0 then -a else a)
+@[inline] def ofIntChecked (v : Int) (site : Nat) : Result Int32 :=
+  if -(2 ^ 31) ≤ v ∧ v < 2 ^ 31 then pure (Int32.ofInt v) else fault .overflow site
+@[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result Int32 :=
+  if -(2 ^ 31) ≤ v ∧ v < 2 ^ 31 then pure (Int32.ofInt v) else fault .wrap site
+end I32
+
+namespace I64
+@[inline] def checkedAdd (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.saddOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a + b)
+@[inline] def checkedSub (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.ssubOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a - b)
+@[inline] def checkedMul (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.smulOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a * b)
+@[inline] def wrapAdd (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.saddOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a + b)
+@[inline] def wrapSub (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.ssubOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a - b)
+@[inline] def wrapMul (a b : Int64) (site : Nat) : Result Int64 :=
+  if BitVec.smulOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a * b)
+@[inline] def div (a b : Int64) (site : Nat) : Result Int64 :=
+  if b = 0 then fault .divideByZero site
+  else if a = Int64.minValue ∧ b = -1 then fault .overflow site
+  else pure (a / b)
+@[inline] def rem (a b : Int64) (site : Nat) : Result Int64 :=
+  if b = 0 then fault .divideByZero site
+  else if a = Int64.minValue ∧ b = -1 then fault .overflow site
+  else pure (a % b)
+@[inline] def checkedNeg (a : Int64) (site : Nat) : Result Int64 :=
+  if a = Int64.minValue then fault .overflow site else pure (-a)
+@[inline] def wrapNeg (a : Int64) (site : Nat) : Result Int64 :=
+  if a = Int64.minValue then fault .wrap site else pure (-a)
+/-- `Math.Abs`: throws OverflowException on MinValue. -/
+@[inline] def abs (a : Int64) (site : Nat) : Result Int64 :=
+  if a = Int64.minValue then fault .overflow site else pure (if a < 0 then -a else a)
+/-- Checked narrowing/conversion from the exact integer value. -/
+@[inline] def ofIntChecked (v : Int) (site : Nat) : Result Int64 :=
+  if -(2 ^ 63) ≤ v ∧ v < 2 ^ 63 then pure (Int64.ofInt v) else fault .overflow site
+@[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result Int64 :=
+  if -(2 ^ 63) ≤ v ∧ v < 2 ^ 63 then pure (Int64.ofInt v) else fault .wrap site
+end I64
+
+namespace U32
+@[inline] def checkedAdd (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.uaddOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a + b)
+@[inline] def checkedSub (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.usubOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a - b)
+@[inline] def checkedMul (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.umulOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a * b)
+@[inline] def wrapAdd (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.uaddOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a + b)
+@[inline] def wrapSub (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.usubOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a - b)
+@[inline] def wrapMul (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if BitVec.umulOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a * b)
+@[inline] def div (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if b = 0 then fault .divideByZero site else pure (a / b)
+@[inline] def rem (a b : UInt32) (site : Nat) : Result UInt32 :=
+  if b = 0 then fault .divideByZero site else pure (a % b)
+/-- Checked narrowing/conversion from the exact integer value. -/
+@[inline] def ofIntChecked (v : Int) (site : Nat) : Result UInt32 :=
+  if 0 ≤ v ∧ v < 2 ^ 32 then pure (UInt32.ofInt v) else fault .overflow site
+@[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result UInt32 :=
+  if 0 ≤ v ∧ v < 2 ^ 32 then pure (UInt32.ofInt v) else fault .wrap site
+end U32
+
+namespace U64
+@[inline] def checkedAdd (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.uaddOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a + b)
+@[inline] def checkedSub (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.usubOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a - b)
+@[inline] def checkedMul (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.umulOverflow a.toBitVec b.toBitVec then fault .overflow site else pure (a * b)
+@[inline] def wrapAdd (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.uaddOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a + b)
+@[inline] def wrapSub (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.usubOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a - b)
+@[inline] def wrapMul (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if BitVec.umulOverflow a.toBitVec b.toBitVec then fault .wrap site else pure (a * b)
+@[inline] def div (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if b = 0 then fault .divideByZero site else pure (a / b)
+@[inline] def rem (a b : UInt64) (site : Nat) : Result UInt64 :=
+  if b = 0 then fault .divideByZero site else pure (a % b)
+/-- Checked narrowing/conversion from the exact integer value. -/
+@[inline] def ofIntChecked (v : Int) (site : Nat) : Result UInt64 :=
+  if 0 ≤ v ∧ v < 2 ^ 64 then pure (UInt64.ofInt v) else fault .overflow site
+@[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result UInt64 :=
+  if 0 ≤ v ∧ v < 2 ^ 64 then pure (UInt64.ofInt v) else fault .wrap site
+end U64
+
 -- `decimal` operations as fault sites. Decimal arithmetic always throws on overflow in .NET,
 -- whether or not the code is in a `checked` context.
 namespace D
@@ -82,7 +189,7 @@ macro "lv_decreasing" : tactic => `(tactic| (
     the decimal lemmas in `LeanVerify.DecimalLemmas` are registered with `grind` via `grind_pattern`. -/
 macro "lv_auto" : tactic => `(tactic| (
   try simp only [LeanVerify.fault, LeanVerify.callWithPre_ok, LeanVerify.callWithPre_error, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedSub,
-    LeanVerify.I32.checkedMul, LeanVerify.I32.div, LeanVerify.I32.rem,
+    LeanVerify.I32.abs, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedMul, LeanVerify.I32.checkedNeg, LeanVerify.I32.checkedSub, LeanVerify.I32.div, LeanVerify.I32.ofIntChecked, LeanVerify.I32.ofIntWrapChecked, LeanVerify.I32.rem, LeanVerify.I32.wrapAdd, LeanVerify.I32.wrapMul, LeanVerify.I32.wrapNeg, LeanVerify.I32.wrapSub, LeanVerify.I64.abs, LeanVerify.I64.checkedAdd, LeanVerify.I64.checkedMul, LeanVerify.I64.checkedNeg, LeanVerify.I64.checkedSub, LeanVerify.I64.div, LeanVerify.I64.ofIntChecked, LeanVerify.I64.ofIntWrapChecked, LeanVerify.I64.rem, LeanVerify.I64.wrapAdd, LeanVerify.I64.wrapMul, LeanVerify.I64.wrapNeg, LeanVerify.I64.wrapSub, LeanVerify.U32.checkedAdd, LeanVerify.U32.checkedMul, LeanVerify.U32.checkedSub, LeanVerify.U32.div, LeanVerify.U32.ofIntChecked, LeanVerify.U32.ofIntWrapChecked, LeanVerify.U32.rem, LeanVerify.U32.wrapAdd, LeanVerify.U32.wrapMul, LeanVerify.U32.wrapSub, LeanVerify.U64.checkedAdd, LeanVerify.U64.checkedMul, LeanVerify.U64.checkedSub, LeanVerify.U64.div, LeanVerify.U64.ofIntChecked, LeanVerify.U64.ofIntWrapChecked, LeanVerify.U64.rem, LeanVerify.U64.wrapAdd, LeanVerify.U64.wrapMul, LeanVerify.U64.wrapSub,
     LeanVerify.D.lift, LeanVerify.D.add, LeanVerify.D.sub, LeanVerify.D.mul, LeanVerify.D.div, LeanVerify.D.rem, LeanVerify.D.toInt32,
     LeanVerify.Dec.units_lit_pos, LeanVerify.Dec.units_lit_neg, LeanVerify.Dec.round_round, LeanVerify.Dec.units_negate,
     LeanVerify.Dec.units_max, LeanVerify.Dec.units_min,
@@ -93,5 +200,7 @@ macro "lv_auto" : tactic => `(tactic| (
   all_goals (try simp only [LeanVerify.Dec.round_round, LeanVerify.Dec.units_lit_pos, LeanVerify.Dec.units_lit_neg,
     LeanVerify.Dec.units_negate, LeanVerify.Dec.units_max, LeanVerify.Dec.units_min] at *)
   all_goals (try simp only [Int32.le_iff_toInt_le, Int32.lt_iff_toInt_lt, Int32.toInt_add, Int32.toInt_sub,
-    Int32.toInt_mul, Int32.toInt_div] at *)
-  all_goals grind [BitVec.saddOverflow, BitVec.ssubOverflow, BitVec.smulOverflow]))
+    Int32.toInt_mul, Int32.toInt_div, Int64.le_iff_toInt_le, Int64.lt_iff_toInt_lt, Int64.toInt_add, Int64.toInt_sub,
+    Int64.toInt_mul, Int64.toInt_div] at *)
+  all_goals grind [BitVec.saddOverflow, BitVec.ssubOverflow, BitVec.smulOverflow,
+    BitVec.uaddOverflow, BitVec.usubOverflow, BitVec.umulOverflow]))

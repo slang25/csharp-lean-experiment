@@ -9,11 +9,43 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
 var opts = ParseArgs(args);
-var rspPath = opts["--rsp"];
-var projectDir = Path.GetFullPath(opts["--project-dir"]);
+if (opts.TryGetValue("--scan", out var scanDir))
+    return LeanVerify.Tool.Scan.Run(scanDir, opts["--out"], opts["--refs"]);
 var outDir = Path.GetFullPath(opts["--out"]);
 var toolchain = opts.GetValueOrDefault("--toolchain", "leanprover/lean4:v4.35.0");
 var sw = Stopwatch.StartNew();
+Translation translation;
+
+if (opts.TryGetValue("--hunt", out var huntDir))
+{
+    // Hunt mode: every in-subset method of a source tree, zero annotations; obligations are "never throws
+    // unexpectedly" (and, with --strict, "never silently overflows").
+    var compilationH = LeanVerify.Tool.Scan.Compile(huntDir, opts["--refs"]);
+    var strict = opts.ContainsKey("--strict");
+    var candidates = LeanVerify.Tool.Scan.Methods(compilationH)
+        .Where(m => new Translator(compilationH) { StrictOverflow = strict }.Probe(m).Blocker is null)
+        .Where(m => !opts.TryGetValue("--filter", out var flt) || (m.ContainingType.ToDisplayString() + "." + m.Name).Contains(flt))
+        .ToList();
+    // Translate together; drop any method that breaks the combined translation.
+    while (true)
+    {
+        var hb = int.Parse(opts.GetValueOrDefault("--heartbeats", "200000"));
+        try { translation = new Translator(compilationH) { StrictOverflow = strict, Heartbeats = hb }.Translate(candidates); break; }
+        catch (TranslationException ex)
+        {
+            var bad = candidates.FirstOrDefault(c => c.Locations.Any(l => l.SourceTree == ex.Location.SourceTree && l.SourceSpan.IntersectsWith(ex.Location.SourceSpan)))
+                ?? candidates[^1];
+            Console.WriteLine($"leanverify: hunt: dropping {bad.Name}: {ex.Message}");
+            candidates.Remove(bad);
+            if (candidates.Count == 0) return 0;
+        }
+    }
+    Console.WriteLine($"leanverify: hunt: {candidates.Count} methods, {translation.Obligations.Count} obligations{(strict ? " (strict overflow)" : "")}");
+}
+else
+{
+var rspPath = opts["--rsp"];
+var projectDir = Path.GetFullPath(opts["--project-dir"]);
 
 // 1. Rebuild the Compilation exactly as csc saw it.
 var cscArgs = File.ReadAllLines(rspPath).Where(l => l.Length > 0).ToArray();
@@ -35,7 +67,6 @@ if (verified.Count == 0)
     Console.WriteLine("leanverify: no [LeanVerify] methods found");
     return 0;
 }
-Translation translation;
 try
 {
     translation = new Translator(compilation).Translate(verified);
@@ -44,6 +75,7 @@ catch (TranslationException ex)
 {
     Report(ex.Location, "LV0002", $"Not in the verifiable subset: {ex.Message}");
     return 1;
+}
 }
 
 // 3. Write a Lake project into obj/.
@@ -132,6 +164,13 @@ var searched = SearchCounterexamples(pending.Select((p, i) => confirmed[i] ? nul
 for (var i = 0; i < pending.Count; i++)
 {
     var (ob, code, text, message, model) = pending[i];
+    if (ob.Documented)
+    {
+        // Documented with <exception cref=...>: the method promises to throw here, so this is intended behaviour.
+        var sp = ob.CSharpLocation.GetLineSpan();
+        Console.WriteLine($"{sp.Path}({sp.StartLinePosition.Line + 1},{sp.StartLinePosition.Character + 1}): info LV0010: documented exception (intended): {ob.Description}");
+        continue;
+    }
     if (confirmed[i] && model is not null)
         Report(ob.CSharpLocation, code, $"{text}. Counterexample (confirmed by running the model): {ShowModel(model, ob.Parameters)} [Lean: {ob.LeanName}]");
     else if (searched[i] is { } found)

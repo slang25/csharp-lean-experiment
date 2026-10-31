@@ -56,6 +56,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - Contract-strength checking: mutate a verified method and confirm that some obligation fails. In the walking skeleton, a swapped-branch bug passed two of its three contracts. Could reuse mutation-testing tooling.
 - Proof performance: case-heavy decimal proofs need a raised heartbeat budget (the bill split takes about 10 s), and timeouts on false-but-hard goals slow down failing builds.
 - More decimal lemma families (other precisions, variable × variable), and whether a C# `Contract.Precision(x, 2)`-style annotation should replace `Math.Round(x, 2) == x`.
+- Proof resource limits: parallel elaboration of many hard 64-bit obligations reached 16 GB. Elaborating sequentially under a budget, with per-obligation timeouts and caching, is needed at library scale.
 - The CI story: Lean toolchain caching and build times.
 
 ## Out of scope

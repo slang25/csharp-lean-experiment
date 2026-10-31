@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeanVerify on real code: NodaTime, NodaMoney, Protobuf</title><style>
+:root{--bg:#fbfaf8;--fg:#1d1d1f;--muted:#6b6b70;--line:#e6e3de;--ok:#1f7a4d;--bad:#b3261e;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#e8e6e3;--muted:#9a9aa2;--line:#2c2c33;--ok:#5cc08a;--bad:#ff8a80;--card:#1d1d22}}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--fg)} main{max-width:1100px;margin:0 auto;padding:28px 20px}
+table{border-collapse:collapse;font-size:13.5px;width:100%;margin:10px 0} td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)} .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;padding:14px 18px;margin:14px 0}
+code{font:12.5px ui-monospace,monospace} .muted{color:var(--muted)} li{margin-bottom:8px}</style></head><body><main>
+<p class="muted">PROTOTYPE · wayfinder tickets <b>Target corpus: what real C# must v1 verify to be useful?</b> and <b>Bake-off</b> (round 2: real code) · 2026-10-31</p>
+<h1>LeanVerify on real code</h1>
+<p>Round 2 of the bake-off used real, unmodified open-source C# where nobody chose the bugs: <b>NodaTime</b> (date/time, 35k lines),
+<b>NodaMoney</b> (money, 7k) and <b>Google.Protobuf</b> (48k). The tool translated every method it could, with <i>zero annotations</i>, and
+checked "never throws unexpectedly". Guard-clause <code>throw</code>s count as intended, and so do exceptions the method documents with
+<code>&lt;exception cref&gt;</code>. Every alarm was then checked against the real library, compiled into a test harness.</p>
+<div class="card"><b>Verdict: no real bugs found, and the reasons are specific.</b> The subset reaches only 1–7% of real methods, and in
+mature, heavily tested code every alarm traced to missing context, not a defect. One counterexample was genuine at the method level
+(<code>HebrewScripturalCalculator.IsLeapYear(306783379)</code> really throws <code>OverflowException</code>), but the public API caps years at
+9999, so no caller can reach it.</div>
+<h2>Reach: how much real code is in the subset</h2>
+<table><tr><th>library</th><th>methods</th><th>before this round</th><th>after</th><th>top blockers now</th></tr>
+<tr><td>NodaTime</td><td>1,346</td><td>4 (0.3%)</td><td><b>90 (6.7%)</b></td><td>string 386 · generics 166 · mutable classes 97 · calendar cache arrays 90</td></tr>
+<tr><td>NodaMoney</td><td>244</td><td>0</td><td>8 (3.3%)</td><td>missing package deps (70 crashes) · mutable 25 · string 19 · spans 14</td></tr>
+<tr><td>Google.Protobuf</td><td>1,904</td><td>0</td><td>26 (1.4%)</td><td>mutable classes 1,080 · generics 294 · interfaces/strings/spans</td></tr></table>
+<p>Added this round: immutable structs and classes (instance methods, fields, constructors, user-defined operators); constants and static
+readonly fields; <code>throw</code> as intended; void helpers; enums; full integer arithmetic at every width, with shifts, bitwise
+operators, conversions, checked/unchecked and <code>Math.Abs/Min/Max/Sign</code>; static discharge of division by constants.</p>
+<h2>NodaTime: 89 obligations, triaged</h2>
+<table><tr><th>outcome</th><th>count</th><th>what it means</th></tr>
+<tr><td>proven</td><td>14</td><td>never throws, for <i>all</i> inputs</td></tr>
+<tr><td>documented exception</td><td>15</td><td><code>Period.Normalize</code> and <code>Duration.ToInt64Nanoseconds</code> declare <code>OverflowException</code>; correctly reported as info, not errors</td></tr>
+<tr><td>false positive: <b>type invariants</b></td><td>~18</td><td>e.g. <code>Math.Abs(offset.Milliseconds)</code> and <code>FloorDays * MillisecondsPerDay</code>: safe because an <code>Offset</code> is capped at ±18 h and a <code>Duration</code> at ±16,777,215 days by construction. Confirmed on the real code at the extremes, including NodaTime's internal sentinel instants.</td></tr>
+<tr><td>false positive: <b>caller context</b></td><td>~40</td><td>internal helpers (the Hebrew calendar maths, <code>TickArithmetic</code>, private parser helpers) whose callers constrain their inputs; one counterexample is genuine at the method level but unreachable</td></tr>
+<tr><td>false positive: <b>missing lemmas</b></td><td>2</td><td><code>decimal</code> arithmetic on whole day and nanosecond counts (the lemmas cover pennies)</td></tr></table>
+<h2>What it taught us</h2>
+<ul>
+<li><b>Faithfulness depends on compiler options.</b> The first runs compiled NodaTime unchecked, but its <code>Directory.Build.props</code> sets
+<code>CheckForOverflowUnderflow</code>, so every overflow <i>throws</i>. That produced 79 wrong "silent overflow" alarms. The real tool reads csc's
+actual arguments and is immune; the corpus scan now detects the setting. The confirmation harness had the same trap.</li>
+<li><b>Type invariants are the number one gap for real code.</b> Real libraries keep values valid by construction (ranges checked in factories).
+Without invariants, every method taking an <code>Offset</code>/<code>Duration</code> must cope with impossible values. Options: an
+<code>[Invariant]</code> annotation proven at every constructor, or invariants inferred from the factories' guard clauses.</li>
+<li><b>Caller context is number two.</b> Zero-annotation checking of internal helpers raises alarms their callers make impossible. Options:
+check only public entry points and unfold internal callees (the transparent-call default), or infer helper preconditions from call sites.</li>
+<li><b>Documented exceptions are a free spec.</b> <code>&lt;exception cref&gt;</code> cleanly separated 15 intended throws from the rest.</li>
+<li><b>Proving at scale needs resource discipline.</b> Lean elaborating 98 hard 64-bit obligations in parallel reached 16 GB, and one capped
+run was OOM-killed. Elaborating one at a time under a budget kept it at about 7 GB and 15 minutes. Per-obligation timeouts and incremental
+caching are v1 requirements.</li>
+<li><b>Coverage is the real ceiling.</b> At 1–7% of methods, whole-library zero-annotation checking won't find much yet. Strings, generics,
+arrays and mutation (with loops) are where the code lives. NodaMoney, the finance target, mostly needs its dependencies resolved before it
+can be judged.</li>
+</ul>
+<p class="muted">Scan results: <code>~/lv-corpus/scan/*.json</code>; hunt project: <code>~/lv-corpus/hunt/nodatime</code>; confirmation harness:
+<code>~/.cache/lvx/confirm-nodatime</code>. The corpus was compiled straight from source with Roslyn; no repository build scripts were run.</p>
+</main></body></html>

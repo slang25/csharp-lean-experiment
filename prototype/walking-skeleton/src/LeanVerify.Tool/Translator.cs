@@ -25,6 +25,8 @@ sealed record Obligation(string LeanName, ObligationKind Kind, string Descriptio
     public string? CheckTemplate { get; init; }
     /// <summary>Numeric literals from the method, its contracts and the predicate: seeds for counterexample search.</summary>
     public IReadOnlyList<decimal> Seeds { get; init; } = [];
+    /// <summary>The method (or the helper the fault is in) documents this exception: intended behaviour.</summary>
+    public bool Documented { get; init; }
     public int LeanStartLine { get; set; }
     public int LeanEndLine { get; set; }
 }
@@ -63,10 +65,16 @@ sealed class MethodInfo
     public bool IsRecursive { get; set; }
     public HashSet<IMethodSymbol> Callees { get; } = new(SymbolEqualityComparer.Default);
     public List<Site> Sites { get; } = [];
+    public bool IsCtor { get; set; }
+    /// <summary>What falling off the end means: `pure ()` for void, the built structure for constructors.</summary>
+    public string? EndTerm { get; set; }
 }
 
 sealed partial class Translator(Compilation compilation)
 {
+    /// <summary>Per-obligation proof budget (Lean's default is 200000).</summary>
+    public int Heartbeats { get; init; } = 1000000;
+
     const string LeanVerifyAttr = "LeanVerify.LeanVerifyAttribute";
     const string EnsuresAttr = "LeanVerify.EnsuresAttribute";
     const string ContractType = "LeanVerify.Contract";
@@ -129,16 +137,18 @@ sealed partial class Translator(Compilation compilation)
         sb.AppendLine("set_option linter.unusedVariables false");
         sb.AppendLine("set_option linter.unusedSimpArgs false");
         sb.AppendLine("-- Proof budget per obligation (Lean's default is 200000; case-heavy decimal proofs need more).");
-        sb.AppendLine("set_option maxHeartbeats 1000000");
+        sb.AppendLine($"set_option maxHeartbeats {Heartbeats}");
+        sb.AppendLine("-- Elaborate theorems one at a time: parallel grind runs can need many GB between them.");
+        sb.AppendLine("set_option Elab.async false");
         sb.AppendLine();
 
         foreach (var r in _records)
         {
             // @[ext, grind ext]: lets grind prove record equalities field by field (C# record value equality).
             sb.AppendLine($"@[ext, grind ext] structure {TypeName(r)} where");
-            foreach (var p in RecordFields(r))
-                sb.AppendLine($"  {Ident(p.Name)} : {LeanType(p.Type, p.Locations.FirstOrDefault() ?? Location.None)}");
-            sb.AppendLine("  deriving DecidableEq, Repr");
+            foreach (var (fname, ftype) in StructFields(r))
+                sb.AppendLine($"  {fname} : {LeanType(ftype, Location.None)}");
+            sb.AppendLine("  deriving DecidableEq, Repr, Inhabited");
             sb.AppendLine();
         }
 
@@ -151,7 +161,7 @@ sealed partial class Translator(Compilation compilation)
                 sb.Append(mi.RequiresDef);
                 sb.AppendLine();
             }
-            sb.AppendLine($"def {LeanName(m)} {Binders(m)} : Result {LeanType(m.ReturnType, Loc(m))} := do");
+            sb.AppendLine($"def {LeanName(m)} {Binders(m)} : Result {ReturnType(m)} := do");
             sb.AppendLine(mi.Body);
             var termStart = int.MaxValue;
             if (mi.IsRecursive)
@@ -177,7 +187,7 @@ sealed partial class Translator(Compilation compilation)
         foreach (var m in verified)
         {
             var mi = _info[m];
-            var sites = Reachable(mi, verifiedSet).SelectMany(x => x.Sites).ToList();
+            var sites = Reachable(mi, verifiedSet).SelectMany(x => x.Sites).Where(x => x.FaultKind != "thrown").ToList();
             foreach (var site in sites)
             {
                 var name = $"{LeanName(m)}.safe_s{site.Id}_{site.FaultKind}";
@@ -186,6 +196,8 @@ sealed partial class Translator(Compilation compilation)
                 var ob = new Obligation(name, kind, site.Description + via, site.Location)
                 {
                     LeanStartLine = Line(), Parameters = Params(m), Seeds = SeedsOf(m),
+                    Documented = ExceptionName(site.FaultKind) is { } exn
+                                 && (Scan.DocumentedExceptions(m).Contains(exn) || Scan.DocumentedExceptions(site.Owner).Contains(exn)),
                     CheckTemplate = WithPre(mi, $"(match {LeanName(m)} {{ARGS}} with | .error f => decide (f = (⟨.{site.FaultKind}, {site.Id}⟩ : Fault)) | _ => false)"),
                 };
                 sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
@@ -266,6 +278,13 @@ sealed partial class Translator(Compilation compilation)
         Reachable(mi, null).Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires");
 
     string Hyp(MethodInfo mi) => ValidityHyps(mi.Symbol) + (mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)");
+    static string? ExceptionName(string kind) => kind switch
+    {
+        "overflow" => "OverflowException",
+        "divideByZero" => "DivideByZeroException",
+        _ => null,
+    };
+
     static IReadOnlyList<decimal> SeedsOf(params IMethodSymbol[] methods) =>
         methods.SelectMany(m => m.DeclaringSyntaxReferences)
             .SelectMany(r => r.GetSyntax().DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.LiteralExpressionSyntax>())
@@ -278,44 +297,79 @@ sealed partial class Translator(Compilation compilation)
         : $"(match {LeanName(mi.Symbol)}.requires {{ARGS}} with | .ok true => {body} | _ => false)";
 
     static IReadOnlyList<(string, ITypeSymbol)> Params(IMethodSymbol m) => m.Parameters.Select(p => (Ident(p.Name), p.Type)).ToList();
-    static string Args(IMethodSymbol m) => string.Join(" ", m.Parameters.Select(p => Ident(p.Name)));
-    static string Call(IMethodSymbol m) => m.Parameters.Length == 0 ? LeanName(m) : $"{LeanName(m)} {Args(m)}";
+    static bool HasSelf(IMethodSymbol m) => !m.IsStatic && m.MethodKind != MethodKind.Constructor;
+    static string Args(IMethodSymbol m) => string.Join(" ", (HasSelf(m) ? ["self"] : Array.Empty<string>()).Concat(m.Parameters.Select(p => Ident(p.Name))));
+    static string Call(IMethodSymbol m) => Args(m).Length == 0 ? LeanName(m) : $"{LeanName(m)} {Args(m)}";
 
     // ---- defs ---------------------------------------------------------------------------------
+
+    /// <summary>Scan mode: try to translate one method (and its callees). Null on success, else the blocker.</summary>
+    public (string? Blocker, Location? At, int Sites) Probe(IMethodSymbol m)
+    {
+        try
+        {
+            Visit(m);
+            return (null, null, _info.TryGetValue(m.OriginalDefinition, out var mi) ? mi.Sites.Count : 0);
+        }
+        catch (TranslationException ex) { return (ex.Message, ex.Location, 0); }
+        catch (Exception ex) { return ("Translator crash: " + ex.GetType().Name, null, 0); }
+    }
 
     void Visit(IMethodSymbol m)
     {
         m = m.OriginalDefinition;
         if (_info.ContainsKey(m)) return;
         if (_visiting.Contains(m)) return; // recursion: handled by the caller marking IsRecursive
-        RequireStatic(m);
-        var decl = m.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax
-            ?? throw new TranslationException($"'{m.Name}' has no source to translate (only methods in this project can be called)", Loc(m));
-        var model = compilation.GetSemanticModel(decl.SyntaxTree);
-        var body = model.GetOperation(decl) as IMethodBodyOperation
-            ?? throw new TranslationException($"Could not get the body of '{m.Name}'", Loc(m));
-        var block = body.BlockBody ?? body.ExpressionBody!;
-        foreach (var t in m.Parameters.Select(p => p.Type).Append(m.ReturnType)) NoteType(t, Loc(m));
+        if (m.IsGenericMethod || m.ContainingType.IsGenericType)
+            throw new TranslationException($"'{m.Name}' is generic (not supported yet)", Loc(m));
+        if (m.MethodKind is MethodKind.Constructor && !IsModelType(m.ContainingType))
+            throw new TranslationException($"Constructor of '{m.ContainingType.Name}', which is not an immutable value type", Loc(m));
+        if (HasSelf(m) && !IsModelType(m.ContainingType) && !IsRecord(m.ContainingType))
+            throw new TranslationException($"'{m.ContainingType.Name}' has mutable state, so its instance methods are outside the pure subset", Loc(m));
+        if (m.IsAsync || m.IsExtern || m.MethodKind is MethodKind.LambdaMethod or MethodKind.LocalFunction)
+            throw new TranslationException($"'{m.Name}' kind is not supported", Loc(m));
+        var (bodyStmts, ctorInit) = BodyOf(m);
+        foreach (var t in m.Parameters.Select(p => p.Type)) NoteType(t, Loc(m));
+        if (m.MethodKind != MethodKind.Constructor && m.ReturnType.SpecialType != SpecialType.System_Void) NoteType(m.ReturnType, Loc(m));
+        if (HasSelf(m) || m.MethodKind == MethodKind.Constructor) NoteType(m.ContainingType, Loc(m));
+        if (m.RefKind != RefKind.None || m.Parameters.Any(p => p.RefKind is RefKind.Ref or RefKind.Out))
+            throw new TranslationException($"'{m.Name}' has ref/out parameters (not supported)", Loc(m));
 
         _visiting.Add(m);
         // Visit callees first so defs are emitted in dependency order.
-        foreach (var call in block.Descendants().OfType<IInvocationOperation>())
+        foreach (var target in CalleesOf(ctorInit is null ? bodyStmts : bodyStmts.Prepend(ctorInit)).Concat(FieldInitializerCallees(m)))
         {
-            var target = call.TargetMethod.OriginalDefinition;
-            if (target.ContainingType.ToDisplayString() == ContractType || IsIntrinsic(target)) continue;
             if (_visiting.Contains(target) && !SymbolEqualityComparer.Default.Equals(target, m))
-                throw new TranslationException($"Mutual recursion ('{m.Name}' ↔ '{target.Name}') is not supported yet", call.Syntax.GetLocation());
+                throw new TranslationException($"Mutual recursion ('{m.Name}' ↔ '{target.Name}') is not supported yet", Loc(m));
             Visit(target);
         }
         _visiting.Remove(m);
 
-        var mi = new MethodInfo { Symbol = m };
+        var mi = new MethodInfo { Symbol = m, IsCtor = m.MethodKind == MethodKind.Constructor };
         _info[m] = mi;
         var saved = (_current, _nextTemp);
         _current = mi;
         _nextTemp = 1;
+        var prologue = new Block();
+        if (mi.IsCtor)
+        {
+            var type = m.ContainingType;
+            var fields = InstanceFields(type);
+            foreach (var f in fields)
+                prologue.Add($"let f_{FieldName(f)} : {LeanType(f.Type, Loc(m))} := default");
+            foreach (var f in fields)
+                if (f.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer: { } fi })
+                    prologue.Add($"let f_{FieldName(f)} := {Expr(compilation.GetSemanticModel(fi.SyntaxTree).GetOperation(fi.Value)!, prologue)}");
+            if (ctorInit is not null)
+            {
+                var other = CallDef(ctorInit.TargetMethod, ctorInit.Arguments.Select(a => Expr(a.Value, prologue)).ToList(), ctorInit, prologue);
+                foreach (var f in fields) prologue.Add($"let f_{FieldName(f)} := {other}.{FieldName(f)}");
+            }
+            mi.EndTerm = fields.Count == 0 ? $"pure (default : {TypeName(type)})" : $"pure ({TypeName(type)}.mk {string.Join(" ", fields.Select(f => "f_" + FieldName(f)))})";
+        }
+        else if (m.ReturnType.SpecialType == SpecialType.System_Void) mi.EndTerm = "pure ()";
 
-        var stmts = block.Operations.ToList();
+        var stmts = bodyStmts;
         var requires = new List<IOperation>();
         // Leading Contract.* calls are specification, not code.
         while (stmts.Count > 0 && stmts[0] is IExpressionStatementOperation { Operation: IInvocationOperation inv }
@@ -351,6 +405,7 @@ sealed partial class Translator(Compilation compilation)
         }
 
         var b = new Block();
+        b.Lines.AddRange(prologue.Lines);
         Stmts(stmts, b);
         mi.Body = Render(b, 1);
         _defOrder.Add(mi);
@@ -388,9 +443,13 @@ sealed partial class Translator(Compilation compilation)
     void Stmts(List<IOperation> stmts, Block b)
     {
         if (stmts.Count == 0)
+        {
+            if (_current.EndTerm is { } end) { b.Add(end); return; }
             throw new TranslationException($"'{_current.Symbol.Name}' can reach the end of a non-void method body", Loc(_current.Symbol));
+        }
         var s = stmts[0];
         var rest = stmts.Skip(1).ToList();
+        if (TryObjectModelStmt(s, rest, b)) return;
         switch (s)
         {
             case IReturnOperation { ReturnedValue: { } v }:
@@ -445,6 +504,8 @@ sealed partial class Translator(Compilation compilation)
     string Expr(IOperation op, Block b)
     {
         if (TryDecimal(op, b, out var decimalTerm)) return decimalTerm;
+        if (TryObjectModel(op, b, out var objectTerm)) return objectTerm;
+        if (TryNumeric(op, b, out var numericTerm)) return numericTerm;
         switch (op)
         {
             case ILiteralOperation { ConstantValue: { HasValue: true, Value: bool v } }: return v ? "true" : "false";
@@ -472,22 +533,10 @@ sealed partial class Translator(Compilation compilation)
             }
             case IInvocationOperation inv:
             {
-                var target = inv.TargetMethod.OriginalDefinition;
-                var args = inv.Arguments.Select(a => Expr(a.Value, b)).ToList();
-                var call = args.Count == 0 ? LeanName(target) : $"{LeanName(target)} {string.Join(" ", args)}";
-                var t = Temp();
-                _current.Callees.Add(target);
-                var isSelf = SymbolEqualityComparer.Default.Equals(target, _current.Symbol);
-                if (isSelf) _current.IsRecursive = true;
-                var hasRequires = isSelf ? HasRequires(target) : _info[target].RequiresDef is not null;
-                if (hasRequires)
-                {
-                    var site = NewSite("precondition", $"Precondition of '{target.Name}' may not hold at this call", inv);
-                    var pre = args.Count == 0 ? $"{LeanName(target)}.requires" : $"{LeanName(target)}.requires {string.Join(" ", args)}";
-                    b.Add($"let {t} ← callWithPre ({pre}) {site.Id} (fun _ => {call})");
-                }
-                else b.Add($"let {t} ← {call}");
-                return t;
+                var args = new List<string>();
+                if (inv.Instance is { } ins && !inv.TargetMethod.IsStatic) args.Add(Expr(ins, b));
+                args.AddRange(inv.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)));
+                return CallDef(inv.TargetMethod, args, inv, b);
             }
             case ISwitchExpressionOperation sw: return Switch(sw, b);
             case IPropertyReferenceOperation { Instance: { } inst } prop when IsRecord(inst.Type):
@@ -518,12 +567,20 @@ sealed partial class Translator(Compilation compilation)
 
     bool HasRequires(IMethodSymbol m)
     {
-        var decl = m.DeclaringSyntaxReferences.First().GetSyntax() as MethodDeclarationSyntax;
-        var model = compilation.GetSemanticModel(decl!.SyntaxTree);
-        var body = (IMethodBodyOperation)model.GetOperation(decl)!;
-        return (body.BlockBody ?? body.ExpressionBody!).Operations
+        if (m.DeclaringSyntaxReferences.Length == 0) return false;
+        return BodyOf(m).Stmts
             .TakeWhile(s => s is IExpressionStatementOperation { Operation: IInvocationOperation inv } && inv.TargetMethod.ContainingType.ToDisplayString() == ContractType)
             .Any(s => ((IInvocationOperation)((IExpressionStatementOperation)s).Operation).TargetMethod.Name == "Requires");
+    }
+
+    IEnumerable<IMethodSymbol> FieldInitializerCallees(IMethodSymbol m)
+    {
+        if (m.MethodKind != MethodKind.Constructor) return [];
+        var inits = InstanceFields(m.ContainingType)
+            .Select(f => f.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax())
+            .OfType<VariableDeclaratorSyntax>().Where(v => v.Initializer is not null)
+            .Select(v => compilation.GetSemanticModel(v.SyntaxTree).GetOperation(v.Initializer!.Value)!).ToList();
+        return CalleesOf(inits);
     }
 
     string BindIf(Block b, string cond, Block tb, string t, Block fb, string f)
@@ -714,8 +771,19 @@ sealed partial class Translator(Compilation compilation)
             foreach (var f in RecordFields(n)) NoteType(f.Type, at);
             _records.Add(n);
         }
+        else if (IsModelType(t))
+        {
+            var n2 = (INamedTypeSymbol)t;
+            if (_records.Contains(n2, SymbolEqualityComparer.Default) || _noting.Contains(n2)) return;
+            _noting.Add(n2);
+            foreach (var (_, ft) in StructFields(n2)) NoteType(ft, at);
+            _noting.Remove(n2);
+            _records.Add(n2);
+        }
         else LeanType(t, at);
     }
+
+    readonly HashSet<INamedTypeSymbol> _noting = new(SymbolEqualityComparer.Default);
 
     static void RequireStatic(IMethodSymbol m)
     {
@@ -736,17 +804,21 @@ sealed partial class Translator(Compilation compilation)
 
     static Location Loc(IMethodSymbol m) => m.Locations.FirstOrDefault() ?? Location.None;
 
-    static string LeanName(IMethodSymbol m) =>
-        string.Join(".", m.ContainingType.ToDisplayString().Split('.').Append(m.Name).Select(Ident));
+    static string LeanName(IMethodSymbol m) => m.MethodKind == MethodKind.Constructor ? CtorName(m)
+        : string.Join(".", m.ContainingType.ToDisplayString().Split('.').Append(Sanitize(m.Name)).Select(Ident));
+
+    static string ReturnType(IMethodSymbol m) => m.MethodKind == MethodKind.Constructor
+        ? TypeName(m.ContainingType) : LeanType(m.ReturnType, Loc(m));
 
     static string TypeName(INamedTypeSymbol t) => string.Join(".", t.ToDisplayString().Split('.').Select(Ident));
 
     static string Ident(string s) => LeanKeywords.Contains(s) ? $"«{s}»" : s;
 
     static string Binders(IMethodSymbol m) =>
-        string.Join(" ", m.Parameters.Select(p => $"({Ident(p.Name)} : {LeanType(p.Type, p.Locations.FirstOrDefault() ?? Loc(m))})"));
+        string.Join(" ", (HasSelf(m) ? [$"(self : {LeanType(m.ContainingType, Loc(m))})"] : Array.Empty<string>())
+            .Concat(m.Parameters.Select(p => $"({Ident(p.Name)} : {LeanType(p.Type, p.Locations.FirstOrDefault() ?? Loc(m))})")));
 
-    static string LeanType(ITypeSymbol t, Location at) => t.SpecialType switch
+    static string LeanType(ITypeSymbol t, Location at) => (Underlying(t) ?? t).SpecialType switch
     {
         SpecialType.System_Int32 => "Int32",
         SpecialType.System_Int64 => "Int64",
@@ -754,7 +826,8 @@ sealed partial class Translator(Compilation compilation)
         SpecialType.System_UInt64 => "UInt64",
         SpecialType.System_Boolean => "Bool",
         SpecialType.System_Decimal => "Dec",
-        _ when IsRecord(t) => TypeName((INamedTypeSymbol)t),
+        SpecialType.System_Void => "Unit",
+        _ when IsRecord(t) || IsModelType(t) => TypeName((INamedTypeSymbol)t),
         _ => throw new TranslationException($"Type '{t.ToDisplayString()}' is outside the walking-skeleton subset", at),
     };
 }

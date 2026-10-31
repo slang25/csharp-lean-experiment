@@ -16,6 +16,7 @@ sealed partial class Translator
     /// <summary>BCL methods with a hand-written Lean model (part of the trusted prelude).</summary>
     static bool IsIntrinsic(IMethodSymbol m)
     {
+        if (IsIntMath(m)) return true;
         var type = m.ContainingType.ToDisplayString();
         return (type is "System.Math" or "decimal" or "System.Decimal")
                && m.Name is "Round" or "Truncate" or "Floor" or "Ceiling" or "Abs" or "Negate" or "Max" or "Min"
@@ -74,7 +75,7 @@ sealed partial class Translator
             case IBinaryOperation bin when IsDecimal(bin.LeftOperand.Type) && IsDecimal(bin.RightOperand.Type):
                 term = DecimalBinary(bin, b);
                 return true;
-            case IInvocationOperation inv when IsIntrinsic(inv.TargetMethod):
+            case IInvocationOperation inv when IsIntrinsic(inv.TargetMethod) && !IsIntMath(inv.TargetMethod):
                 term = DecimalIntrinsic(inv, b);
                 return true;
         }

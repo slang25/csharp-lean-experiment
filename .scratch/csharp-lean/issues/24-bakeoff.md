@@ -17,3 +17,10 @@ Stu's bar for usefulness (2026-10-31): "catch something that typical unit tests,
   - **LeanVerify:** flagged 7 of 8, all with confirmed counterexamples, and proved the 3 correct methods.
   - **LeanVerify's miss:** `SplitThreeWays` breaks its doc comment but not its weaker `Ensures`.
   - **Lesson:** the bugs sat on boundaries a careful engineer enumerates. Round 2 needs non-boundary triggers (interactions, equalities, decimal 96-bit/28-digit limits) or real corpus code (see **Target corpus: what real C# must v1 verify to be useful?**).
+- 2026-10-31, round 2 (real code, see the report linked from **Target corpus: what real C# must v1 verify to be useful?**).
+  - **Result:** no real bugs. NodaTime's 89 zero-annotation obligations break down as follows:
+    - 14 proven;
+    - 15 documented exceptions;
+    - about 60 false positives from missing type invariants (now **Type invariants for immutable value types**), caller context (now **Caller context for zero-annotation checking**) and decimal lemmas.
+  - **Confirmation:** every candidate was checked against the real library. One counterexample is genuine at the method level but unreachable.
+  - **Methodology lesson:** compiler options (checked arithmetic) must come from the real build. 79 bogus alarms appeared before that was fixed.
