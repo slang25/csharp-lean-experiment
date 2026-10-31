@@ -1,0 +1,8 @@
+samples/Phase2.Caught/Shapes.cs(20,61,20,66): error LV0006: Could not prove this never throws: '/' may overflow on int.MinValue / -1 (OverflowException): `grind` failed [Lean: Samples.Shapes.SafeDiv.safe_s2_overflow]
+samples/Phase2.Caught/Shapes.cs(24,44,28,6): error LV0006: Could not prove this never throws: Switch expression may not match (SwitchExpressionException). Possible counterexample: x = 0 [Lean: Samples.Shapes.SignNoZero.safe_s3_switchNoMatch]
+samples/Phase2.Caught/Shapes.cs(35,24,35,29): error LV0006: Could not prove this never throws: checked '+' may overflow (OverflowException). Possible counterexample: a = int.MaxValue, b = 1 [Lean: Samples.Shapes.AddChecked.safe_s4_overflow]
+samples/Phase2.Caught/Shapes.cs(40,6,40,34): error LV0001: Postcondition 'NonNegative' of 'SumTo' could not be proven: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached [Lean: Samples.Shapes.SumTo.ensures_NonNegative]
+samples/Phase2.Caught/Shapes.cs(54,9,54,30): error LV0005: Could not prove 'CountDown' terminates: `grind` failed
+samples/Phase2.Caught/Shapes.cs(60,46,60,55): error LV0007: Precondition of 'Mid' may not hold at this call. Possible counterexample: a = 0, b = int.MinValue [Lean: Samples.Shapes.MidOf.safe_s7_precondition]
+samples/Phase2.Caught/Shapes.cs(9,6,9,30): error LV0001: Postcondition 'Between' of 'MidNaive' could not be proven. Possible counterexample: lo = 1073741824, hi = 1073741824 [Lean: Samples.Shapes.MidNaive.ensures_Between]
+  leanverify: 7 verified method(s), 6/12 obligation(s) proven in 5.8s (Lean project: samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean)

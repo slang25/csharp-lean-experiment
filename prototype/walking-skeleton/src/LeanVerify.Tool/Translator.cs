@@ -1,6 +1,7 @@
-// PROTOTYPE (walking skeleton) — throwaway translator for a tiny pure subset:
-// int/long/uint/ulong/bool, comparisons, + - * (unchecked, wrapping), && || !, if/return/locals,
-// ternaries, and calls to other source methods. No Result monad yet: nothing in the subset can fail.
+// PROTOTYPE (walking skeleton, phase 2) — throwaway translator.
+// Every translated method becomes `def M (params) : Result T := do …` (ADR 0001: shallow, monadic).
+// Expressions are flattened into do-notation (A-normal form): anything that can throw gets its own
+// `let tN ← …` line with a numbered *site*, and every site becomes a separate proof obligation.
 using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -13,15 +14,18 @@ sealed class TranslationException(string message, Location location) : Exception
     public Location Location { get; } = location;
 }
 
+enum ObligationKind { Ensures, Safety, Precondition }
+
 /// <summary>One theorem we ask Lean to prove, and where in C# it came from.</summary>
-sealed record Obligation(string LeanName, string Kind, string Description, Location CSharpLocation)
+sealed record Obligation(string LeanName, ObligationKind Kind, string Description, Location CSharpLocation)
 {
+    public IReadOnlyList<(string Name, ITypeSymbol Type)> Parameters { get; init; } = [];
     public int LeanStartLine { get; set; }
     public int LeanEndLine { get; set; }
 }
 
-/// <summary>A translated def and the C# method it came from (for mapping elaboration errors).</summary>
-sealed record DefSpan(string LeanName, Location CSharpLocation, int LeanStartLine, int LeanEndLine);
+/// <summary>A translated def and the C# method it came from (for mapping elaboration/termination errors).</summary>
+sealed record DefSpan(string LeanName, Location CSharpLocation, int LeanStartLine, int LeanEndLine, int TerminationStartLine, Location? DecreasesLocation);
 
 sealed class Translation
 {
@@ -29,6 +33,29 @@ sealed class Translation
     public required List<Obligation> Obligations { get; init; }
     public required List<DefSpan> Defs { get; init; }
     public required int VerifiedMethodCount { get; init; }
+}
+
+/// <summary>A place where C# can throw (or a callee precondition must hold).</summary>
+sealed record Site(int Id, string FaultKind, string Description, Location Location, IMethodSymbol Owner);
+
+/// <summary>Lines of a do-block under construction.</summary>
+sealed class Block
+{
+    public List<string> Lines { get; } = [];
+    public void Add(string line) => Lines.Add(line);
+    public bool IsEmpty => Lines.Count == 0;
+}
+
+sealed class MethodInfo
+{
+    public required IMethodSymbol Symbol { get; init; }
+    public string? RequiresDef { get; set; }      // full Lean def text for M.requires, if any
+    public string Body { get; set; } = "";
+    public string? Measure { get; set; }
+    public Location? DecreasesLocation { get; set; }
+    public bool IsRecursive { get; set; }
+    public HashSet<IMethodSymbol> Callees { get; } = new(SymbolEqualityComparer.Default);
+    public List<Site> Sites { get; } = [];
 }
 
 sealed class Translator(Compilation compilation)
@@ -41,14 +68,16 @@ sealed class Translator(Compilation compilation)
     [
         "def", "theorem", "fun", "let", "if", "then", "else", "match", "with", "do", "end", "have",
         "show", "from", "at", "by", "in", "where", "structure", "class", "instance", "namespace",
-        "open", "import", "section", "variable", "example", "abbrev", "return", "for", "unless",
+        "open", "import", "section", "variable", "example", "abbrev", "return", "for", "unless", "mut",
     ];
 
-    readonly List<IMethodSymbol> _defOrder = [];
+    readonly List<MethodInfo> _defOrder = [];
+    readonly Dictionary<IMethodSymbol, MethodInfo> _info = new(SymbolEqualityComparer.Default);
     readonly HashSet<IMethodSymbol> _visiting = new(SymbolEqualityComparer.Default);
-    readonly HashSet<IMethodSymbol> _done = new(SymbolEqualityComparer.Default);
-    readonly Dictionary<IMethodSymbol, List<string>> _requires = new(SymbolEqualityComparer.Default);
-    readonly Dictionary<IMethodSymbol, string> _bodies = new(SymbolEqualityComparer.Default);
+    readonly List<INamedTypeSymbol> _records = [];
+    int _nextSite = 1;
+    int _nextTemp = 1;
+    MethodInfo _current = null!;
 
     public static IEnumerable<IMethodSymbol> FindVerifiedMethods(Compilation compilation) =>
         compilation.SyntaxTrees
@@ -63,11 +92,10 @@ sealed class Translator(Compilation compilation)
 
     public Translation Translate(IReadOnlyList<IMethodSymbol> verified)
     {
-        // 1. Every verified method, its Ensures predicates, and their callees become defs.
+        var verifiedSet = verified.ToHashSet<IMethodSymbol>(SymbolEqualityComparer.Default);
         var ensures = new List<(IMethodSymbol Method, IMethodSymbol Predicate, AttributeData Attr)>();
         foreach (var m in verified)
         {
-            RequireStatic(m);
             Visit(m);
             foreach (var attr in m.GetAttributes().Where(a => a.AttributeClass?.ToDisplayString() == EnsuresAttr))
             {
@@ -81,41 +109,85 @@ sealed class Translator(Compilation compilation)
             }
         }
 
-        // 2. Emit Lean, recording line spans for the source map.
         var sb = new StringBuilder();
         var defs = new List<DefSpan>();
         var obligations = new List<Obligation>();
         int Line() => sb.ToString().Count(c => c == '\n') + 1;
 
-        sb.AppendLine("-- GENERATED by leanverify (walking-skeleton prototype). Do not edit.");
-        sb.AppendLine("-- Faithful semantics: C# int → Int32 (wrapping), long → Int64, uint → UInt32, ulong → UInt64.");
+        sb.AppendLine("-- GENERATED by leanverify (walking-skeleton prototype, phase 2). Do not edit.");
+        sb.AppendLine("-- Faithful semantics: int → Int32 (wrapping unless `checked`); `/`, `%`, `checked`, switch and");
+        sb.AppendLine("-- callee preconditions are fault *sites*, each with its own proof obligation.");
+        sb.AppendLine("import Prelude");
+        sb.AppendLine("open LeanVerify");
         sb.AppendLine("set_option linter.unusedVariables false");
+        sb.AppendLine("set_option linter.unusedSimpArgs false");
         sb.AppendLine();
 
-        foreach (var m in _defOrder)
+        foreach (var r in _records)
         {
-            var start = Line();
-            sb.AppendLine($"def {LeanName(m)} {Binders(m)} : {LeanType(m.ReturnType, Loc(m))} :=");
-            sb.AppendLine($"  {_bodies[m]}");
-            defs.Add(new DefSpan(LeanName(m), Loc(m), start, Line() - 1));
+            // @[ext, grind ext]: lets grind prove record equalities field by field (C# record value equality).
+            sb.AppendLine($"@[ext, grind ext] structure {TypeName(r)} where");
+            foreach (var p in RecordFields(r))
+                sb.AppendLine($"  {Ident(p.Name)} : {LeanType(p.Type, p.Locations.FirstOrDefault() ?? Location.None)}");
+            sb.AppendLine("  deriving DecidableEq, Repr");
             sb.AppendLine();
+        }
+
+        foreach (var mi in _defOrder)
+        {
+            var m = mi.Symbol;
+            var start = Line();
+            if (mi.RequiresDef is not null)
+            {
+                sb.Append(mi.RequiresDef);
+                sb.AppendLine();
+            }
+            sb.AppendLine($"def {LeanName(m)} {Binders(m)} : Result {LeanType(m.ReturnType, Loc(m))} := do");
+            sb.AppendLine(mi.Body);
+            var termStart = int.MaxValue;
+            if (mi.IsRecursive)
+            {
+                termStart = Line();
+                if (mi.Measure is not null) sb.AppendLine($"termination_by {mi.Measure}");
+                sb.AppendLine("decreasing_by");
+                sb.AppendLine("  all_goals (try simp only [" + string.Join(", ", RequiresDefsReachable(mi).Append("pure")) + "] at *)");
+                sb.AppendLine("  lv_decreasing");
+            }
+            defs.Add(new DefSpan(LeanName(m), Loc(m), start, Line() - 1, termStart, mi.DecreasesLocation));
+            sb.AppendLine();
+        }
+
+        // Safety obligations: every fault site in a verified method or in a non-verified helper it reaches.
+        foreach (var m in verified)
+        {
+            var mi = _info[m];
+            var sites = Reachable(mi, verifiedSet).SelectMany(x => x.Sites).ToList();
+            foreach (var site in sites)
+            {
+                var name = $"{LeanName(m)}.safe_s{site.Id}_{site.FaultKind}";
+                var via = SymbolEqualityComparer.Default.Equals(site.Owner, m) ? "" : $" (reached from '{m.Name}')";
+                var kind = site.FaultKind == "precondition" ? ObligationKind.Precondition : ObligationKind.Safety;
+                var ob = new Obligation(name, kind, site.Description + via, site.Location) { LeanStartLine = Line(), Parameters = Params(m) };
+                sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
+                sb.AppendLine($"    {Call(m)} ≠ .error ⟨.{site.FaultKind}, {site.Id}⟩ := by");
+                AppendProof(sb, mi, verifiedSet, extraUnfold: null);
+                ob.LeanEndLine = Line() - 1;
+                obligations.Add(ob);
+                sb.AppendLine();
+            }
         }
 
         foreach (var (m, pred, attr) in ensures)
         {
+            var mi = _info[m];
             var name = $"{LeanName(m)}.ensures_{pred.Name}";
             var args = string.Join(" ", m.Parameters.Select(p => Ident(p.Name)));
-            var hyps = _requires[m].Select((r, i) => $" (h{i} : {r} = true)");
-            var unfold = string.Join(", ", _defOrder.Select(LeanName));
-            var ob = new Obligation(name, "ensures", $"Postcondition '{pred.Name}' of '{m.Name}'",
-                attr.ApplicationSyntaxReference!.GetSyntax().GetLocation());
-            ob.LeanStartLine = Line();
-            sb.AppendLine($"theorem {name} {Binders(m)}{string.Concat(hyps)} :");
-            sb.AppendLine($"    {LeanName(pred)} {args} ({LeanName(m)} {args}) = true := by");
-            // Skeleton automation: unfold everything, case-split every `if`, finish with grind.
-            sb.AppendLine($"  simp only [{unfold}] at *");
-            sb.AppendLine("  repeat' split");
-            sb.AppendLine("  all_goals grind");
+            var ob = new Obligation(name, ObligationKind.Ensures, $"Postcondition '{pred.Name}' of '{m.Name}'",
+                attr.ApplicationSyntaxReference!.GetSyntax().GetLocation()) { LeanStartLine = Line(), Parameters = Params(m) };
+            sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
+            sb.AppendLine($"    ∀ result, {Call(m)} = .ok result → {LeanName(pred)} {args} result = .ok true := by");
+            if (!mi.IsRecursive) sb.AppendLine("  intro result hresult");
+            AppendProof(sb, mi, verifiedSet, extraUnfold: _info[pred]);
             ob.LeanEndLine = Line() - 1;
             obligations.Add(ob);
             sb.AppendLine();
@@ -130,13 +202,56 @@ sealed class Translator(Compilation compilation)
         };
     }
 
+    /// <summary>Skeleton proof strategy: unfold every non-recursive def involved (transparent calls, decision Q6),
+    /// functional induction for recursive methods, then the generic `lv_auto`.</summary>
+    void AppendProof(StringBuilder sb, MethodInfo mi, HashSet<IMethodSymbol> verified, MethodInfo? extraUnfold)
+    {
+        var involved = Reachable(mi, verified: null).ToList();
+        if (extraUnfold is not null) involved.AddRange(Reachable(extraUnfold, verified: null));
+        var unfold = involved.Where(x => !x.IsRecursive).Select(x => LeanName(x.Symbol))
+            .Concat(involved.Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires"))
+            .Distinct().ToList();
+        var simp = unfold.Count == 0 ? "" : $"try simp only [{string.Join(", ", unfold)}] at *";
+        if (mi.IsRecursive)
+            sb.AppendLine($"  fun_induction {Call(mi.Symbol)} <;> ({(simp == "" ? "skip" : simp)}) <;> lv_auto");
+        else
+        {
+            if (simp != "") sb.AppendLine($"  {simp}");
+            sb.AppendLine("  lv_auto");
+        }
+    }
+
+    /// <summary>The method and every method it (transitively) calls; when <paramref name="verified"/> is given,
+    /// stop at other verified methods (their own obligations cover their sites).</summary>
+    IEnumerable<MethodInfo> Reachable(MethodInfo root, HashSet<IMethodSymbol>? verified)
+    {
+        var seen = new HashSet<IMethodSymbol>(SymbolEqualityComparer.Default) { root.Symbol };
+        var stack = new Stack<MethodInfo>([root]);
+        while (stack.Count > 0)
+        {
+            var x = stack.Pop();
+            yield return x;
+            foreach (var c in x.Callees)
+                if (seen.Add(c) && (verified is null || !verified.Contains(c)))
+                    stack.Push(_info[c]);
+        }
+    }
+
+    IEnumerable<string> RequiresDefsReachable(MethodInfo mi) =>
+        Reachable(mi, null).Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires");
+
+    string Hyp(MethodInfo mi) => mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)";
+    static IReadOnlyList<(string, ITypeSymbol)> Params(IMethodSymbol m) => m.Parameters.Select(p => (Ident(p.Name), p.Type)).ToList();
+    static string Args(IMethodSymbol m) => string.Join(" ", m.Parameters.Select(p => Ident(p.Name)));
+    static string Call(IMethodSymbol m) => m.Parameters.Length == 0 ? LeanName(m) : $"{LeanName(m)} {Args(m)}";
+
     // ---- defs ---------------------------------------------------------------------------------
 
     void Visit(IMethodSymbol m)
     {
-        if (_done.Contains(m)) return;
-        if (!_visiting.Add(m))
-            throw new TranslationException($"Recursion ('{m.Name}') is not supported by the walking skeleton", Loc(m));
+        m = m.OriginalDefinition;
+        if (_info.ContainsKey(m)) return;
+        if (_visiting.Contains(m)) return; // recursion: handled by the caller marking IsRecursive
         RequireStatic(m);
         var decl = m.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax
             ?? throw new TranslationException($"'{m.Name}' has no source to translate (only methods in this project can be called)", Loc(m));
@@ -144,16 +259,46 @@ sealed class Translator(Compilation compilation)
         var body = model.GetOperation(decl) as IMethodBodyOperation
             ?? throw new TranslationException($"Could not get the body of '{m.Name}'", Loc(m));
         var block = body.BlockBody ?? body.ExpressionBody!;
+        foreach (var t in m.Parameters.Select(p => p.Type).Append(m.ReturnType)) NoteType(t, Loc(m));
 
-        var requires = new List<string>();
+        _visiting.Add(m);
+        // Visit callees first so defs are emitted in dependency order.
+        foreach (var call in block.Descendants().OfType<IInvocationOperation>())
+        {
+            var target = call.TargetMethod.OriginalDefinition;
+            if (target.ContainingType.ToDisplayString() == ContractType) continue;
+            if (_visiting.Contains(target) && !SymbolEqualityComparer.Default.Equals(target, m))
+                throw new TranslationException($"Mutual recursion ('{m.Name}' ↔ '{target.Name}') is not supported yet", call.Syntax.GetLocation());
+            Visit(target);
+        }
+        _visiting.Remove(m);
+
+        var mi = new MethodInfo { Symbol = m };
+        _info[m] = mi;
+        var saved = (_current, _nextTemp);
+        _current = mi;
+        _nextTemp = 1;
+
         var stmts = block.Operations.ToList();
-        // Leading Contract.Requires(...) calls become hypotheses, not code.
+        var requires = new List<IOperation>();
+        // Leading Contract.* calls are specification, not code.
         while (stmts.Count > 0 && stmts[0] is IExpressionStatementOperation { Operation: IInvocationOperation inv }
                && inv.TargetMethod.ContainingType.ToDisplayString() == ContractType)
         {
-            if (inv.TargetMethod.Name != "Requires")
-                throw new TranslationException($"Contract.{inv.TargetMethod.Name} is not supported yet", inv.Syntax.GetLocation());
-            requires.Add(Expr(inv.Arguments[0].Value));
+            switch (inv.TargetMethod.Name)
+            {
+                case "Requires": requires.Add(inv.Arguments[0].Value); break;
+                case "Decreases":
+                    var measure = new Block();
+                    var term = Expr(inv.Arguments[0].Value, measure);
+                    if (!measure.IsEmpty)
+                        throw new TranslationException("Decreases measure must not throw", inv.Syntax.GetLocation());
+                    mi.Measure = $"({term}).toInt.toNat";
+                    mi.DecreasesLocation = inv.Syntax.GetLocation();
+                    break;
+                default:
+                    throw new TranslationException($"Contract.{inv.TargetMethod.Name} is not supported yet", inv.Syntax.GetLocation());
+            }
             stmts.RemoveAt(0);
         }
         foreach (var s in stmts)
@@ -161,102 +306,373 @@ sealed class Translator(Compilation compilation)
                 if (d.TargetMethod.ContainingType.ToDisplayString() == ContractType)
                     throw new TranslationException("Contract calls must come first in the method body", d.Syntax.GetLocation());
 
-        // Visit callees first so defs are emitted in dependency order.
-        foreach (var call in block.Descendants().OfType<IInvocationOperation>())
-            if (call.TargetMethod.ContainingType.ToDisplayString() != ContractType)
-                Visit(call.TargetMethod.OriginalDefinition);
+        if (requires.Count > 0)
+        {
+            var rb = new Block();
+            var cond = Conjunction(requires, rb);
+            rb.Add($"pure {cond}");
+            mi.RequiresDef = $"def {LeanName(m)}.requires {Binders(m)} : Result Bool := do\n{Render(rb, 1)}\n";
+        }
 
-        _bodies[m] = Stmts(stmts, m);
-        _requires[m] = requires;
-        _visiting.Remove(m);
-        _done.Add(m);
-        _defOrder.Add(m);
+        var b = new Block();
+        Stmts(stmts, b);
+        mi.Body = Render(b, 1);
+        _defOrder.Add(mi);
+        (_current, _nextTemp) = saved;
     }
 
-    string Stmts(List<IOperation> stmts, IMethodSymbol m)
+    /// <summary>Short-circuit conjunction of contract conditions, so a later one may rely on an earlier one.</summary>
+    string Conjunction(List<IOperation> conds, Block b)
+    {
+        var first = Expr(conds[0], b);
+        if (conds.Count == 1) return first;
+        var rest = new Block();
+        var restTerm = Conjunction(conds.Skip(1).ToList(), rest);
+        if (rest.IsEmpty) return $"({first} && {restTerm})";
+        var t = Temp();
+        rest.Add($"pure {restTerm}");
+        b.Add($"let {t} ← if {first} then do");
+        foreach (var l in rest.Lines) b.Add("    " + l);
+        b.Add("  else pure false");
+        return t;
+    }
+
+    static string Render(Block b, int indent) => string.Join("\n", b.Lines.Select(l => new string(' ', indent * 2) + l));
+
+    string Temp() => $"t{_nextTemp++}";
+
+    Site NewSite(string kind, string description, IOperation at)
+    {
+        var s = new Site(_nextSite++, kind, description, at.Syntax.GetLocation(), _current.Symbol);
+        _current.Sites.Add(s);
+        return s;
+    }
+
+    /// <summary>Statements in continuation style: an `if` without `else` takes the rest of the block into both branches.</summary>
+    void Stmts(List<IOperation> stmts, Block b)
     {
         if (stmts.Count == 0)
-            throw new TranslationException($"'{m.Name}' can reach the end of a non-void method body", Loc(m));
+            throw new TranslationException($"'{_current.Symbol.Name}' can reach the end of a non-void method body", Loc(_current.Symbol));
         var s = stmts[0];
         var rest = stmts.Skip(1).ToList();
         switch (s)
         {
             case IReturnOperation { ReturnedValue: { } v }:
-                return Expr(v);
-            case IBlockOperation b:
-                return Stmts([.. b.Operations, .. rest], m);
+                var ret = Expr(v, b);
+                // Peephole: `let tN ← X; pure tN` ⇒ `X` (tail position). Keeps proofs free of a bind layer.
+                var bindAt = b.Lines.FindLastIndex(l => l.StartsWith($"let {ret} ← "));
+                if (bindAt >= 0 && b.Lines.Skip(bindAt + 1).All(l => l.StartsWith(" ")))
+                    b.Lines[bindAt] = b.Lines[bindAt][$"let {ret} ← ".Length..];
+                else
+                    b.Add($"pure {ret}");
+                return;
+            case IBlockOperation blk:
+                Stmts([.. blk.Operations, .. rest], b);
+                return;
             case IConditionalOperation c:
-                var whenTrue = Flatten(c.WhenTrue).Concat(rest).ToList();
-                var whenFalse = (c.WhenFalse is null ? [] : Flatten(c.WhenFalse)).Concat(rest).ToList();
-                return $"if {Expr(c.Condition)} then\n    {Indent(Stmts(whenTrue, m))}\n  else\n    {Indent(Stmts(whenFalse, m))}";
+                var cond = Expr(c.Condition, b);
+                var tb = new Block();
+                Stmts(Flatten(c.WhenTrue).Concat(rest).ToList(), tb);
+                var fb = new Block();
+                Stmts((c.WhenFalse is null ? [] : Flatten(c.WhenFalse)).Concat(rest).ToList(), fb);
+                b.Add($"if {cond} then");
+                foreach (var l in tb.Lines) b.Add("  " + l);
+                b.Add("else");
+                foreach (var l in fb.Lines) b.Add("  " + l);
+                return;
             case IVariableDeclarationGroupOperation g:
-                var lets = new StringBuilder();
                 foreach (var decl in g.Declarations)
                     foreach (var d in decl.Declarators)
                     {
                         var init = d.Initializer?.Value ?? decl.Initializer?.Value
                             ?? throw new TranslationException("Locals must be initialised", d.Syntax.GetLocation());
-                        lets.Append($"let {Ident(d.Symbol.Name)} : {LeanType(d.Symbol.Type, d.Syntax.GetLocation())} := {Expr(init)}\n  ");
+                        NoteType(d.Symbol.Type, d.Syntax.GetLocation());
+                        b.Add($"let {Ident(d.Symbol.Name)} : {LeanType(d.Symbol.Type, d.Syntax.GetLocation())} := {Expr(init, b)}");
                     }
-                return lets + Stmts(rest, m);
+                Stmts(rest, b);
+                return;
             case IExpressionStatementOperation { Operation: ISimpleAssignmentOperation { Target: ILocalReferenceOperation l } a }:
-                return $"let {Ident(l.Local.Name)} := {Expr(a.Value)}\n  " + Stmts(rest, m);
+                b.Add($"let {Ident(l.Local.Name)} := {Expr(a.Value, b)}");
+                Stmts(rest, b);
+                return;
+            case ISwitchOperation:
+                throw new TranslationException("switch *statements* are not supported yet — use a switch expression", s.Syntax.GetLocation());
             default:
                 throw new TranslationException($"Statement '{s.Kind}' is outside the walking-skeleton subset", s.Syntax.GetLocation());
         }
     }
 
     static IEnumerable<IOperation> Flatten(IOperation op) => op is IBlockOperation b ? b.Operations : [op];
-    static string Indent(string s) => s.Replace("\n", "\n  ");
 
-    string Expr(IOperation op) => op switch
+    /// <summary>Translate an expression to a *pure* Lean term, emitting `let tN ← …` lines into <paramref name="b"/>
+    /// for anything that can fault.</summary>
+    string Expr(IOperation op, Block b)
     {
-        ILiteralOperation { ConstantValue: { HasValue: true, Value: bool b } } => b ? "true" : "false",
-        ILiteralOperation { ConstantValue.HasValue: true } lit =>
-            $"({lit.ConstantValue.Value} : {LeanType(lit.Type!, lit.Syntax.GetLocation())})",
-        IParameterReferenceOperation p => Ident(p.Parameter.Name),
-        ILocalReferenceOperation l => Ident(l.Local.Name),
-        IParenthesizedOperation p => Expr(p.Operand),
-        IConversionOperation { Conversion.IsIdentity: true } c => Expr(c.Operand),
-        IConversionOperation { ConstantValue.HasValue: true } c when c.Type is not null =>
-            $"({c.ConstantValue.Value} : {LeanType(c.Type, c.Syntax.GetLocation())})",
-        IUnaryOperation { OperatorKind: UnaryOperatorKind.Not } u => $"(!{Expr(u.Operand)})",
-        IUnaryOperation { OperatorKind: UnaryOperatorKind.Minus, IsChecked: false } u => $"(-{Expr(u.Operand)})",
-        IBinaryOperation b => Binary(b),
-        IConditionalOperation { WhenFalse: not null } c =>
-            $"(if {Expr(c.Condition)} then {Expr(c.WhenTrue)} else {Expr(c.WhenFalse)})",
-        IInvocationOperation inv =>
-            $"({LeanName(inv.TargetMethod.OriginalDefinition)} {string.Join(" ", inv.Arguments.Select(a => Expr(a.Value)))})",
-        _ => throw new TranslationException($"Expression '{op.Kind}' ({op.Syntax}) is outside the walking-skeleton subset", op.Syntax.GetLocation()),
-    };
-
-    string Binary(IBinaryOperation b)
-    {
-        if (b.OperatorMethod is not null)
-            throw new TranslationException("User-defined operators are not supported", b.Syntax.GetLocation());
-        var (l, r) = (Expr(b.LeftOperand), Expr(b.RightOperand));
-        return b.OperatorKind switch
+        switch (op)
         {
-            BinaryOperatorKind.Add or BinaryOperatorKind.Subtract or BinaryOperatorKind.Multiply when b.IsChecked =>
-                throw new TranslationException("checked arithmetic needs the Result monad (not in the skeleton)", b.Syntax.GetLocation()),
-            BinaryOperatorKind.Add => $"({l} + {r})",
-            BinaryOperatorKind.Subtract => $"({l} - {r})",
-            BinaryOperatorKind.Multiply => $"({l} * {r})",
-            BinaryOperatorKind.Divide or BinaryOperatorKind.Remainder =>
-                throw new TranslationException("'/' and '%' can throw, which needs the Result monad (not in the skeleton)", b.Syntax.GetLocation()),
-            BinaryOperatorKind.LessThan => $"(decide ({l} < {r}))",
-            BinaryOperatorKind.LessThanOrEqual => $"(decide ({l} ≤ {r}))",
-            BinaryOperatorKind.GreaterThan => $"(decide ({l} > {r}))",
-            BinaryOperatorKind.GreaterThanOrEqual => $"(decide ({l} ≥ {r}))",
-            BinaryOperatorKind.Equals => $"(decide ({l} = {r}))",
-            BinaryOperatorKind.NotEquals => $"(decide ({l} ≠ {r}))",
-            BinaryOperatorKind.ConditionalAnd => $"({l} && {r})",
-            BinaryOperatorKind.ConditionalOr => $"({l} || {r})",
-            _ => throw new TranslationException($"Operator '{b.OperatorKind}' is outside the walking-skeleton subset", b.Syntax.GetLocation()),
-        };
+            case ILiteralOperation { ConstantValue: { HasValue: true, Value: bool v } }: return v ? "true" : "false";
+            case ILiteralOperation { ConstantValue.HasValue: true } lit:
+                return Num(lit.ConstantValue.Value!, lit.Type!, lit);
+            case IParameterReferenceOperation p: return Ident(p.Parameter.Name);
+            case ILocalReferenceOperation l: return Ident(l.Local.Name);
+            case IParenthesizedOperation p: return Expr(p.Operand, b);
+            case IConversionOperation { Conversion.IsIdentity: true } c: return Expr(c.Operand, b);
+            case IConversionOperation { ConstantValue.HasValue: true } c when c.Type is not null:
+                return Num(c.ConstantValue.Value!, c.Type, c);
+            case IUnaryOperation { OperatorKind: UnaryOperatorKind.Not } u: return $"(!{Expr(u.Operand, b)})";
+            case IUnaryOperation { OperatorKind: UnaryOperatorKind.Minus, IsChecked: false } u: return $"(-{Expr(u.Operand, b)})";
+            case IUnaryOperation { OperatorKind: UnaryOperatorKind.Plus } u: return Expr(u.Operand, b);
+            case IBinaryOperation bin: return Binary(bin, b);
+            case IConditionalOperation { WhenFalse: not null } c:
+            {
+                var cond = Expr(c.Condition, b);
+                var tb = new Block();
+                var t = Expr(c.WhenTrue, tb);
+                var fb = new Block();
+                var f = Expr(c.WhenFalse, fb);
+                if (tb.IsEmpty && fb.IsEmpty) return $"(if {cond} then {t} else {f})";
+                return BindIf(b, cond, tb, t, fb, f);
+            }
+            case IInvocationOperation inv:
+            {
+                var target = inv.TargetMethod.OriginalDefinition;
+                var args = inv.Arguments.Select(a => Expr(a.Value, b)).ToList();
+                var call = args.Count == 0 ? LeanName(target) : $"{LeanName(target)} {string.Join(" ", args)}";
+                var t = Temp();
+                _current.Callees.Add(target);
+                var isSelf = SymbolEqualityComparer.Default.Equals(target, _current.Symbol);
+                if (isSelf) _current.IsRecursive = true;
+                var hasRequires = isSelf ? HasRequires(target) : _info[target].RequiresDef is not null;
+                if (hasRequires)
+                {
+                    var site = NewSite("precondition", $"Precondition of '{target.Name}' may not hold at this call", inv);
+                    var pre = args.Count == 0 ? $"{LeanName(target)}.requires" : $"{LeanName(target)}.requires {string.Join(" ", args)}";
+                    b.Add($"let {t} ← callWithPre ({pre}) {site.Id} (fun _ => {call})");
+                }
+                else b.Add($"let {t} ← {call}");
+                return t;
+            }
+            case ISwitchExpressionOperation sw: return Switch(sw, b);
+            case IPropertyReferenceOperation { Instance: { } inst } prop when IsRecord(inst.Type):
+                return $"{Expr(inst, b)}.{Ident(prop.Property.Name)}";
+            case IObjectCreationOperation oc when IsRecord(oc.Type) && oc.Constructor is { } ctor:
+            {
+                NoteType(oc.Type!, oc.Syntax.GetLocation());
+                var fields = RecordFields((INamedTypeSymbol)oc.Type!).ToList();
+                if (oc.Initializer is not null || ctor.Parameters.Length != fields.Count)
+                    throw new TranslationException("Only positional record construction is supported", oc.Syntax.GetLocation());
+                var args = oc.Arguments.Select(a => Expr(a.Value, b));
+                return $"({TypeName((INamedTypeSymbol)oc.Type!)}.mk {string.Join(" ", args)})";
+            }
+            case IWithOperation w when IsRecord(w.Type):
+            {
+                var src = Expr(w.Operand, b);
+                var sets = w.Initializer!.Initializers.Select(i => i switch
+                {
+                    ISimpleAssignmentOperation { Target: IPropertyReferenceOperation p } a => $"{Ident(p.Property.Name)} := {Expr(a.Value, b)}",
+                    _ => throw new TranslationException("Unsupported 'with' initializer", i.Syntax.GetLocation()),
+                });
+                return $"{{ {src} with {string.Join(", ", sets)} }}";
+            }
+            default:
+                throw new TranslationException($"Expression '{op.Kind}' ({op.Syntax}) is outside the walking-skeleton subset", op.Syntax.GetLocation());
+        }
     }
 
+    bool HasRequires(IMethodSymbol m)
+    {
+        var decl = m.DeclaringSyntaxReferences.First().GetSyntax() as MethodDeclarationSyntax;
+        var model = compilation.GetSemanticModel(decl!.SyntaxTree);
+        var body = (IMethodBodyOperation)model.GetOperation(decl)!;
+        return (body.BlockBody ?? body.ExpressionBody!).Operations
+            .TakeWhile(s => s is IExpressionStatementOperation { Operation: IInvocationOperation inv } && inv.TargetMethod.ContainingType.ToDisplayString() == ContractType)
+            .Any(s => ((IInvocationOperation)((IExpressionStatementOperation)s).Operation).TargetMethod.Name == "Requires");
+    }
+
+    string BindIf(Block b, string cond, Block tb, string t, Block fb, string f)
+    {
+        var tmp = Temp();
+        tb.Add($"pure {t}");
+        fb.Add($"pure {f}");
+        b.Add($"let {tmp} ← if {cond} then do");
+        foreach (var l in tb.Lines) b.Add("    " + l);
+        b.Add("  else do");
+        foreach (var l in fb.Lines) b.Add("    " + l);
+        return tmp;
+    }
+
+    string Switch(ISwitchExpressionOperation sw, Block b)
+    {
+        var v = Expr(sw.Value, b);
+        // Build the arm chain from the last arm backwards.
+        Block? elseBlock = null;
+        string? elseTerm = null;
+        var exhaustive = false;
+        foreach (var arm in sw.Arms.Reverse())
+        {
+            var cond = Pattern(arm.Pattern, v, sw.Value.Type!);
+            var ab = new Block();
+            if (arm.Guard is not null)
+            {
+                var gb = new Block();
+                var g = Expr(arm.Guard, gb);
+                if (!gb.IsEmpty) throw new TranslationException("Switch guards must not throw", arm.Guard.Syntax.GetLocation());
+                cond = cond == "true" ? g : $"({cond} && {g})";
+            }
+            var term = Expr(arm.Value, ab);
+            if (cond == "true" && elseBlock is null)
+            {
+                (elseBlock, elseTerm, exhaustive) = (ab, term, true);
+                continue;
+            }
+            if (elseBlock is null)
+            {
+                var site = NewSite("switchNoMatch", "Switch expression may not match (SwitchExpressionException)", sw);
+                elseBlock = new Block();
+                elseBlock.Add($"fault .switchNoMatch {site.Id}");
+                elseTerm = null;
+            }
+            var nb = new Block();
+            ab.Add($"pure {term}");
+            nb.Add($"if {cond} then do");
+            foreach (var l in ab.Lines) nb.Add("    " + l);
+            nb.Add("  else do");
+            if (elseTerm is not null) elseBlock.Add($"pure {elseTerm}");
+            foreach (var l in elseBlock.Lines) nb.Add("    " + l);
+            (elseBlock, elseTerm) = (nb, null);
+        }
+        _ = exhaustive;
+        if (elseBlock is null) throw new TranslationException("Empty switch", sw.Syntax.GetLocation());
+        if (elseTerm is not null && elseBlock.IsEmpty) return elseTerm; // a lone discard arm
+        if (elseTerm is not null) elseBlock.Add($"pure {elseTerm}");
+        var t = Temp();
+        b.Add($"let {t} ← do");
+        foreach (var l in elseBlock.Lines) b.Add("    " + l);
+        return t;
+    }
+
+    string Pattern(IPatternOperation p, string v, ITypeSymbol type) => p switch
+    {
+        IDiscardPatternOperation => "true",
+        IConstantPatternOperation c => $"(decide ({v} = {ConstTerm(c.Value)}))",
+        IRelationalPatternOperation r => r.OperatorKind switch
+        {
+            BinaryOperatorKind.LessThan => $"(decide ({v} < {ConstTerm(r.Value)}))",
+            BinaryOperatorKind.LessThanOrEqual => $"(decide ({v} ≤ {ConstTerm(r.Value)}))",
+            BinaryOperatorKind.GreaterThan => $"(decide ({v} > {ConstTerm(r.Value)}))",
+            BinaryOperatorKind.GreaterThanOrEqual => $"(decide ({v} ≥ {ConstTerm(r.Value)}))",
+            _ => throw new TranslationException("Unsupported relational pattern", p.Syntax.GetLocation()),
+        },
+        IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.And } a => $"({Pattern(a.LeftPattern, v, type)} && {Pattern(a.RightPattern, v, type)})",
+        IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.Or } o => $"({Pattern(o.LeftPattern, v, type)} || {Pattern(o.RightPattern, v, type)})",
+        INegatedPatternOperation n => $"(!{Pattern(n.Pattern, v, type)})",
+        _ => throw new TranslationException($"Pattern '{p.Kind}' is outside the walking-skeleton subset", p.Syntax.GetLocation()),
+    };
+
+    string ConstTerm(IOperation op)
+    {
+        var b = new Block();
+        var t = Expr(op, b);
+        if (!b.IsEmpty) throw new TranslationException("Pattern constants must be constant", op.Syntax.GetLocation());
+        return t;
+    }
+
+    string Binary(IBinaryOperation bin, Block b)
+    {
+        if (bin.OperatorMethod is { } opm)
+        {
+            if (IsRecord(bin.LeftOperand.Type) && opm.IsImplicitlyDeclared && bin.OperatorKind is BinaryOperatorKind.Equals or BinaryOperatorKind.NotEquals)
+            {
+                var (rl, rr) = (Expr(bin.LeftOperand, b), Expr(bin.RightOperand, b));
+                return bin.OperatorKind == BinaryOperatorKind.Equals ? $"(decide ({rl} = {rr}))" : $"(decide ({rl} ≠ {rr}))";
+            }
+            throw new TranslationException("User-defined operators are not supported", bin.Syntax.GetLocation());
+        }
+
+        // && and || short-circuit: the right operand's faults only happen when it is evaluated.
+        if (bin.OperatorKind is BinaryOperatorKind.ConditionalAnd or BinaryOperatorKind.ConditionalOr)
+        {
+            var left = Expr(bin.LeftOperand, b);
+            var rb = new Block();
+            var right = Expr(bin.RightOperand, rb);
+            var and = bin.OperatorKind == BinaryOperatorKind.ConditionalAnd;
+            if (rb.IsEmpty) return and ? $"({left} && {right})" : $"({left} || {right})";
+            var other = new Block();
+            return and ? BindIf(b, left, rb, right, other, "false") : BindIf(b, left, other, "true", rb, right);
+        }
+
+        var (l, r) = (Expr(bin.LeftOperand, b), Expr(bin.RightOperand, b));
+        var isI32 = bin.Type?.SpecialType == SpecialType.System_Int32;
+        string Faulting(string fn, string kind, string what)
+        {
+            if (!isI32) throw new TranslationException($"{what} on '{bin.Type}' needs a prelude model (only int so far)", bin.Syntax.GetLocation());
+            var t = Temp();
+            var site = NewSite(kind, what, bin);
+            b.Add($"let {t} ← I32.{fn} {l} {r} {site.Id}");
+            return t;
+        }
+        switch (bin.OperatorKind)
+        {
+            case BinaryOperatorKind.Add when bin.IsChecked:
+                return Faulting("checkedAdd", "overflow", "checked '+' may overflow (OverflowException)");
+            case BinaryOperatorKind.Subtract when bin.IsChecked:
+                return Faulting("checkedSub", "overflow", "checked '-' may overflow (OverflowException)");
+            case BinaryOperatorKind.Multiply when bin.IsChecked:
+                return Faulting("checkedMul", "overflow", "checked '*' may overflow (OverflowException)");
+            case BinaryOperatorKind.Divide or BinaryOperatorKind.Remainder:
+            {
+                if (!isI32) throw new TranslationException("'/' and '%' only have a prelude model for int so far", bin.Syntax.GetLocation());
+                var fn = bin.OperatorKind == BinaryOperatorKind.Divide ? "div" : "rem";
+                var sym = fn == "div" ? "/" : "%";
+                var t = Temp();
+                // One site, two obligations: divide-by-zero and MinValue / -1.
+                var site = NewSite("divideByZero", $"'{sym}' may divide by zero (DivideByZeroException)", bin);
+                _current.Sites.Add(site with { FaultKind = "overflow", Description = $"'{sym}' may overflow on int.MinValue {sym} -1 (OverflowException)" });
+                b.Add($"let {t} ← I32.{fn} {l} {r} {site.Id}");
+                return t;
+            }
+            case BinaryOperatorKind.Add: return $"({l} + {r})";
+            case BinaryOperatorKind.Subtract: return $"({l} - {r})";
+            case BinaryOperatorKind.Multiply: return $"({l} * {r})";
+            case BinaryOperatorKind.LessThan: return $"(decide ({l} < {r}))";
+            case BinaryOperatorKind.LessThanOrEqual: return $"(decide ({l} ≤ {r}))";
+            case BinaryOperatorKind.GreaterThan: return $"(decide ({l} > {r}))";
+            case BinaryOperatorKind.GreaterThanOrEqual: return $"(decide ({l} ≥ {r}))";
+            case BinaryOperatorKind.Equals: return $"(decide ({l} = {r}))";
+            case BinaryOperatorKind.NotEquals: return $"(decide ({l} ≠ {r}))";
+            case BinaryOperatorKind.And when bin.Type?.SpecialType == SpecialType.System_Boolean: return $"({l} && {r})";
+            case BinaryOperatorKind.Or when bin.Type?.SpecialType == SpecialType.System_Boolean: return $"({l} || {r})";
+            default:
+                throw new TranslationException($"Operator '{bin.OperatorKind}' is outside the walking-skeleton subset", bin.Syntax.GetLocation());
+        }
+    }
+
+    string Num(object value, ITypeSymbol type, IOperation at) =>
+        type.SpecialType == SpecialType.System_Boolean ? ((bool)value ? "true" : "false")
+        : $"({value} : {LeanType(type, at.Syntax.GetLocation())})";
+
     // ---- names and types ----------------------------------------------------------------------
+
+    static bool IsRecord(ITypeSymbol? t) => t is INamedTypeSymbol { IsRecord: true, IsValueType: true };
+
+    static IEnumerable<IPropertySymbol> RecordFields(INamedTypeSymbol r)
+    {
+        var ctor = r.InstanceConstructors.FirstOrDefault(c => c.Parameters.Length > 0 && !c.IsImplicitlyDeclared)
+            ?? r.InstanceConstructors.First(c => c.Parameters.Length > 0);
+        return ctor.Parameters.Select(p => r.GetMembers(p.Name).OfType<IPropertySymbol>().Single());
+    }
+
+    void NoteType(ITypeSymbol t, Location at)
+    {
+        if (t is INamedTypeSymbol n && IsRecord(n))
+        {
+            if (!n.IsReadOnly) throw new TranslationException($"Record struct '{n.Name}' must be 'readonly' (no mutation)", at);
+            if (_records.Contains(n, SymbolEqualityComparer.Default)) return;
+            foreach (var f in RecordFields(n)) NoteType(f.Type, at);
+            _records.Add(n);
+        }
+        else LeanType(t, at);
+    }
 
     static void RequireStatic(IMethodSymbol m)
     {
@@ -280,6 +696,8 @@ sealed class Translator(Compilation compilation)
     static string LeanName(IMethodSymbol m) =>
         string.Join(".", m.ContainingType.ToDisplayString().Split('.').Append(m.Name).Select(Ident));
 
+    static string TypeName(INamedTypeSymbol t) => string.Join(".", t.ToDisplayString().Split('.').Select(Ident));
+
     static string Ident(string s) => LeanKeywords.Contains(s) ? $"«{s}»" : s;
 
     static string Binders(IMethodSymbol m) =>
@@ -292,6 +710,7 @@ sealed class Translator(Compilation compilation)
         SpecialType.System_UInt32 => "UInt32",
         SpecialType.System_UInt64 => "UInt64",
         SpecialType.System_Boolean => "Bool",
+        _ when IsRecord(t) => TypeName((INamedTypeSymbol)t),
         _ => throw new TranslationException($"Type '{t.ToDisplayString()}' is outside the walking-skeleton subset", at),
     };
 }

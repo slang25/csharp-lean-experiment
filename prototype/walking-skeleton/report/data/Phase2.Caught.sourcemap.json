@@ -1,0 +1,294 @@
+{
+  "obligations": [
+    {
+      "LeanName": "Samples.Shapes.MidNaive.safe_s1_divideByZero",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may divide by zero (DivideByZeroException)",
+      "leanLines": [
+        79,
+        82
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 13,
+        "column": 16
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidNaive.safe_s1_overflow",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may overflow on int.MinValue / -1 (OverflowException)",
+      "leanLines": [
+        84,
+        87
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 13,
+        "column": 16
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SafeDiv.safe_s2_divideByZero",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may divide by zero (DivideByZeroException)",
+      "leanLines": [
+        89,
+        92
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 20,
+        "column": 61
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SafeDiv.safe_s2_overflow",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may overflow on int.MinValue / -1 (OverflowException)",
+      "leanLines": [
+        94,
+        97
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 20,
+        "column": 61
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SignNoZero.safe_s3_switchNoMatch",
+      "kind": "Safety",
+      "Description": "Switch expression may not match (SwitchExpressionException)",
+      "leanLines": [
+        99,
+        102
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 24,
+        "column": 44
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.AddChecked.safe_s4_overflow",
+      "kind": "Safety",
+      "Description": "checked \u0027\u002B\u0027 may overflow (OverflowException)",
+      "leanLines": [
+        104,
+        107
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 35,
+        "column": 24
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo.safe_s5_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027SumTo\u0027 may not hold at this call",
+      "leanLines": [
+        109,
+        111
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 45,
+        "column": 33
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidOf.safe_s7_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027Mid\u0027 may not hold at this call",
+      "leanLines": [
+        113,
+        116
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 60,
+        "column": 46
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidOf.safe_s6_divideByZero",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may divide by zero (DivideByZeroException) (reached from \u0027MidOf\u0027)",
+      "leanLines": [
+        118,
+        121
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 65,
+        "column": 21
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidOf.safe_s6_overflow",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may overflow on int.MinValue / -1 (OverflowException) (reached from \u0027MidOf\u0027)",
+      "leanLines": [
+        123,
+        126
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 65,
+        "column": 21
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidNaive.ensures_Between",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027Between\u0027 of \u0027MidNaive\u0027",
+      "leanLines": [
+        128,
+        132
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 9,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo.ensures_NonNegative",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027NonNegative\u0027 of \u0027SumTo\u0027",
+      "leanLines": [
+        134,
+        136
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 40,
+        "column": 6
+      }
+    }
+  ],
+  "defs": [
+    {
+      "LeanName": "Samples.Shapes.MidNaive",
+      "leanLines": [
+        9,
+        13
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 10,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Between",
+      "leanLines": [
+        15,
+        16
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 16,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SafeDiv",
+      "leanLines": [
+        18,
+        23
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 20,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SignNoZero",
+      "leanLines": [
+        25,
+        33
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 24,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.AddChecked",
+      "leanLines": [
+        35,
+        39
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 32,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo",
+      "leanLines": [
+        41,
+        53
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 41,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.NonNegative",
+      "leanLines": [
+        55,
+        56
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 48,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.CountDown",
+      "leanLines": [
+        58,
+        67
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 52,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Mid",
+      "leanLines": [
+        69,
+        74
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 62,
+        "column": 16
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MidOf",
+      "leanLines": [
+        76,
+        77
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/Shapes.cs",
+        "line": 60,
+        "column": 23
+      }
+    }
+  ]
+}

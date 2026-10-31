@@ -37,6 +37,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - [Modelling .NET strings and collections faithfully in Lean](issues/03-strings-collections.md): `string` = bounded `Array UInt16` (not Lean `String`), `char` = `UInt16`; arrays/spans are bounded `Array` structures with `ImmutableArray` as `Option`; `T?` = `Option` with hand-written lifted operators; enums wrap their underlying integer; reference `==` is rejected
 - [Prior art: Aeneas, Hax, Verus, Dafny, SPARK and any .NET→prover efforts](issues/01-prior-art.md): copy Aeneas (opaque `Result`, `loop.spec` with invariant and measure); unchecked C# overflow wraps rather than erroring; ship our own contract class; differential testing needs proof-hygiene checks alongside it; no source-level C# translator exists, the nearest being LeanCIL (IL-level)
 - [Install Lean (elan) and confirm a hello-world Lake project builds](issues/05-install-lean.md): Lean v4.35.0 via elan is the default here; an `Int32` `clamp` postcondition proves with `grind` or with `simp`+`omega` in about 0.4 s cold; Lake rebuilds by content hash; raw `grind` failures print unreadable `BitVec` goals
+- [Walking skeleton: `Clamp` end to end](issues/06-walking-skeleton.md): works under `dotnet build` (about 1 s of Lean per project, errors land on `[Ensures]`); the real risks are user experience: weak contracts, unreadable failures, brittle text scraping
 
 ## Not yet specified
 

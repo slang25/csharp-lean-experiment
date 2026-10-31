@@ -20,4 +20,8 @@ public static class Contract
     /// <summary>Precondition. Erased at runtime; becomes a hypothesis of every proof obligation.</summary>
     [Conditional("LEANVERIFY_RUNTIME_CHECKS")]
     public static void Requires(bool condition) { }
+
+    /// <summary>Termination measure for a recursive method: must decrease (and stay ≥ 0) on every recursive call.</summary>
+    [Conditional("LEANVERIFY_RUNTIME_CHECKS")]
+    public static void Decreases(int measure) { }
 }

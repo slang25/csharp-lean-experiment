@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 out=report/data; rm -rf "$out"; mkdir -p "$out"
 dotnet build src/LeanVerify.Tool -v q -nologo > "$out/tool-build.txt" 2>&1
-for s in Clamp.Passing Clamp.Failing Unsupported; do
+for s in Clamp.Passing Clamp.Failing Unsupported Phase2.Proven Phase2.Caught; do
   rm -rf samples/$s/obj samples/$s/bin
   start=$(date +%s.%N)
   dotnet build samples/$s -nologo 2>&1 | grep -E "leanverify|error LV" | sort -u \
@@ -14,4 +14,9 @@ for s in Clamp.Passing Clamp.Failing Unsupported; do
   lean=samples/$s/obj/Debug/net10.0/leanverify/lean
   [ -f $lean/Generated.lean ] && cp $lean/Generated.lean "$out/$s.lean" && cp $lean/sourcemap.json "$out/$s.sourcemap.json" && cp $lean/lake.log "$out/$s.lake.log"
 done
+# Executability: the generated Lean defs vs the real .NET runtime on the same inputs.
+lean=samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean
+{ awk '/^theorem/{exit} {print}' $lean/Generated.lean; cat diffcheck/Eval.lean.in; } > $lean/Eval.lean
+(cd $lean && lake env lean Eval.lean 2>/dev/null | grep -E "^Except") > "$out/eval-lean.txt"
+dotnet run --project diffcheck 2>/dev/null | grep -v NETSDK > "$out/eval-dotnet.txt"
 python3 report/make-report.py

@@ -50,14 +50,15 @@ catch (TranslationException ex)
 Directory.CreateDirectory(outDir);
 File.WriteAllText(Path.Combine(outDir, "lean-toolchain"), toolchain + "\n");
 File.WriteAllText(Path.Combine(outDir, "lakefile.toml"),
-    "name = \"generated\"\ndefaultTargets = [\"Generated\"]\n\n[[lean_lib]]\nname = \"Generated\"\n");
+    "name = \"generated\"\ndefaultTargets = [\"Generated\"]\n\n[[lean_lib]]\nname = \"Generated\"\nroots = [\"Prelude\", \"Generated\"]\n");
+File.Copy(Path.Combine(AppContext.BaseDirectory, "Prelude.lean"), Path.Combine(outDir, "Prelude.lean"), overwrite: true);
 var leanFile = Path.Combine(outDir, "Generated.lean");
 File.WriteAllText(leanFile, translation.LeanSource);
 File.WriteAllText(Path.Combine(outDir, "sourcemap.json"), JsonSerializer.Serialize(new
 {
     obligations = translation.Obligations.Select(o => new
     {
-        o.LeanName, o.Kind, leanLines = new[] { o.LeanStartLine, o.LeanEndLine }, csharp = Describe(o.CSharpLocation),
+        o.LeanName, kind = o.Kind.ToString(), o.Description, leanLines = new[] { o.LeanStartLine, o.LeanEndLine }, csharp = Describe(o.CSharpLocation),
     }),
     defs = translation.Defs.Select(d => new
     {
@@ -93,12 +94,25 @@ foreach (var e in errors)
     if (ob is not null)
     {
         if (!failed.Add(ob.LeanName)) continue; // one diagnostic per obligation
-        Report(ob.CSharpLocation, "LV0001",
-            $"{ob.Description} could not be proven: {Summarise(e.Message)} [Lean: {ob.LeanName}; full goal in {logPath}]");
+        var (code, text) = ob.Kind switch
+        {
+            ObligationKind.Ensures => ("LV0001", $"{ob.Description} could not be proven"),
+            ObligationKind.Safety => ("LV0006", $"Could not prove this never throws: {ob.Description}"),
+            _ => ("LV0007", ob.Description),
+        };
+        var cex = Counterexample(e.Detail, ob.Parameters);
+        Report(ob.CSharpLocation, code, cex is null
+            ? $"{text}: {Summarise(e.Message)} [Lean: {ob.LeanName}]"
+            : $"{text}. Possible counterexample: {cex} [Lean: {ob.LeanName}]");
         continue;
     }
     var def = translation.Defs.FirstOrDefault(d => e.Line >= d.LeanStartLine && e.Line <= d.LeanEndLine);
-    if (def is not null)
+    if (def is not null && e.Line >= def.TerminationStartLine)
+    {
+        if (!failed.Add(def.LeanName + ".termination")) continue;
+        Report(def.DecreasesLocation ?? def.CSharpLocation, "LV0005", $"Could not prove '{def.LeanName.Split('.').Last()}' terminates: {Summarise(e.Message)}");
+    }
+    else if (def is not null)
         Report(def.CSharpLocation, "LV0003", $"Generated Lean for '{def.LeanName}' does not elaborate (translator bug): {Summarise(e.Message)}");
     else
         Console.WriteLine($"{leanFile}({e.Line},{e.Column + 1}): error LV0004: unmapped Lean error: {Summarise(e.Message)}");
@@ -106,7 +120,7 @@ foreach (var e in errors)
 if (proc.ExitCode != 0 && errors.Count == 0)
     return Fail("LV9003", $"lake build failed without a Lean error (see {logPath})");
 
-var proven = translation.Obligations.Count - failed.Count;
+var proven = translation.Obligations.Count - failed.Count(f => !f.EndsWith(".termination"));
 Console.WriteLine($"leanverify: {translation.VerifiedMethodCount} verified method(s), {proven}/{translation.Obligations.Count} obligation(s) proven in {sw.Elapsed.TotalSeconds:F1}s (Lean project: {outDir})");
 return failed.Count == 0 && proc.ExitCode == 0 ? 0 : 1;
 
@@ -145,13 +159,46 @@ static string Summarise(string message)
     return first.Length > 200 ? first[..200] + "…" : first;
 }
 
-static IEnumerable<(int Line, int Column, string Message)> ParseLeanErrors(string output)
+static IEnumerable<(int Line, int Column, string Message, string Detail)> ParseLeanErrors(string output)
 {
     // Lake prints e.g. "error: Generated.lean:12:2: `grind` failed" followed by indented detail lines.
     var rx = new Regex(@"^error: (?<file>[^\s:]+\.lean):(?<line>\d+):(?<col>\d+): (?<msg>.*)$");
-    foreach (var line in output.Split('\n'))
+    var lines = output.Split('\n');
+    for (var i = 0; i < lines.Length; i++)
     {
-        var m = rx.Match(line.TrimEnd('\r'));
-        if (m.Success) yield return (int.Parse(m.Groups["line"].Value), int.Parse(m.Groups["col"].Value), m.Groups["msg"].Value);
+        var m = rx.Match(lines[i].TrimEnd('\r'));
+        if (!m.Success) continue;
+        var end = i + 1;
+        while (end < lines.Length && !lines[end].StartsWith("error:") && !lines[end].StartsWith("warning:")) end++;
+        yield return (int.Parse(m.Groups["line"].Value), int.Parse(m.Groups["col"].Value), m.Groups["msg"].Value,
+            string.Join("\n", lines[i..end]));
     }
 }
+
+// grind's failure report includes "[cutsat] Assignment satisfying linear constraints": a model of the
+// negated goal. When it pins every parameter, that's a counterexample we can show in C# terms.
+static string? Counterexample(string detail, IReadOnlyList<(string Name, ITypeSymbol Type)> parameters)
+{
+    if (parameters.Count == 0 || !detail.Contains("[cutsat] Assignment")) return null;
+    var values = new Dictionary<string, string>();
+    foreach (Match m in Regex.Matches(detail, @"\[assign\] (?<name>[A-Za-z_][A-Za-z0-9_]*)(?<sfx>\.toInt|\.toNat)? := (?<v>-?\d+)\s*$", RegexOptions.Multiline))
+    {
+        var name = m.Groups["name"].Value;
+        var signed = parameters.FirstOrDefault(p => p.Name == name).Type?.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64;
+        // For signed C# types prefer the .toInt view (the raw BitVec value is unsigned).
+        if (m.Groups["sfx"].Value == ".toInt" || !values.ContainsKey(name) && !(signed && m.Groups["sfx"].Value == ""))
+            values[name] = m.Groups["v"].Value;
+        else if (!values.ContainsKey(name)) values[name] = m.Groups["v"].Value;
+    }
+    var shown = parameters.Where(p => values.ContainsKey(p.Name)).ToList();
+    if (shown.Count == 0) return null;
+    var text = string.Join(", ", shown.Select(p => $"{p.Name} = {Pretty(values[p.Name], p.Type)}"));
+    return shown.Count < parameters.Count ? text + " (other parameters unconstrained)" : text;
+}
+
+static string Pretty(string v, ITypeSymbol t) => (t.SpecialType, v) switch
+{
+    (SpecialType.System_Int32, "2147483647") => "int.MaxValue",
+    (SpecialType.System_Int32, "-2147483648") => "int.MinValue",
+    _ => v,
+};

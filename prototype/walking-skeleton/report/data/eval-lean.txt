@@ -1,0 +1,4 @@
+Except.error { kind := LeanVerify.FaultKind.overflow, site := 2 }
+Except.ok 0
+Except.error { kind := LeanVerify.FaultKind.switchNoMatch, site := 3 }
+Except.ok (-97483648)

@@ -2,10 +2,11 @@
   "obligations": [
     {
       "LeanName": "Samples.MathUtil.Clamp.ensures_InRange",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027InRange\u0027 of \u0027Clamp\u0027",
       "leanLines": [
-        41,
-        45
+        51,
+        55
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -15,10 +16,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.Clamp.ensures_IdentityWhenInRange",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IdentityWhenInRange\u0027 of \u0027Clamp\u0027",
       "leanLines": [
-        47,
-        51
+        57,
+        61
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -28,10 +30,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.ClampSwapped.ensures_InRange",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027InRange\u0027 of \u0027ClampSwapped\u0027",
       "leanLines": [
-        53,
-        57
+        63,
+        67
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -41,10 +44,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.ClampSwapped.ensures_IdentityWhenInRange",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IdentityWhenInRange\u0027 of \u0027ClampSwapped\u0027",
       "leanLines": [
-        59,
-        63
+        69,
+        73
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -54,10 +58,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.ClampSwapped.ensures_AtTopWhenAbove",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027AtTopWhenAbove\u0027 of \u0027ClampSwapped\u0027",
       "leanLines": [
-        65,
-        69
+        75,
+        79
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -67,10 +72,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.ClampNoRequires.ensures_InRange",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027InRange\u0027 of \u0027ClampNoRequires\u0027",
       "leanLines": [
-        71,
-        75
+        81,
+        85
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -80,10 +86,11 @@
     },
     {
       "LeanName": "Samples.MathUtil.Increment.ensures_Grows",
-      "Kind": "ensures",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027Grows\u0027 of \u0027Increment\u0027",
       "leanLines": [
-        77,
-        81
+        87,
+        91
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -96,8 +103,8 @@
     {
       "LeanName": "Samples.MathUtil.Clamp",
       "leanLines": [
-        5,
-        12
+        9,
+        19
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -108,8 +115,8 @@
     {
       "LeanName": "Samples.MathUtil.InRange",
       "leanLines": [
-        14,
-        15
+        21,
+        22
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -120,8 +127,8 @@
     {
       "LeanName": "Samples.MathUtil.IdentityWhenInRange",
       "leanLines": [
-        17,
-        18
+        24,
+        25
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -132,8 +139,8 @@
     {
       "LeanName": "Samples.MathUtil.ClampSwapped",
       "leanLines": [
-        20,
-        27
+        27,
+        37
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -144,8 +151,8 @@
     {
       "LeanName": "Samples.MathUtil.AtTopWhenAbove",
       "leanLines": [
-        29,
-        30
+        39,
+        40
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -156,8 +163,8 @@
     {
       "LeanName": "Samples.MathUtil.ClampNoRequires",
       "leanLines": [
-        32,
-        33
+        42,
+        43
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -168,8 +175,8 @@
     {
       "LeanName": "Samples.MathUtil.Increment",
       "leanLines": [
-        35,
-        36
+        45,
+        46
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",
@@ -180,8 +187,8 @@
     {
       "LeanName": "Samples.MathUtil.Grows",
       "leanLines": [
-        38,
-        39
+        48,
+        49
       ],
       "csharp": {
         "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/MathUtil.cs",

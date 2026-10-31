@@ -5,9 +5,11 @@ import html, json, re, pathlib, datetime
 root = pathlib.Path(__file__).resolve().parent.parent
 data = root / "report" / "data"
 samples = [
-    ("Clamp.Passing", "Passing", "A correct Clamp with two postconditions, plus ClampPercent, which calls it."),
-    ("Clamp.Failing", "Failing", "Four deliberate mistakes: a real bug, a bug only a stronger contract catches, a missing precondition, and overflow."),
-    ("Unsupported", "Unsupported", "A loop, which is outside the walking-skeleton subset."),
+    ("Clamp.Passing", "Passing", "MathUtil.cs", 1, "A correct Clamp with two postconditions, plus ClampPercent, which calls it. (Phase 2 adds a fourth obligation: Clamp's precondition at ClampPercent's call.)"),
+    ("Clamp.Failing", "Failing", "MathUtil.cs", 1, "Four deliberate mistakes: a real bug, a bug only a stronger contract catches, a missing precondition, and overflow."),
+    ("Unsupported", "Unsupported", "MathUtil.cs", 1, "A loop, which is outside the walking-skeleton subset."),
+    ("Phase2.Proven", "Proven", "Shapes.cs", 2, "Division, checked arithmetic, a switch expression, recursion with Decreases, records with `with` and ==, and a caller that must meet a callee's precondition. Everything here should prove."),
+    ("Phase2.Caught", "Caught", "Shapes.cs", 2, "One deliberate bug per method. Every one should be reported at the right C# span, most with a possible counterexample."),
 ]
 diag_rx = re.compile(r"^(?P<file>[^(]+)\((?P<l>\d+),(?P<c>\d+),(?P<el>\d+),(?P<ec>\d+)\): error (?P<code>LV\d+): (?P<msg>.*)$")
 
@@ -34,9 +36,9 @@ def grind_excerpt(log, theorem_line):
             return "\n".join(out)
     return None
 
-sections, tabs = [], []
-for idx, (proj, label, blurb) in enumerate(samples):
-    src = (root / "samples" / proj / "MathUtil.cs").read_text()
+sections, tabs = {1: [], 2: []}, {1: [], 2: []}
+for idx, (proj, label, srcfile, phase, blurb) in enumerate(samples):
+    src = (root / "samples" / proj / srcfile).read_text()
     build = (data / f"{proj}.build.txt").read_text() if (data / f"{proj}.build.txt").exists() else ""
     secs = float((data / f"{proj}.seconds.txt").read_text()) if (data / f"{proj}.seconds.txt").exists() else 0
     diags, summary = {}, []
@@ -44,6 +46,7 @@ for idx, (proj, label, blurb) in enumerate(samples):
         m = diag_rx.match(line.strip())
         if m:
             msg = re.sub(r"\[Lean: ([^;]+);.*\]$", r"[Lean: \1]", m["msg"])
+            msg = re.sub(r": \(deterministic\) timeout at `whnf`.*?(\[Lean)", r": timed out \1", msg)
             diags.setdefault(int(m["l"]), []).append({"code": m["code"], "msg": msg})
         elif "leanverify:" in line:
             summary.append(line.strip())
@@ -74,9 +77,10 @@ for idx, (proj, label, blurb) in enumerate(samples):
                          '<p class="muted">The counterexample is <code>x = int.MaxValue</code>, but it is buried in BitVec/toNat '
                          'facts. This is why the diagnostic only says "`grind` failed".</p>',
                          code_block(ex, lang="log")]
-    tabs.append(f'<button class="tab{" active" if idx == 0 else ""}" data-t="t{idx}">{label}'
+    first = not tabs[phase]
+    tabs[phase].append(f'<button class="tab{" active" if first else ""}" data-t="t{idx}" data-g="g{phase}">{label}'
                 f' <span class="pill {status}">{"✓" if status == "pass" else "✗"}</span></button>')
-    sections.append(f'<section id="t{idx}" class="panel{" active" if idx == 0 else ""}">{"".join(body)}</section>')
+    sections[phase].append(f'<section id="t{idx}" class="panel g{phase}{" active" if first else ""}">{"".join(body)}</section>')
 
 findings = [
     ("The pipeline works end to end, at a cost of about a second.",
@@ -100,7 +104,7 @@ findings = [
      "The four failures produced a <code>lake.log</code> of about 1,200 lines of <code>grind</code> diagnostics in "
      "<code>BitVec</code>/<code>toNat</code> terms, so the C# diagnostic can only say \"`grind` failed\". A counterexample "
      "(<code>x = 2147483647</code>) would say everything. This is concrete input for <b>Mapping Lean failures back to C# "
-     "diagnostics and proof stubs</b>."),
+     "diagnostics and proof stubs</b>. <i>Phase 2 update: diagnostics now include possible counterexamples (see above).</i>"),
     ("Scraping Lake's text output is brittle.",
      "Lean's errors come out as <code>error: Generated.lean:45:12: msg</code>, not as the <code>file:l:c: error:</code> the research "
      "expected, and the first regex missed them all. Lake already calls <code>lean --json</code> internally. The real tool should "
@@ -121,6 +125,60 @@ findings = [
      "<code>else</code> duplicates the code after it, which could blow up exponentially on long methods."),
 ]
 findings_html = "".join(f"<li><p class='ft'>{t}</p><p>{b}</p></li>" for t, b in findings)
+
+findings2 = [
+    ("Shape: one plain <code>def</code> per method, returning <code>Result T := Except Fault T</code>, written in do-notation.",
+     "Each expression is flattened so that anything which can throw gets its own <code>let tN ← …</code> line with a numbered "
+     "<b>site</b>: <code>I32.div a b 3</code>, <code>I32.checkedAdd a b 4</code>, <code>fault .switchNoMatch 5</code>. Unchecked "
+     "<code>+ - *</code> stay pure and wrap. The <code>Fault</code> records <i>which</i> site threw, so absence of runtime errors "
+     "becomes one small theorem per site and kind: <code>M args ≠ .error ⟨.divideByZero, 3⟩</code>. A failure points at the exact "
+     "<code>/</code> in the C#, not at the method. <code>/</code> gets two obligations, divide-by-zero and "
+     "<code>MinValue / -1</code>."),
+    ("Preconditions are ghost checks at call sites.",
+     "<code>Contract.Requires</code> becomes a <code>M.requires</code> def. A call to a method that has one becomes "
+     "<code>callWithPre (G.requires args) site (fun h =&gt; G args)</code>, a fault that can never happen once its obligation is "
+     "proven. This gives the caller's precondition obligation (LV0007) for free. Because the check passes its proof <code>h</code> "
+     "to the call, the <b>callee's precondition is also in scope for termination</b>, which is exactly what <code>SumTo</code> needed."),
+    ("One generic tactic, <code>lv_auto</code>, proved all 16 true obligations, in about 1.6 s for 12 of them.",
+     "Unfold the defs involved, split every <code>if</code>/<code>match</code>, rewrite fixed-width comparisons into "
+     "<code>toInt</code> form, then <code>grind</code> with the <code>BitVec</code> overflow predicates unfolded. Recursive methods "
+     "get <code>fun_induction</code> first, using Lean's generated functional induction principle. Records are "
+     "<code>@[ext, grind ext]</code> structures, so <code>grind</code> proves C# record value equality field by field."),
+    ("Recursive postconditions must be inductive, exactly like loop invariants.",
+     "<code>SumTo</code> with <code>result ≥ 0</code> is <i>true</i> but can't be proven: the induction hypothesis doesn't rule "
+     "out <code>n + SumTo(n-1)</code> overflowing. <code>0 ≤ result ≤ n * 1000</code> proves instantly. Users will need to learn "
+     "to strengthen contracts. That's evidence for <b>Translating loops and invariants into recursion and obligations</b>, and "
+     "for showing \"not inductive\" differently from \"false\"."),
+    ("<b>grind already produces counterexamples.</b>",
+     "When <code>grind</code> fails, its report includes a <code>[cutsat] Assignment</code>, a model of the negated goal. Reading the "
+     "parameter values out of it turns 5 of 7 failures into messages like <code>checked '+' may overflow. Possible counterexample: "
+     "a = int.MaxValue, b = 1</code>. It's labelled \"possible\" because <code>grind</code> is incomplete and the model can be "
+     "spurious. Running the Lean <code>#eval</code>, or the C# itself, on the values would confirm it. That's cheap, and it's the "
+     "obvious next step for <b>Mapping Lean failures back to C# diagnostics and proof stubs</b>. <code>SafeDiv</code>'s "
+     "<code>MinValue / -1</code> had no model, because <code>grind</code> gave up in bit-level reasoning."),
+    ("The generated Lean is executable and matches .NET.",
+     "The table below runs the same inputs through Lean's <code>#eval</code> on the generated defs and through the real .NET runtime. "
+     "This is the basis for <b>Design of the differential-testing harness</b>."),
+    ("Proof-friendliness drove three translation choices.",
+     "(1) A tail-position <code>let t ← if …; pure t</code> defeated functional induction, so a peephole emits the <code>if</code> "
+     "directly. (2) <code>simp_wf</code> rewrote the <code>toInt.toNat</code> termination measure into a form "
+     "<code>grind</code> couldn't use, so it was dropped. (3) Without <code>grind ext</code>, record equality failed. The generated "
+     "shape and the tactic have to be designed together, and that's what this prototype mainly shows."),
+    ("Not covered yet.",
+     "Loops (which belong to the loop-invariants ticket); <code>long</code>/<code>uint</code> faulting operations, since the prelude "
+     "only models <code>int</code>; using a callee's proven postconditions instead of unfolding (recursive callees are currently "
+     "opaque, so a caller can't prove anything about their result); and mutual recursion. "
+     "<code>Contract.Decreases</code> only takes <code>int</code>."),
+]
+findings2_html = "".join(f"<li><p class='ft'>{t}</p><p>{b}</p></li>" for t, b in findings2)
+
+lean_evals = (data / "eval-lean.txt").read_text().splitlines() if (data / "eval-lean.txt").exists() else []
+net_evals = (data / "eval-dotnet.txt").read_text().splitlines() if (data / "eval-dotnet.txt").exists() else []
+eval_rows = "".join(
+    f"<tr><td><code>{esc(n.split(' ')[0])}</code></td><td><code>{esc(' '.join(n.split(' ')[1:]))}</code></td><td><code>{esc(l)}</code></td></tr>"
+    for n, l in zip(net_evals, lean_evals))
+eval_table = f"<table class='evals'><tr><th>call</th><th>.NET runtime</th><th>Lean <code>#eval</code> of the generated def</th></tr>{eval_rows}</table>"
+prelude_src = (root / "src" / "LeanVerify.Tool" / "Prelude.lean").read_text()
 
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,21 +202,40 @@ h1 {{ font-size:24px; margin:0 0 4px }} h2 {{ font-size:18px; margin:32px 0 10px
 .ln {{ display:flex; white-space:pre }} .ln .no {{ width:3.2em; text-align:right; padding-right:10px; color:var(--muted); user-select:none; flex:none }}
 .ln.has-diag {{ background:color-mix(in srgb, var(--fail) 12%, transparent) }}
 .diag {{ margin:2px 10px 6px 3.2em; padding:4px 8px; border-left:3px solid var(--fail); color:var(--fail); white-space:normal; font-size:12px }} .diag .code {{ all:unset; font-weight:700 }}
+table.evals {{ border-collapse:collapse; font-size:13px }} table.evals td, table.evals th {{ border:1px solid var(--line); padding:4px 10px; text-align:left }}
+details {{ margin-top:16px }} summary {{ cursor:pointer; color:var(--muted) }}
 ol.findings li {{ margin-bottom:10px }} ol.findings p {{ margin:2px 0 }} .ft {{ font-weight:600 }}
 </style></head><body><main>
-<p class="muted">PROTOTYPE · wayfinder ticket <b>Walking skeleton: <code>Clamp</code> end to end</b> · branch <code>prototype/walking-skeleton</code> · generated {datetime.date.today().isoformat()}</p>
+<p class="muted">PROTOTYPE · wayfinder tickets <b>Walking skeleton: <code>Clamp</code> end to end</b> and <b>What the generated Lean looks like</b> · branch <code>prototype/walking-skeleton</code> · generated {datetime.date.today().isoformat()}</p>
 <h1>LeanVerify walking skeleton</h1>
-<p>Question: can one verified method go all the way from <code>[LeanVerify]</code> through Roslyn, generated <code>.lean</code> and <code>lake build</code>,
+<p class="muted">Phase 2 is at the top, and phase 1 (plumbing, already accepted) is below it.</p>
+<p>Phase 1 question: can one verified method go all the way from <code>[LeanVerify]</code> through Roslyn, generated <code>.lean</code> and <code>lake build</code>,
 and come back as a C# diagnostic on the contract's location? What does the cheapest real pipeline look like, and which risks does it expose?</p>
-<div class="card verdict"><b>Verdict: yes.</b> The pipeline works under <code>dotnet build</code> in about a second of Lean time per project. Failed
+<div class="card verdict"><b>Phase 1 verdict: yes.</b> The pipeline works under <code>dotnet build</code> in about a second of Lean time per project. Failed
 contracts become clickable <code>error LV0001</code>s on the <code>[Ensures]</code> attribute, and unsupported code becomes <code>LV0002</code> at the
 construct. The riskiest parts turned out to be the <b>user experience</b> (unreadable failures, contracts too weak to catch bugs), not the plumbing.</div>
 <div class="pipeline"><span class="step">[LeanVerify] C#</span>→<span class="step">CoreCompile</span>→<span class="step">@(CscCommandLineArgs) → csc.rsp</span>→<span class="step">leanverify: rebuild Compilation</span>→<span class="step">IOperation → Lean defs + theorems</span>→<span class="step">lake build (obj/)</span>→<span class="step">source map</span>→<span class="step">file(l,c): error LVxxxx</span></div>
-<h2>Samples</h2>
-<p class="muted">Each tab is a separate csproj built from clean with <code>dotnet build</code>. Red lines are where MSBuild placed the errors.</p>
-<div class="tabs">{"".join(tabs)}</div>
-{"".join(sections)}
-<h2>What the skeleton taught us</h2>
+<h2>Phase 2: what the generated Lean looks like</h2>
+<p>Wayfinder ticket <b>What the generated Lean looks like</b>. Instead of hand-writing Lean for representative methods, the
+skeleton's translator was extended to generate it: the <code>Result</code> monad, fault sites, <code>checked</code>,
+<code>/</code> and <code>%</code>, switch expressions, recursion with <code>Contract.Decreases</code>, records, and callee
+preconditions.</p>
+<div class="card verdict"><b>Verdict:</b> the shallow monadic shape (ADR 0001) works. Per-site fault obligations give
+precise, actionable diagnostics. One generic tactic proved every true obligation. <code>grind</code>'s failure model gives
+counterexamples almost for free.</div>
+<div class="tabs">{"".join(tabs[2])}</div>
+{"".join(sections[2])}
+<h3>Executability: the same calls in .NET and in Lean</h3>
+{eval_table}
+<h3>What phase 2 taught us</h3>
+<ol class="findings">{findings2_html}</ol>
+<details><summary>The hand-written prelude (<code>Prelude.lean</code>, trusted)</summary>{code_block(prelude_src, lang="lean")}</details>
+
+<h2>Phase 1: plumbing</h2>
+<p class="muted">Each tab is a separate csproj built from clean with <code>dotnet build</code>. Red lines are where MSBuild placed the errors. These now run through the phase-2 translator.</p>
+<div class="tabs">{"".join(tabs[1])}</div>
+{"".join(sections[1])}
+<h3>What phase 1 taught us</h3>
 <ol class="findings">{findings_html}</ol>
 <h2>Try it</h2>
 <div class="card"><code>git checkout prototype/walking-skeleton &amp;&amp; prototype/walking-skeleton/run-demo.sh</code> rebuilds everything and regenerates this page.
@@ -166,7 +243,7 @@ To try a single project, run <code>dotnet build prototype/walking-skeleton/sampl
 </main>
 <script>
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {{
-  document.querySelectorAll('.tab,.panel').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll(`.tab[data-g=${{b.dataset.g}}], .panel.${{b.dataset.g}}`).forEach(e => e.classList.remove('active'));
   b.classList.add('active'); document.getElementById(b.dataset.t).classList.add('active');
 }});
 </script></body></html>"""

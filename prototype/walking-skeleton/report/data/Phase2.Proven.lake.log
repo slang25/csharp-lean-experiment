@@ -1,0 +1,5 @@
+✔ [2/4] Built Prelude (280ms)
+✔ [3/4] Built Generated (843ms)
+Build completed successfully (4 jobs).
+info: generated: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date

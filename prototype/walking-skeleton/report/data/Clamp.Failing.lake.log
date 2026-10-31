@@ -1,35 +1,61 @@
-✖ [2/3] Building Generated (423ms)
+✔ [2/4] Built Prelude (285ms)
+✖ [3/4] Building Generated (468ms)
 trace: .> LEAN_PATH=/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean /home/stu/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/Generated.lean -o /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.olean -i /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.ilean -c /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.c --setup /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.setup.json --json
-error: Generated.lean:45:12: `grind` failed
-case grind.1.1.2
-x lo hi : Int32
-h0 : decide (lo ≤ hi) = true
-h : ¬decide (x < lo) = true
-h_1 : decide (x > hi) = true
-h_2 : (decide (lo ≤ x) && decide (x ≤ hi)) = false
-h_3 : lo = hi
-h_4 : -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-left : hi.toBitVec.msb = true
-right : 4294967296 ≤ 2 * hi.toBitVec.toNat
+error: Generated.lean:55:2: `grind` failed
+case grind.2.2.1.2.1.1.2
+x lo hi result : Int32
+hpre : lo.toInt ≤ hi.toInt
+hresult : (if x.toInt < lo.toInt then Except.ok lo else Except.ok x) = Except.ok result
+h_1 : hi.toInt + -1 * result.toInt + 1 ≤ 0
+h_2 : ¬x.toInt + -1 * lo.toInt + 1 ≤ 0
+h_3 : -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left : x.toBitVec.msb = true
+right : 4294967296 ≤ 2 * x.toBitVec.toNat
+h_5 : lo = hi
+h_6 : -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left_1 : hi.toBitVec.msb = true
+right_1 : 4294967296 ≤ 2 * hi.toBitVec.toNat
 ⊢ False
 [grind] Goal diagnostics
   [facts] Asserted facts
-    [prop] lo ≤ hi
-    [prop] decide (x < lo) = false
-    [prop] hi < x
-    [prop] (decide (lo ≤ x) && decide (x ≤ hi)) = false
+    [prop] lo.toInt + -1 * hi.toInt ≤ 0
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x) = Except.ok result
+    [prop] -1 * lo.toInt + result.toInt + 1 ≤ 0 ∨ hi.toInt + -1 * result.toInt + 1 ≤ 0
     [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
     [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
     [prop] x.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] result.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * result.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] hi.toInt + -1 * result.toInt + 1 ≤ 0
+    [prop] ¬x.toInt + -1 * lo.toInt + 1 ≤ 0
+    [prop] result.toBitVec.toNat = x.toBitVec.toNat
+    [prop] result.toBitVec.toNat = x.toBitVec.toNat
+    [prop] result.toBitVec.toNat ≤ 4294967295
+    [prop] x.toBitVec.toNat ≤ 4294967295
+    [prop] x.toBitVec.msb = false → x.toBitVec.toInt = ↑x.toBitVec.toNat
+    [prop] x.toBitVec.toInt + ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            -1 * (↑x.toBitVec.toNat % 4294967296) =
+          0
+    [prop] ↑x.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ↑x.toBitVec.toNat + 4294967296 * (↑x.toBitVec.toNat / 4294967296) + ↑x.toBitVec.toNat % 4294967296 = 0
+    [prop] (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
+    [prop] x.toBitVec.msb = x.toBitVec.getMsbD 0
+    [prop] (x.toBitVec.getMsbD 0 = true) = (2147483648 ≤ x.toBitVec.toNat)
+    [prop] x.toBitVec.getMsbD 0 = x.toBitVec[31]
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] x.toBitVec.msb = true
+    [prop] 4294967296 ≤ 2 * x.toBitVec.toNat
     [prop] lo = hi
     [prop] lo.toBitVec.toNat = hi.toBitVec.toNat
     [prop] lo.toBitVec.toNat = hi.toBitVec.toNat
     [prop] lo.toBitVec.toNat ≤ 4294967295
     [prop] hi.toBitVec.toNat ≤ 4294967295
     [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
     [prop] hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
             -1 * (↑hi.toBitVec.toNat % 4294967296) =
           0
@@ -37,80 +63,150 @@ right : 4294967296 ≤ 2 * hi.toBitVec.toNat
     [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
     [prop] -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296 =
           0
+    [prop] lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            -1 * (↑lo.toBitVec.toNat % 4294967296) =
+          0
+    [prop] ↑lo.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296) + ↑lo.toBitVec.toNat % 4294967296 =
+          0
     [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
     [prop] hi.toBitVec.msb = hi.toBitVec.getMsbD 0
     [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
     [prop] hi.toBitVec.getMsbD 0 = hi.toBitVec[31]
-    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] hi.toBitVec.msb = true
     [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
   [eqc] True propositions
+    [prop] -1 * lo.toInt + result.toInt + 1 ≤ 0 ∨ hi.toInt + -1 * result.toInt + 1 ≤ 0
     [prop] lo = hi
+    [prop] lo.toInt + -1 * hi.toInt ≤ 0
     [prop] x.toBitVec.toInt + -2147483647 ≤ 0
     [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
     [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + hi.toBitVec.toInt + 1 ≤ 0
+    [prop] result.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] hi.toInt + -1 * result.toInt + 1 ≤ 0
+    [prop] ↑x.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] ↑lo.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
     [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + lo.toBitVec.toInt ≤ 0
     [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
     [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
     [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * result.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) ≤ 0
     [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] lo ≤ x
-    [prop] lo ≤ hi
+    [prop] x.toBitVec.toNat ≤ 4294967295
     [prop] lo.toBitVec.toNat ≤ 4294967295
     [prop] hi.toBitVec.toNat ≤ 4294967295
-    [prop] hi < x
+    [prop] result.toBitVec.toNat ≤ 4294967295
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] x.toBitVec.msb = false → x.toBitVec.toInt = ↑x.toBitVec.toNat
+    [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
     [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
     [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+    [prop] (x.toBitVec.getMsbD 0 = true) = (2147483648 ≤ x.toBitVec.toNat)
     [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
+    [prop] x.toBitVec.getMsbD 0 = true
     [prop] hi.toBitVec.getMsbD 0 = true
+    [prop] 2147483648 ≤ x.toBitVec.toNat
     [prop] 2147483648 ≤ hi.toBitVec.toNat
+    [prop] 4294967296 ≤ 2 * x.toBitVec.toNat
     [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
     [prop] 31 < 32
   [eqc] False propositions
-    [prop] x.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
-    [prop] x.toBitVec.toInt + -1 * lo.toBitVec.toInt + 1 ≤ 0
-    [prop] x ≤ hi
-    [prop] x < lo
+    [prop] x.toInt + -1 * lo.toInt + 1 ≤ 0
+    [prop] -1 * lo.toInt + result.toInt + 1 ≤ 0
+    [prop] x.toBitVec.msb = false
+    [prop] lo.toBitVec.msb = false
     [prop] hi.toBitVec.msb = false
+    [prop] 2 * x.toBitVec.toNat ≤ 4294967295
     [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
   [eqc] Equivalence classes
+    [eqc] {x, result}
     [eqc] {lo, hi}
-    [eqc] {false, decide (lo ≤ x) && decide (x ≤ hi), decide (x ≤ hi), decide (x < lo)}
-    [eqc] {true, decide (lo ≤ x), hi.toBitVec.msb, hi.toBitVec.getMsbD 0, hi.toBitVec[31]}
+    [eqc] {true,
+        x.toBitVec.msb,
+        lo.toBitVec.msb,
+        hi.toBitVec.msb,
+        x.toBitVec.getMsbD 0,
+        hi.toBitVec.getMsbD 0,
+        x.toBitVec[31],
+        hi.toBitVec[31]}
+    [eqc] {x.toBitVec, result.toBitVec}
     [eqc] {lo.toBitVec, hi.toBitVec}
-    [eqc] {lo.toBitVec.toInt, hi.toBitVec.toInt}
+    [eqc] {x.toInt, result.toInt, x.toBitVec.toInt, result.toBitVec.toInt}
+    [eqc] {lo.toInt, hi.toInt, lo.toBitVec.toInt, hi.toBitVec.toInt}
+    [eqc] {x.toBitVec.toNat, result.toBitVec.toNat}
     [eqc] {lo.toBitVec.toNat, hi.toBitVec.toNat}
+    [eqc] {Except.ok x, Except.ok result}
+      [eqc] {if x.toInt + -1 * lo.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x}
     [eqc] {0,
+        x.toBitVec.toInt + ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑x.toBitVec.toNat % 4294967296),
+        lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑lo.toBitVec.toNat % 4294967296),
         hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
           -1 * (↑hi.toBitVec.toNat % 4294967296)}
       [eqc] {↑0,
+          -1 * ↑x.toBitVec.toNat + 4294967296 * (↑x.toBitVec.toNat / 4294967296) + ↑x.toBitVec.toNat % 4294967296,
+          -1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296) + ↑lo.toBitVec.toNat % 4294967296,
           -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296}
-    [eqc] {x.toBitVec.toInt + -1 * lo.toBitVec.toInt, x.toBitVec.toInt + -1 * hi.toBitVec.toInt}
+    [eqc] {x.toBitVec.toInt + -2147483647, result.toBitVec.toInt + -2147483647}
     [eqc] {lo.toBitVec.toInt + -2147483647, hi.toBitVec.toInt + -2147483647}
-    [eqc] {-1 * x.toBitVec.toInt + lo.toBitVec.toInt, -1 * x.toBitVec.toInt + hi.toBitVec.toInt}
+    [eqc] {-1 * x.toBitVec.toInt + -2147483648, -1 * result.toBitVec.toInt + -2147483648}
     [eqc] {-1 * lo.toBitVec.toInt + -2147483648, -1 * hi.toBitVec.toInt + -2147483648}
-    [eqc] {-1 * lo.toBitVec.toInt, -1 * hi.toBitVec.toInt}
+    [eqc] {-1 * lo.toInt, -1 * hi.toInt, -1 * lo.toBitVec.toInt, -1 * hi.toBitVec.toInt}
+    [eqc] {-1 * result.toInt, -1 * x.toBitVec.toInt, -1 * result.toBitVec.toInt}
+    [eqc] {lo.toBitVec.toInt = ↑lo.toBitVec.toNat, hi.toBitVec.toInt = ↑hi.toBitVec.toNat}
+    [eqc] {lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+        hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
     [eqc] others
-      [eqc] {Lean.Grind.nestedDecidable (x.decLe hi), Lean.Grind.nestedDecidable (x.decLt lo)}
+      [eqc] {↑x.toBitVec.toNat, ↑result.toBitVec.toNat}
       [eqc] {↑lo.toBitVec.toNat, ↑hi.toBitVec.toNat}
-      [eqc] {↑4294967296, ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
-      [eqc] {4294967296, if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+      [eqc] {↑lo.toBitVec.toNat % 4294967296 + -4294967295, ↑hi.toBitVec.toNat % 4294967296 + -4294967295}
+      [eqc] {-1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296),
+          -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296)}
+      [eqc] {↑lo.toBitVec.toNat / 4294967296, ↑hi.toBitVec.toNat / 4294967296}
+      [eqc] {-1 * ↑lo.toBitVec.toNat, -1 * ↑hi.toBitVec.toNat}
+      [eqc] {4294967296 * (↑lo.toBitVec.toNat / 4294967296), 4294967296 * (↑hi.toBitVec.toNat / 4294967296)}
+      [eqc] {↑4294967296,
+          ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
+      [eqc] {4294967296,
+          if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+      [eqc] {-1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648, -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648}
+      [eqc] {↑lo.toBitVec.toNat % 4294967296, ↑hi.toBitVec.toNat % 4294967296}
+      [eqc] {-1 * (↑lo.toBitVec.toNat % 4294967296), -1 * (↑hi.toBitVec.toNat % 4294967296)}
   [cases] Case analyses
+    [cases] [2/2]: -1 * lo.toInt + result.toInt + 1 ≤ 0 ∨ hi.toInt + -1 * result.toInt + 1 ≤ 0
+      [cases] source: Initial goal
+    [cases] [2/2]: if x.toInt + -1 * lo.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x
+      [cases] source: Initial goal
+    [cases] [1/2]: if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
+    [cases] [2/2]: (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
+      [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
     [cases] [1/2]: lo = hi
       [cases] source: Model-based theory combination at argument #0 of
             hi.toBitVec
           and
             lo.toBitVec
-    [cases] [1/2]: if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+    [cases] [1/2]: if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
       [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
     [cases] [2/2]: (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
       [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
   [ematch] E-matching patterns
     [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
     [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
     [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
     [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
@@ -121,285 +217,96 @@ right : 4294967296 ≤ 2 * hi.toBitVec.toNat
     [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
     [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
   [cutsat] Assignment satisfying linear constraints
+    [assign] x := 2147483649
     [assign] lo := 2147483648
     [assign] hi := 2147483648
-    [assign] x.toBitVec := -2147483647
+    [assign] result := 2147483649
+    [assign] x.toBitVec := 2147483649
     [assign] lo.toBitVec := 2147483648
     [assign] hi.toBitVec := 2147483648
+    [assign] result.toBitVec := 2147483649
+    [assign] x.toInt := -2147483647
+    [assign] lo.toInt := -2147483648
+    [assign] hi.toInt := -2147483648
+    [assign] result.toInt := -2147483647
   [ring] Ring `Int`
     [basis] Basis
+      [_] lo.toInt + -1 * lo.toBitVec.toInt = 0
+      [_] hi.toInt + -1 * hi.toBitVec.toInt = 0
+      [_] x.toInt + -1 * x.toBitVec.toInt = 0
+      [_] result.toInt + -1 * result.toBitVec.toInt = 0
       [_] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt = 0
       [_] hi.toBitVec.toInt + -1 * (↑hi.toBitVec.toNat % 4294967296) +
               ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
             0
+      [_] x.toBitVec.toInt + -1 * result.toBitVec.toInt = 0
+      [_] result.toBitVec.toInt + -1 * (↑x.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] ↑result.toBitVec.toNat + -1 * ↑x.toBitVec.toNat = 0
+      [_] ↑x.toBitVec.toNat + -1 * (↑x.toBitVec.toNat % 4294967296) + -4294967296 * (↑x.toBitVec.toNat / 4294967296) = 0
+      [_] ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
       [_] ↑lo.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat = 0
       [_] ↑hi.toBitVec.toNat + -1 * (↑hi.toBitVec.toNat % 4294967296) +
               -4294967296 * (↑hi.toBitVec.toNat / 4294967296) =
             0
-      [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
-  [assoc] Operator `and`
-    [basis] Basis
-      [_] decide (lo ≤ x) = true
-    [diseqs] Disequalities
-      [_] true ≠ decide (x ≤ hi)
-    [properties] Properties
-      [_] commutative
-      [_] idempotent
-      [_] identity: `true`
+      [_] ↑hi.toBitVec.toNat % 4294967296 +
+                  -1 * ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                -1 * (↑lo.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  4294967296 * (↑hi.toBitVec.toNat / 4294967296) +
+                -1 * ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              -4294967296 * (↑lo.toBitVec.toNat / 4294967296) =
+            0
+      [_] ↑hi.toBitVec.toNat / 4294967296 + -1 * (↑lo.toBitVec.toNat / 4294967296) = 0
+      [_] ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
 [grind] Diagnostics
   [ematch] E-matching Diagnostics
     [thm] Theorem Instance Count
-      [thm] BitVec.getMsbD_eq_getElem ↦ 1
-      [thm] BitVec.getMsbD_last ↦ 1
-      [thm] BitVec.getMsbD_of_ge ↦ 1
-      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 1
-      [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
-      [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
-      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
-warning: Generated.lean:43:63: This simp argument is unused:
-  Samples.MathUtil.IdentityWhenInRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:43:101: This simp argument is unused:
-  Samples.MathUtil.ClampSwapped
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:43:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:43:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:43:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:43:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:37: This simp argument is unused:
-  Samples.MathUtil.InRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:101: This simp argument is unused:
-  Samples.MathUtil.ClampSwapped
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:49:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:13: This simp argument is unused:
-  Samples.MathUtil.Clamp
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:63: This simp argument is unused:
-  Samples.MathUtil.IdentityWhenInRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:55:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:13: This simp argument is unused:
-  Samples.MathUtil.Clamp
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:37: This simp argument is unused:
-  Samples.MathUtil.InRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:61:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-error: Generated.lean:69:12: `grind` failed
+      [thm] BitVec.toInt_eq_toNat_bmod ↦ 3
+      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 3
+      [thm] BitVec.getMsbD_eq_getElem ↦ 2
+      [thm] BitVec.getMsbD_last ↦ 2
+      [thm] BitVec.getMsbD_of_ge ↦ 2
+      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 2
+      [thm] BitVec.msb_eq_getMsbD_zero ↦ 2
+error: Generated.lean:79:2: `grind` failed
 case grind.1.1.2.2
-x lo hi : Int32
-h0 : decide (lo ≤ hi) = true
-h : ¬decide (x < lo) = true
-h_1 : decide (x > hi) = true
-h_2 : (decide (x ≤ hi) || decide (lo = hi)) = false
-h_3 : -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-h_4 : -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-left : hi.toBitVec.msb = true
-right : 4294967296 ≤ 2 * hi.toBitVec.toNat
-left_1 : lo.toBitVec.msb = true
-right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
+x lo hi result : Int32
+hpre : lo.toInt ≤ hi.toInt
+hresult :
+  (if x.toInt < lo.toInt then Except.ok lo else if hi.toInt < x.toInt then Except.ok lo else Except.ok x) =
+    Except.ok result
+left : -1 * x.toInt + hi.toInt + 1 ≤ 0
+right : ¬result = hi
+h_1 : -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+h_2 : -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left_1 : hi.toBitVec.msb = true
+right_1 : 4294967296 ≤ 2 * hi.toBitVec.toNat
+left_2 : lo.toBitVec.msb = true
+right_2 : 4294967296 ≤ 2 * lo.toBitVec.toNat
 ⊢ False
 [grind] Goal diagnostics
   [facts] Asserted facts
-    [prop] lo ≤ hi
-    [prop] decide (x < lo) = false
-    [prop] hi < x
-    [prop] (decide (x ≤ hi) || decide (lo = hi)) = false
+    [prop] lo.toInt + -1 * hi.toInt ≤ 0
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then Except.ok lo
+          else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x) =
+          Except.ok result
+    [prop] -1 * x.toInt + hi.toInt + 1 ≤ 0
+    [prop] ¬result = hi
     [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
     [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
     [prop] x.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] result.toBitVec.toNat = lo.toBitVec.toNat
     [prop] ¬lo.toBitVec.toNat = hi.toBitVec.toNat
+    [prop] result.toBitVec.toNat ≤ 4294967295
     [prop] lo.toBitVec.toNat ≤ 4294967295
+    [prop] result.toBitVec.toNat = lo.toBitVec.toNat
     [prop] hi.toBitVec.toNat ≤ 4294967295
     [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
     [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
@@ -432,11 +339,11 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
     [prop] lo.toBitVec.msb = true
     [prop] 4294967296 ≤ 2 * lo.toBitVec.toNat
   [eqc] True propositions
+    [prop] lo.toInt + -1 * hi.toInt ≤ 0
     [prop] x.toBitVec.toInt + -2147483647 ≤ 0
     [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
     [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + hi.toBitVec.toInt + 1 ≤ 0
+    [prop] -1 * x.toInt + hi.toInt + 1 ≤ 0
     [prop] ↑lo.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
     [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
     [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
@@ -444,10 +351,9 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
     [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
     [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) ≤ 0
     [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] lo ≤ hi
     [prop] lo.toBitVec.toNat ≤ 4294967295
     [prop] hi.toBitVec.toNat ≤ 4294967295
-    [prop] hi < x
+    [prop] result.toBitVec.toNat ≤ 4294967295
     [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
@@ -464,18 +370,15 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
     [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
     [prop] 31 < 32
   [eqc] False propositions
-    [prop] lo = hi
+    [prop] result = hi
     [prop] lo.toBitVec.toNat = hi.toBitVec.toNat
-    [prop] x.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
-    [prop] x.toBitVec.toInt + -1 * lo.toBitVec.toInt + 1 ≤ 0
-    [prop] x ≤ hi
-    [prop] x < lo
+    [prop] x.toInt + -1 * lo.toInt + 1 ≤ 0
     [prop] lo.toBitVec.msb = false
     [prop] hi.toBitVec.msb = false
     [prop] 2 * lo.toBitVec.toNat ≤ 4294967295
     [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
   [eqc] Equivalence classes
-    [eqc] {false, decide (x ≤ hi) || decide (lo = hi), decide (lo = hi), decide (x ≤ hi), decide (x < lo)}
+    [eqc] {lo, result}
     [eqc] {true,
         lo.toBitVec.msb,
         hi.toBitVec.msb,
@@ -483,6 +386,15 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
         hi.toBitVec.getMsbD 0,
         lo.toBitVec[31],
         hi.toBitVec[31]}
+    [eqc] {lo.toBitVec, result.toBitVec}
+    [eqc] {x.toInt, x.toBitVec.toInt}
+    [eqc] {lo.toInt, lo.toBitVec.toInt}
+    [eqc] {hi.toInt, hi.toBitVec.toInt}
+    [eqc] {lo.toBitVec.toNat, result.toBitVec.toNat}
+    [eqc] {Except.ok lo, Except.ok result}
+      [eqc] {if x.toInt + -1 * lo.toInt + 1 ≤ 0 then Except.ok lo
+          else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x,
+          if -1 * x.toInt + hi.toInt + 1 ≤ 0 then Except.ok lo else Except.ok x}
     [eqc] {0,
         lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
           -1 * (↑lo.toBitVec.toNat % 4294967296),
@@ -491,10 +403,11 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
       [eqc] {↑0,
           -1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296) + ↑lo.toBitVec.toNat % 4294967296,
           -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296}
+    [eqc] {-1 * x.toInt, -1 * x.toBitVec.toInt}
+    [eqc] {-1 * lo.toInt, -1 * lo.toBitVec.toInt}
+    [eqc] {-1 * hi.toInt, -1 * hi.toBitVec.toInt}
     [eqc] others
-      [eqc] {Lean.Grind.nestedDecidable (instDecidableEqInt32 lo hi),
-          Lean.Grind.nestedDecidable (x.decLe hi),
-          Lean.Grind.nestedDecidable (x.decLt lo)}
+      [eqc] {↑lo.toBitVec.toNat, ↑result.toBitVec.toNat}
       [eqc] {↑4294967296,
           ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
           ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
@@ -512,6 +425,9 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
       [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
   [ematch] E-matching patterns
     [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
     [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
     [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
     [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
@@ -524,17 +440,26 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
   [cutsat] Assignment satisfying linear constraints
     [assign] lo := 2147483648
     [assign] hi := 2147483649
+    [assign] result := 2147483648
     [assign] x.toBitVec := -2147483646
     [assign] lo.toBitVec := 2147483648
     [assign] hi.toBitVec := 2147483649
+    [assign] result.toBitVec := 2147483648
+    [assign] x.toInt := -2147483646
+    [assign] lo.toInt := -2147483648
+    [assign] hi.toInt := -2147483647
   [ring] Ring `Int`
     [basis] Basis
+      [_] lo.toInt + -1 * lo.toBitVec.toInt = 0
+      [_] hi.toInt + -1 * hi.toBitVec.toInt = 0
+      [_] x.toInt + -1 * x.toBitVec.toInt = 0
       [_] lo.toBitVec.toInt + -1 * (↑lo.toBitVec.toNat % 4294967296) +
               ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
             0
       [_] hi.toBitVec.toInt + -1 * (↑hi.toBitVec.toNat % 4294967296) +
               ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
             0
+      [_] ↑result.toBitVec.toNat + -1 * ↑lo.toBitVec.toNat = 0
       [_] ↑lo.toBitVec.toNat + -1 * (↑lo.toBitVec.toNat % 4294967296) +
               -4294967296 * (↑lo.toBitVec.toNat / 4294967296) =
             0
@@ -543,14 +468,6 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
             0
       [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
       [_] ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
-  [assoc] Operator `or`
-    [basis] Basis
-      [_] decide (x ≤ hi) = false
-      [_] decide (lo = hi) = false
-    [properties] Properties
-      [_] commutative
-      [_] idempotent
-      [_] identity: `false`
 [grind] Diagnostics
   [ematch] E-matching Diagnostics
     [thm] Theorem Instance Count
@@ -561,230 +478,66 @@ right_1 : 4294967296 ≤ 2 * lo.toBitVec.toNat
       [thm] BitVec.msb_eq_getMsbD_zero ↦ 2
       [thm] BitVec.toInt_eq_toNat_bmod ↦ 2
       [thm] BitVec.toInt_eq_toNat_of_msb ↦ 2
-warning: Generated.lean:67:13: This simp argument is unused:
-  Samples.MathUtil.Clamp
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:67:37: This simp argument is unused:
-  Samples.MathUtil.InRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:67:63: This simp argument is unused:
-  Samples.MathUtil.IdentityWhenInRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:67:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:67:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:67:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-error: Generated.lean:75:12: `grind` failed
-case grind.1.1.2
+error: Generated.lean:85:2: `grind` failed
+case grind.1.1.2.1.1.2
 x lo hi : Int32
-h : decide (x < lo) = true
-h_1 : (decide (lo ≤ lo) && decide (lo ≤ hi)) = false
-h_2 : x = hi
-h_3 : -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-left : hi.toBitVec.msb = true
-right : 4294967296 ≤ 2 * hi.toBitVec.toNat
-⊢ False
-[grind] Goal diagnostics
-  [facts] Asserted facts
-    [prop] x < lo
-    [prop] (decide (lo ≤ lo) && decide (lo ≤ hi)) = false
-    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] x = hi
-    [prop] x.toBitVec.toNat = hi.toBitVec.toNat
-    [prop] x.toBitVec.toNat = hi.toBitVec.toNat
-    [prop] x.toBitVec.toNat ≤ 4294967295
-    [prop] hi.toBitVec.toNat ≤ 4294967295
-    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
-    [prop] hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
-            -1 * (↑hi.toBitVec.toNat % 4294967296) =
-          0
-    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296 =
-          0
-    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
-    [prop] hi.toBitVec.msb = hi.toBitVec.getMsbD 0
-    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
-    [prop] hi.toBitVec.getMsbD 0 = hi.toBitVec[31]
-    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] hi.toBitVec.msb = true
-    [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
-  [eqc] True propositions
-    [prop] x = hi
-    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] x.toBitVec.toInt + -1 * lo.toBitVec.toInt + 1 ≤ 0
-    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] lo ≤ lo
-    [prop] x.toBitVec.toNat ≤ 4294967295
-    [prop] hi.toBitVec.toNat ≤ 4294967295
-    [prop] x < lo
-    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
-    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
-    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
-    [prop] hi.toBitVec.getMsbD 0 = true
-    [prop] 2147483648 ≤ hi.toBitVec.toNat
-    [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
-    [prop] 31 < 32
-  [eqc] False propositions
-    [prop] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
-    [prop] lo ≤ hi
-    [prop] hi.toBitVec.msb = false
-    [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
-  [eqc] Equivalence classes
-    [eqc] {x, hi}
-    [eqc] {false, decide (lo ≤ lo) && decide (lo ≤ hi), decide (lo ≤ hi)}
-    [eqc] {true, decide (lo ≤ lo), hi.toBitVec.msb, hi.toBitVec.getMsbD 0, hi.toBitVec[31]}
-    [eqc] {x.toBitVec, hi.toBitVec}
-    [eqc] {x.toBitVec.toInt, hi.toBitVec.toInt}
-    [eqc] {x.toBitVec.toNat, hi.toBitVec.toNat}
-    [eqc] {0,
-        hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
-          -1 * (↑hi.toBitVec.toNat % 4294967296)}
-      [eqc] {↑0,
-          -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296}
-    [eqc] {x.toBitVec.toInt + -2147483647, hi.toBitVec.toInt + -2147483647}
-    [eqc] {-1 * x.toBitVec.toInt + -2147483648, -1 * hi.toBitVec.toInt + -2147483648}
-    [eqc] {-1 * x.toBitVec.toInt, -1 * hi.toBitVec.toInt}
-    [eqc] others
-      [eqc] {↑x.toBitVec.toNat, ↑hi.toBitVec.toNat}
-      [eqc] {↑4294967296, ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
-      [eqc] {4294967296, if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
-  [cases] Case analyses
-    [cases] [1/2]: x = hi
-      [cases] source: Model-based theory combination at argument #0 of
-            hi.toBitVec
-          and
-            x.toBitVec
-    [cases] [1/2]: if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
-      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
-    [cases] [2/2]: (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
-      [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
-  [ematch] E-matching patterns
-    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
-    [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
-    [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
-    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
-    [thm] BitVec.msb_eq_false_iff_two_mul_lt: [@BitVec.msb #1 #0, @BitVec.toNat #1 #0]
-    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.msb #1 #0]
-    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.getMsbD #1 #0 `[0]]
-    [thm] BitVec.getMsbD_last: [@BitVec.getMsbD #1 #0 `[0]]
-    [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
-    [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
-  [cutsat] Assignment satisfying linear constraints
-    [assign] x := 2147483648
-    [assign] hi := 2147483648
-    [assign] x.toBitVec := 2147483648
-    [assign] lo.toBitVec := -2147483647
-    [assign] hi.toBitVec := 2147483648
-  [ring] Ring `Int`
-    [basis] Basis
-      [_] x.toBitVec.toInt + -1 * hi.toBitVec.toInt = 0
-      [_] hi.toBitVec.toInt + -1 * (↑hi.toBitVec.toNat % 4294967296) +
-              ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
-            0
-      [_] ↑x.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat = 0
-      [_] ↑hi.toBitVec.toNat + -1 * (↑hi.toBitVec.toNat % 4294967296) +
-              -4294967296 * (↑hi.toBitVec.toNat / 4294967296) =
-            0
-      [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
-  [assoc] Operator `and`
-    [basis] Basis
-      [_] decide (lo ≤ lo) = true
-    [diseqs] Disequalities
-      [_] true ≠ decide (lo ≤ hi)
-    [properties] Properties
-      [_] commutative
-      [_] idempotent
-      [_] identity: `true`
-[grind] Diagnostics
-  [ematch] E-matching Diagnostics
-    [thm] Theorem Instance Count
-      [thm] BitVec.getMsbD_eq_getElem ↦ 1
-      [thm] BitVec.getMsbD_last ↦ 1
-      [thm] BitVec.getMsbD_of_ge ↦ 1
-      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 1
-      [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
-      [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
-      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
-error: Generated.lean:75:12: `grind` failed
-case grind.1.1.2
-x lo hi : Int32
-h : ¬decide (x < lo) = true
-h_1 : decide (x > hi) = true
-h_2 : (decide (lo ≤ hi) && decide (hi ≤ hi)) = false
-h_3 : x = lo
-h_4 : -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+h :
+  -1 * lo.toInt +
+          (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+        1 ≤
+      0 ∨
+    hi.toInt +
+          -1 *
+            (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+        1 ≤
+      0
+h_1 : x.toInt + -1 * lo.toInt + 1 ≤ 0
+h_2 : -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
 left : lo.toBitVec.msb = true
 right : 4294967296 ≤ 2 * lo.toBitVec.toNat
+h_4 : x = hi
+h_5 : -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left_1 : hi.toBitVec.msb = true
+right_1 : 4294967296 ≤ 2 * hi.toBitVec.toNat
 ⊢ False
 [grind] Goal diagnostics
   [facts] Asserted facts
-    [prop] decide (x < lo) = false
-    [prop] hi < x
-    [prop] (decide (lo ≤ hi) && decide (hi ≤ hi)) = false
-    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * lo.toInt +
+                (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                  else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+              1 ≤
+            0 ∨
+          hi.toInt +
+                -1 *
+                  (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+              1 ≤
+            0
     [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+            -2147483647 ≤
+          0
+    [prop] -1 *
+              (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                  else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+            -2147483648 ≤
+          0
     [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
     [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] x = lo
-    [prop] x.toBitVec.toNat = lo.toBitVec.toNat
-    [prop] x.toBitVec.toNat = lo.toBitVec.toNat
-    [prop] x.toBitVec.toNat ≤ 4294967295
+    [prop] x.toInt + -1 * lo.toInt + 1 ≤ 0
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat =
+          lo.toBitVec.toNat
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat =
+          lo.toBitVec.toNat
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat ≤
+          4294967295
     [prop] lo.toBitVec.toNat ≤ 4294967295
     [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
     [prop] lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
@@ -801,408 +554,351 @@ right : 4294967296 ≤ 2 * lo.toBitVec.toNat
     [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] lo.toBitVec.msb = true
     [prop] 4294967296 ≤ 2 * lo.toBitVec.toNat
-  [eqc] True propositions
-    [prop] x = lo
-    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + hi.toBitVec.toInt + 1 ≤ 0
-    [prop] ↑lo.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] hi ≤ hi
+    [prop] x = hi
+    [prop] x.toBitVec.toNat = hi.toBitVec.toNat
+    [prop] x.toBitVec.toNat = hi.toBitVec.toNat
     [prop] x.toBitVec.toNat ≤ 4294967295
-    [prop] lo.toBitVec.toNat ≤ 4294967295
-    [prop] hi < x
-    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
-    [prop] (lo.toBitVec.msb = false) = (2 * lo.toBitVec.toNat ≤ 4294967295)
-    [prop] (lo.toBitVec.getMsbD 0 = true) = (2147483648 ≤ lo.toBitVec.toNat)
-    [prop] lo.toBitVec.getMsbD 0 = true
-    [prop] 2147483648 ≤ lo.toBitVec.toNat
-    [prop] 4294967296 ≤ 2 * lo.toBitVec.toNat
-    [prop] 31 < 32
-  [eqc] False propositions
-    [prop] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt ≤ 0
-    [prop] x.toBitVec.toInt + -1 * lo.toBitVec.toInt + 1 ≤ 0
-    [prop] lo ≤ hi
-    [prop] x < lo
-    [prop] lo.toBitVec.msb = false
-    [prop] 2 * lo.toBitVec.toNat ≤ 4294967295
-  [eqc] Equivalence classes
-    [eqc] {x, lo}
-    [eqc] {false, decide (lo ≤ hi) && decide (hi ≤ hi), decide (lo ≤ hi), decide (x < lo)}
-    [eqc] {true, decide (hi ≤ hi), lo.toBitVec.msb, lo.toBitVec.getMsbD 0, lo.toBitVec[31]}
-    [eqc] {x.toBitVec, lo.toBitVec}
-    [eqc] {x.toBitVec.toInt, lo.toBitVec.toInt}
-    [eqc] {x.toBitVec.toNat, lo.toBitVec.toNat}
-    [eqc] {0,
-        lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
-          -1 * (↑lo.toBitVec.toNat % 4294967296)}
-      [eqc] {↑0,
-          -1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296) + ↑lo.toBitVec.toNat % 4294967296}
-    [eqc] {x.toBitVec.toInt + -2147483647, lo.toBitVec.toInt + -2147483647}
-    [eqc] {-1 * x.toBitVec.toInt + -2147483648, -1 * lo.toBitVec.toInt + -2147483648}
-    [eqc] {-1 * x.toBitVec.toInt, -1 * lo.toBitVec.toInt}
-    [eqc] others
-      [eqc] {Lean.Grind.nestedDecidable (lo.decLe hi), Lean.Grind.nestedDecidable (x.decLt lo)}
-      [eqc] {↑x.toBitVec.toNat, ↑lo.toBitVec.toNat}
-      [eqc] {↑4294967296, ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
-      [eqc] {4294967296, if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
-  [cases] Case analyses
-    [cases] [1/2]: x = lo
-      [cases] source: Model-based theory combination at argument #0 of
-            lo.toBitVec
-          and
-            x.toBitVec
-    [cases] [1/2]: if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
-      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
-    [cases] [2/2]: (lo.toBitVec.msb = false) = (2 * lo.toBitVec.toNat ≤ 4294967295)
-      [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
-  [ematch] E-matching patterns
-    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
-    [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
-    [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
-    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
-    [thm] BitVec.msb_eq_false_iff_two_mul_lt: [@BitVec.msb #1 #0, @BitVec.toNat #1 #0]
-    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.msb #1 #0]
-    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.getMsbD #1 #0 `[0]]
-    [thm] BitVec.getMsbD_last: [@BitVec.getMsbD #1 #0 `[0]]
-    [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
-    [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
-  [cutsat] Assignment satisfying linear constraints
-    [assign] x := 2147483649
-    [assign] lo := 2147483649
-    [assign] x.toBitVec := 2147483649
-    [assign] lo.toBitVec := 2147483649
-    [assign] hi.toBitVec := -2147483648
-  [ring] Ring `Int`
-    [basis] Basis
-      [_] x.toBitVec.toInt + -1 * lo.toBitVec.toInt = 0
-      [_] lo.toBitVec.toInt + -1 * (↑lo.toBitVec.toNat % 4294967296) +
-              ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
-            0
-      [_] ↑x.toBitVec.toNat + -1 * ↑lo.toBitVec.toNat = 0
-      [_] ↑lo.toBitVec.toNat + -1 * (↑lo.toBitVec.toNat % 4294967296) +
-              -4294967296 * (↑lo.toBitVec.toNat / 4294967296) =
-            0
-      [_] ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
-  [assoc] Operator `and`
-    [basis] Basis
-      [_] decide (hi ≤ hi) = true
-    [diseqs] Disequalities
-      [_] true ≠ decide (lo ≤ hi)
-    [properties] Properties
-      [_] commutative
-      [_] idempotent
-      [_] identity: `true`
-[grind] Diagnostics
-  [ematch] E-matching Diagnostics
-    [thm] Theorem Instance Count
-      [thm] BitVec.getMsbD_eq_getElem ↦ 1
-      [thm] BitVec.getMsbD_last ↦ 1
-      [thm] BitVec.getMsbD_of_ge ↦ 1
-      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 1
-      [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
-      [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
-      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
-warning: Generated.lean:73:13: This simp argument is unused:
-  Samples.MathUtil.Clamp
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:73:63: This simp argument is unused:
-  Samples.MathUtil.IdentityWhenInRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:73:101: This simp argument is unused:
-  Samples.MathUtil.ClampSwapped
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:73:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:73:199: This simp argument is unused:
-  Samples.MathUtil.Increment
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:73:227: This simp argument is unused:
-  Samples.MathUtil.Grows
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires,
-    Samples.MathUtil.Increment] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-error: Generated.lean:81:12: `grind` failed
-case grind.1.2.1.2
-x : Int32
-h : decide (x < x + 1) = false
-h_1 : -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-h_2 : ¬-1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-left : x.toBitVec.msb = false
-right : 2 * x.toBitVec.toNat ≤ 4294967295
-left_1 : (x + 1).toBitVec.msb = true
-right_1 : 4294967296 ≤ 2 * (x + 1).toBitVec.toNat
-⊢ False
-[grind] Goal diagnostics
-  [facts] Asserted facts
-    [prop] decide (x < x + 1) = false
-    [prop] (↑x.toBitVec.toNat + 1) % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * ((↑x.toBitVec.toNat + 1) % 4294967296) ≤ 0
-    [prop] -1 * ↑x.toBitVec.toNat + 4294967296 * ((↑x.toBitVec.toNat + 1) / 4294967296) +
-              (↑x.toBitVec.toNat + 1) % 4294967296 +
-            -1 =
-          0
-    [prop] (x + 1).toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * (x + 1).toBitVec.toInt + -2147483648 ≤ 0
-    [prop] x.toBitVec.toNat ≤ 4294967295
-    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] (Increment x).toBitVec.toInt + -2147483647 ≤ 0
-    [prop] -1 * (Increment x).toBitVec.toInt + -2147483648 ≤ 0
+    [prop] hi.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
     [prop] x.toBitVec.msb = false → x.toBitVec.toInt = ↑x.toBitVec.toNat
-    [prop] (x + 1).toBitVec.msb = false → (x + 1).toBitVec.toInt = ↑(x + 1).toBitVec.toNat
+    [prop] hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            -1 * (↑hi.toBitVec.toNat % 4294967296) =
+          0
+    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296 =
+          0
     [prop] x.toBitVec.toInt + ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
             -1 * (↑x.toBitVec.toNat % 4294967296) =
           0
     [prop] ↑x.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
     [prop] -1 * (↑x.toBitVec.toNat % 4294967296) ≤ 0
     [prop] -1 * ↑x.toBitVec.toNat + 4294967296 * (↑x.toBitVec.toNat / 4294967296) + ↑x.toBitVec.toNat % 4294967296 = 0
-    [prop] (x + 1).toBitVec.toInt +
-              ↑(if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
-            -1 * (↑(x + 1).toBitVec.toNat % 4294967296) =
-          0
-    [prop] ↑(x + 1).toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] -1 * (↑(x + 1).toBitVec.toNat % 4294967296) ≤ 0
-    [prop] -1 * ↑(x + 1).toBitVec.toNat + 4294967296 * (↑(x + 1).toBitVec.toNat / 4294967296) +
-            ↑(x + 1).toBitVec.toNat % 4294967296 =
-          0
-    [prop] ((x + 1).toBitVec.msb = false) = (2 * (x + 1).toBitVec.toNat ≤ 4294967295)
-    [prop] (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
-    [prop] (x + 1).toBitVec.msb = (x + 1).toBitVec.getMsbD 0
-    [prop] x.toBitVec.msb = x.toBitVec.getMsbD 0
-    [prop] (x.toBitVec.getMsbD 0 = true) = (2147483648 ≤ x.toBitVec.toNat)
-    [prop] ((x + 1).toBitVec.getMsbD 0 = true) = (2147483648 ≤ (x + 1).toBitVec.toNat)
-    [prop] x.toBitVec.getMsbD 0 = x.toBitVec[31]
-    [prop] (x + 1).toBitVec.getMsbD 0 = (x + 1).toBitVec[31]
-    [prop] -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] ¬-1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] x.toBitVec.msb = false
-    [prop] 2 * x.toBitVec.toNat ≤ 4294967295
-    [prop] (x + 1).toBitVec.msb = true
-    [prop] 4294967296 ≤ 2 * (x + 1).toBitVec.toNat
+    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+    [prop] hi.toBitVec.msb = hi.toBitVec.getMsbD 0
+    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
+    [prop] hi.toBitVec.getMsbD 0 = hi.toBitVec[31]
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] hi.toBitVec.msb = true
+    [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
   [eqc] True propositions
+    [prop] -1 * lo.toInt +
+                (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                  else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+              1 ≤
+            0 ∨
+          hi.toInt +
+                -1 *
+                  (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+              1 ≤
+            0
+    [prop] x = hi
     [prop] x.toBitVec.toInt + -2147483647 ≤ 0
-    [prop] (Increment x).toBitVec.toInt + -2147483647 ≤ 0
-    [prop] (x + 1).toBitVec.toInt + -2147483647 ≤ 0
+    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+            -2147483647 ≤
+          0
+    [prop] x.toInt + -1 * lo.toInt + 1 ≤ 0
+    [prop] hi.toInt +
+              -1 *
+                (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                  else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+            1 ≤
+          0
     [prop] ↑x.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] ↑(x + 1).toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
-    [prop] (↑x.toBitVec.toNat + 1) % 4294967296 + -4294967295 ≤ 0
+    [prop] ↑lo.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
     [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * (Increment x).toBitVec.toInt + -2147483648 ≤ 0
-    [prop] -1 * (x + 1).toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 *
+              (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                  else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+            -2147483648 ≤
+          0
     [prop] -1 * (↑x.toBitVec.toNat % 4294967296) ≤ 0
-    [prop] -1 * (↑(x + 1).toBitVec.toNat % 4294967296) ≤ 0
-    [prop] -1 * ((↑x.toBitVec.toNat + 1) % 4294967296) ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
     [prop] x.toBitVec.toNat ≤ 4294967295
-    [prop] x.toBitVec.msb = false
-    [prop] x.toBitVec.toInt = ↑x.toBitVec.toNat
-    [prop] -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] lo.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.toNat ≤ 4294967295
+    [prop] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat ≤
+          4294967295
+    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
     [prop] x.toBitVec.msb = false → x.toBitVec.toInt = ↑x.toBitVec.toNat
-    [prop] (x + 1).toBitVec.msb = false → (x + 1).toBitVec.toInt = ↑(x + 1).toBitVec.toNat
-    [prop] (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
-    [prop] ((x + 1).toBitVec.msb = false) = (2 * (x + 1).toBitVec.toNat ≤ 4294967295)
-    [prop] 2 * x.toBitVec.toNat ≤ 4294967295
-    [prop] (x.toBitVec.getMsbD 0 = true) = (2147483648 ≤ x.toBitVec.toNat)
-    [prop] ((x + 1).toBitVec.getMsbD 0 = true) = (2147483648 ≤ (x + 1).toBitVec.toNat)
-    [prop] (x + 1).toBitVec.getMsbD 0 = true
-    [prop] 2147483648 ≤ (x + 1).toBitVec.toNat
-    [prop] 4294967296 ≤ 2 * (x + 1).toBitVec.toNat
+    [prop] lo.toBitVec.msb = false → lo.toBitVec.toInt = ↑lo.toBitVec.toNat
+    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] (lo.toBitVec.msb = false) = (2 * lo.toBitVec.toNat ≤ 4294967295)
+    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+    [prop] (lo.toBitVec.getMsbD 0 = true) = (2147483648 ≤ lo.toBitVec.toNat)
+    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
+    [prop] lo.toBitVec.getMsbD 0 = true
+    [prop] hi.toBitVec.getMsbD 0 = true
+    [prop] 2147483648 ≤ lo.toBitVec.toNat
+    [prop] 2147483648 ≤ hi.toBitVec.toNat
+    [prop] 4294967296 ≤ 2 * lo.toBitVec.toNat
+    [prop] 4294967296 ≤ 2 * hi.toBitVec.toNat
     [prop] 31 < 32
   [eqc] False propositions
-    [prop] x.toBitVec.toInt + -1 * (x + 1).toBitVec.toInt + 1 ≤ 0
-    [prop] x < x + 1
-    [prop] (x + 1).toBitVec.msb = false
-    [prop] -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
-    [prop] 2 * (x + 1).toBitVec.toNat ≤ 4294967295
-    [prop] x.toBitVec.getMsbD 0 = true
-    [prop] 2147483648 ≤ x.toBitVec.toNat
+    [prop] -1 * lo.toInt +
+              (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+            1 ≤
+          0
+    [prop] x.toBitVec.msb = false
+    [prop] lo.toBitVec.msb = false
+    [prop] hi.toBitVec.msb = false
+    [prop] 2 * lo.toBitVec.toNat ≤ 4294967295
+    [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
   [eqc] Equivalence classes
-    [eqc] {false, decide (x < x + 1), x.toBitVec.msb, x.toBitVec.getMsbD 0, x.toBitVec[31]}
-    [eqc] {true, (x + 1).toBitVec.msb, (x + 1).toBitVec.getMsbD 0, (x + 1).toBitVec[31]}
-    [eqc] {(x + 1).toBitVec, x.toBitVec + 1}
-    [eqc] {(x.toBitVec + 1).toNat, (x.toBitVec.toNat + 1) % 4294967296, (x + 1).toBitVec.toNat}
+    [eqc] {x, hi}
+    [eqc] {true,
+        x.toBitVec.msb,
+        lo.toBitVec.msb,
+        hi.toBitVec.msb,
+        lo.toBitVec.getMsbD 0,
+        hi.toBitVec.getMsbD 0,
+        lo.toBitVec[31],
+        hi.toBitVec[31]}
+    [eqc] {x.toBitVec, hi.toBitVec}
+    [eqc] {lo.toBitVec,
+        (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec}
+    [eqc] {x.toInt, hi.toInt, x.toBitVec.toInt, hi.toBitVec.toInt}
+    [eqc] {lo.toInt,
+        (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt,
+        lo.toBitVec.toInt,
+        (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+            else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt}
+    [eqc] {x.toBitVec.toNat, hi.toBitVec.toNat}
+    [eqc] {lo.toBitVec.toNat,
+        (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+            else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat}
     [eqc] {0,
         x.toBitVec.toInt + ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
           -1 * (↑x.toBitVec.toNat % 4294967296),
-        (x + 1).toBitVec.toInt +
-            ↑(if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
-          -1 * (↑(x + 1).toBitVec.toNat % 4294967296)}
+        lo.toBitVec.toInt + ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑lo.toBitVec.toNat % 4294967296),
+        hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑hi.toBitVec.toNat % 4294967296)}
       [eqc] {↑0,
-          -1 * ↑x.toBitVec.toNat + 4294967296 * ((↑x.toBitVec.toNat + 1) / 4294967296) +
-              (↑x.toBitVec.toNat + 1) % 4294967296 +
-            -1,
           -1 * ↑x.toBitVec.toNat + 4294967296 * (↑x.toBitVec.toNat / 4294967296) + ↑x.toBitVec.toNat % 4294967296,
-          -1 * ↑(x + 1).toBitVec.toNat + 4294967296 * (↑(x + 1).toBitVec.toNat / 4294967296) +
-            ↑(x + 1).toBitVec.toNat % 4294967296,
-          ↑x.toBitVec.toNat / 4294967296,
-          ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
-    [eqc] {x.toBitVec.toInt + -1 * (Increment x).toBitVec.toInt + 1 ≤ 0, x < Increment x}
+          -1 * ↑lo.toBitVec.toNat + 4294967296 * (↑lo.toBitVec.toNat / 4294967296) + ↑lo.toBitVec.toNat % 4294967296,
+          -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296}
+    [eqc] {x.toInt + -1 * lo.toInt,
+        hi.toInt +
+          -1 *
+            (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt}
+    [eqc] {x.toBitVec.toInt + -2147483647, hi.toBitVec.toInt + -2147483647}
+    [eqc] {lo.toBitVec.toInt + -2147483647,
+        (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+          -2147483647}
+    [eqc] {x.toInt + -1 * lo.toInt + 1,
+        hi.toInt +
+            -1 *
+              (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+          1}
+    [eqc] {-1 * x.toBitVec.toInt + -2147483648, -1 * hi.toBitVec.toInt + -2147483648}
+    [eqc] {-1 * lo.toBitVec.toInt + -2147483648,
+        -1 *
+            (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+          -2147483648}
+    [eqc] {-1 * lo.toInt,
+        -1 * (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt,
+        -1 * lo.toBitVec.toInt,
+        -1 *
+          (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+              else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt}
+    [eqc] {-1 * x.toBitVec.toInt, -1 * hi.toBitVec.toInt}
+    [eqc] {x.toBitVec.toInt = ↑x.toBitVec.toNat, hi.toBitVec.toInt = ↑hi.toBitVec.toNat}
+    [eqc] {x.toBitVec.toInt + ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+        hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
     [eqc] others
-      [eqc] {x.toBitVec.toInt, ↑x.toBitVec.toNat, ↑x.toBitVec.toNat % 4294967296}
-      [eqc] {↑4294967296, ↑(if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
-      [eqc] {↑((x.toBitVec.toNat + 1) % 4294967296), ↑(x + 1).toBitVec.toNat}
-      [eqc] {0, if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
-      [eqc] {4294967296, if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
-      [eqc] {-1 * x.toBitVec.toInt, -1 * ↑x.toBitVec.toNat, -1 * (↑x.toBitVec.toNat % 4294967296)}
+      [eqc] {lo, if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x}
+      [eqc] {↑x.toBitVec.toNat, ↑hi.toBitVec.toNat}
+      [eqc] {↑lo.toBitVec.toNat,
+          ↑(if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat}
+      [eqc] {↑x.toBitVec.toNat % 4294967296 + -4294967295, ↑hi.toBitVec.toNat % 4294967296 + -4294967295}
+      [eqc] {-1 * ↑x.toBitVec.toNat + 4294967296 * (↑x.toBitVec.toNat / 4294967296),
+          -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296)}
+      [eqc] {↑x.toBitVec.toNat / 4294967296, ↑hi.toBitVec.toNat / 4294967296}
+      [eqc] {-1 * ↑x.toBitVec.toNat, -1 * ↑hi.toBitVec.toNat}
+      [eqc] {4294967296 * (↑x.toBitVec.toNat / 4294967296), 4294967296 * (↑hi.toBitVec.toNat / 4294967296)}
+      [eqc] {↑4294967296,
+          ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
+      [eqc] {4294967296,
+          if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+      [eqc] {-1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648, -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648}
+      [eqc] {↑x.toBitVec.toNat % 4294967296, ↑hi.toBitVec.toNat % 4294967296}
+      [eqc] {-1 * (↑x.toBitVec.toNat % 4294967296), -1 * (↑hi.toBitVec.toNat % 4294967296)}
   [cases] Case analyses
-    [cases] [1/2]: if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+    [cases] [1/2]: if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x
+      [cases] source: Initial goal
+    [cases] [1/2]: if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
       [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
-    [cases] [2/2]: if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
-      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
-    [cases] [1/2]: (x.toBitVec.msb = false) = (2 * x.toBitVec.toNat ≤ 4294967295)
+    [cases] [2/2]: (lo.toBitVec.msb = false) = (2 * lo.toBitVec.toNat ≤ 4294967295)
       [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
-    [cases] [2/2]: ((x + 1).toBitVec.msb = false) = (2 * (x + 1).toBitVec.toNat ≤ 4294967295)
+    [cases] [1/2]: x = hi
+      [cases] source: Model-based theory combination at argument #0 of
+            hi.toBitVec
+          and
+            x.toBitVec
+    [cases] [1/2]: if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
+    [cases] [2/2]: (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
       [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
   [ematch] E-matching patterns
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
     [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
-    [thm] BitVec.toInt_zero: [@BitVec.toInt #0 (@OfNat.ofNat (BitVec _) `[0] _)]
-    [thm] BitVec.toInt_one: [@BitVec.toInt #1 (@OfNat.ofNat (BitVec _) `[1] _)]
     [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
     [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
-    [thm] BitVec.toNat_one: [@BitVec.toNat #1 (@OfNat.ofNat (BitVec _) `[1] _)]
-    [thm] BitVec.toNat_zero: [@BitVec.toNat #0 (@OfNat.ofNat (BitVec _) `[0] _)]
     [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
     [thm] BitVec.msb_eq_false_iff_two_mul_lt: [@BitVec.msb #1 #0, @BitVec.toNat #1 #0]
     [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.msb #1 #0]
     [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.getMsbD #1 #0 `[0]]
     [thm] BitVec.getMsbD_last: [@BitVec.getMsbD #1 #0 `[0]]
-    [thm] BitVec.getMsbD_zero: [@BitVec.getMsbD #1 (@OfNat.ofNat (BitVec _) `[0] _) #0]
     [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
     [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
-    [thm] BitVec.getElem_one: [@getElem (BitVec #1) `[Nat] `[Bool] _ _ (@OfNat.ofNat (BitVec _) `[1] _) #2 _]
-    [thm] BitVec.getElem_zero: [@getElem (BitVec #1) `[Nat] `[Bool] _ _ (@OfNat.ofNat (BitVec _) `[0] _) #2 _]
   [cutsat] Assignment satisfying linear constraints
-    [assign] x := 2147483647
-    [assign] x.toBitVec := 2147483647
-    [assign] (Increment x).toBitVec := -2147483648
-    [assign] (x + 1).toBitVec := 2147483648
+    [assign] x := 2147483648
+    [assign] lo := 2147483649
+    [assign] hi := 2147483648
+    [assign] x.toBitVec := 2147483648
+    [assign] lo.toBitVec := 2147483649
+    [assign] hi.toBitVec := 2147483648
+    [assign] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+          else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec := 2147483649
+    [assign] x.toInt := -2147483648
+    [assign] lo.toInt := -2147483647
+    [assign] hi.toInt := -2147483648
+    [assign] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+          else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt := -2147483647
   [ring] Ring `Int`
     [basis] Basis
-      [_] ↑x.toBitVec.toNat + -1 * ((↑x.toBitVec.toNat + 1) % 4294967296) +
-                -4294967296 * ((↑x.toBitVec.toNat + 1) / 4294967296) +
-              1 =
+      [_] x.toInt + -1 * x.toBitVec.toInt = 0
+      [_] lo.toInt + -1 * lo.toBitVec.toInt = 0
+      [_] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toInt +
+              -1 *
+                (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt =
             0
-      [_] x.toBitVec.toInt + -1 * (↑x.toBitVec.toNat % 4294967296) +
+      [_] hi.toInt + -1 * hi.toBitVec.toInt = 0
+      [_] lo.toBitVec.toInt +
+              -1 *
+                (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt =
+            0
+      [_] x.toBitVec.toInt + -1 * hi.toBitVec.toInt = 0
+      [_] (if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toInt +
+                -1 * (↑lo.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] hi.toBitVec.toInt + -1 * (↑hi.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] ↑(if x.toInt + -1 * lo.toInt + 1 ≤ 0 then lo
+                    else if -1 * x.toInt + hi.toInt + 1 ≤ 0 then hi else x).toBitVec.toNat +
+              -1 * ↑lo.toBitVec.toNat =
+            0
+      [_] ↑lo.toBitVec.toNat + -1 * (↑lo.toBitVec.toNat % 4294967296) +
+              -4294967296 * (↑lo.toBitVec.toNat / 4294967296) =
+            0
+      [_] ↑(if -1 * (↑lo.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
+      [_] ↑x.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat = 0
+      [_] ↑hi.toBitVec.toNat + -1 * (↑hi.toBitVec.toNat % 4294967296) +
+              -4294967296 * (↑hi.toBitVec.toNat / 4294967296) =
+            0
+      [_] ↑hi.toBitVec.toNat % 4294967296 +
+                  -1 * ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                -1 * (↑x.toBitVec.toNat % 4294967296) +
               ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
             0
-      [_] (x + 1).toBitVec.toInt + -1 * (↑(x + 1).toBitVec.toNat % 4294967296) +
-              ↑(if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+      [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  4294967296 * (↑hi.toBitVec.toNat / 4294967296) +
+                -1 * ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              -4294967296 * (↑x.toBitVec.toNat / 4294967296) =
             0
-      [_] (↑x.toBitVec.toNat + 1) % 4294967296 + 4294967296 * ((↑x.toBitVec.toNat + 1) / 4294967296) +
-                  -1 * (↑x.toBitVec.toNat % 4294967296) +
-                -4294967296 * (↑x.toBitVec.toNat / 4294967296) +
-              -1 =
-            0
-      [_] ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) = 0
-      [_] ↑x.toBitVec.toNat / 4294967296 = 0
-      [_] ↑(x + 1).toBitVec.toNat % 4294967296 + -1 * ↑(x + 1).toBitVec.toNat +
-              4294967296 * (↑(x + 1).toBitVec.toNat / 4294967296) =
-            0
-      [_] ↑(if -1 * (↑(x + 1).toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
+      [_] ↑hi.toBitVec.toNat / 4294967296 + -1 * (↑x.toBitVec.toNat / 4294967296) = 0
+      [_] ↑(if -1 * (↑x.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
 [grind] Diagnostics
   [ematch] E-matching Diagnostics
     [thm] Theorem Instance Count
+      [thm] BitVec.toInt_eq_toNat_bmod ↦ 3
+      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 3
       [thm] BitVec.getMsbD_eq_getElem ↦ 2
       [thm] BitVec.getMsbD_last ↦ 2
       [thm] BitVec.getMsbD_of_ge ↦ 2
       [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 2
       [thm] BitVec.msb_eq_getMsbD_zero ↦ 2
-      [thm] BitVec.toInt_eq_toNat_bmod ↦ 2
-      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 2
-warning: Generated.lean:79:13: This simp argument is unused:
-  Samples.MathUtil.Clamp
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:79:37: This simp argument is unused:
-  Samples.MathUtil.InRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:79:63: This simp argument is unused:
-  Samples.MathUtil.IdentityWhenInRange
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampSwapped,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:79:101: This simp argument is unused:
-  Samples.MathUtil.ClampSwapped
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:79:132: This simp argument is unused:
-  Samples.MathUtil.AtTopWhenAbove
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.ClampNoRequires, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Generated.lean:79:165: This simp argument is unused:
-  Samples.MathUtil.ClampNoRequires
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
-    Samples.MathUtil.ClampSwapped, Samples.MathUtil.AtTopWhenAbove, Samples.MathUtil.Increment,
-    Samples.MathUtil.Grows] at *
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Generated.lean:91:2: `grind` failed
+case grind.1
+x : Int32
+h :
+  -1 * x.toInt + -1 * ↑(if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+      (x.toInt + 1) % 4294967296 ≤
+    0
+h_1 : -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * x.toInt + -1 * ↑(if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (x.toInt + 1) % 4294967296 ≤
+          0
+    [prop] (x.toInt + 1) % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * ((x.toInt + 1) % 4294967296) ≤ 0
+    [prop] -1 * x.toInt + 4294967296 * ((x.toInt + 1) / 4294967296) + (x.toInt + 1) % 4294967296 + -1 = 0
+    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0
+  [eqc] True propositions
+    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * x.toInt + -1 * ↑(if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (x.toInt + 1) % 4294967296 ≤
+          0
+    [prop] (x.toInt + 1) % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * ((x.toInt + 1) % 4294967296) ≤ 0
+  [eqc] Equivalence classes
+    [eqc] {x.toInt, x.toBitVec.toInt}
+    [eqc] {0, -1 * x.toInt + 4294967296 * ((x.toInt + 1) / 4294967296) + (x.toInt + 1) % 4294967296 + -1}
+      [eqc] {↑0}
+    [eqc] {-1 * x.toInt, -1 * x.toBitVec.toInt}
+    [eqc] others
+      [eqc] {↑4294967296, ↑(if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
+      [eqc] {4294967296, if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+  [cases] Case analyses
+    [cases] [1/2]: if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] x.toBitVec := 2147483647
+    [assign] x.toInt := 2147483647
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] x.toInt + -1 * ((x.toInt + 1) % 4294967296) + -4294967296 * ((x.toInt + 1) / 4294967296) + 1 = 0
+      [_] (x.toInt + 1) % 4294967296 + 4294967296 * ((x.toInt + 1) / 4294967296) + -1 * x.toBitVec.toInt + -1 = 0
+      [_] ↑(if -1 * ((x.toInt + 1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
 Some required targets logged failures:
 - Generated
 info: generated: no previous manifest, creating one from scratch
