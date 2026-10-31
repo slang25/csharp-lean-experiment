@@ -1,0 +1,3 @@
+# Verified methods translate to a shallow, monadic Lean embedding
+
+Each verified method becomes an ordinary Lean `def` returning a `Result α`, whose error case models C# runtime exceptions (overflow in `checked` code, division by zero, index out of range). This follows the approach Aeneas takes for Rust. We chose it over a deep embedding (a C# AST plus an interpreter in Lean) because proofs stay about plain Lean functions and the generated code can be executed with `#eval`. The cost is that the translator is part of the trusted computing base, which we address with differential testing rather than a formal semantics.
