@@ -20,11 +20,20 @@ sealed partial class Translator
         SpecialType.System_Int64 => "I64",
         SpecialType.System_UInt32 => "U32",
         SpecialType.System_UInt64 => "U64",
+        SpecialType.System_Int16 => "I16",
+        SpecialType.System_UInt16 => "U16",
+        SpecialType.System_SByte => "I8",
+        SpecialType.System_Byte => "U8",
         _ => null,
     };
 
     static bool IsSigned(string pfx) => pfx[0] == 'I';
-    static string LeanIntType(string pfx) => pfx switch { "I32" => "Int32", "I64" => "Int64", "U32" => "UInt32", _ => "UInt64" };
+    static string LeanIntType(string pfx) => pfx switch
+    {
+        "I32" => "Int32", "I64" => "Int64", "U32" => "UInt32", "U64" => "UInt64",
+        "I16" => "Int16", "U16" => "UInt16", "I8" => "Int8", _ => "UInt8",
+    };
+    static int Width(string pfx) => int.Parse(pfx[1..]);
 
     /// <summary>The exact mathematical value of an integer term, as a Lean `Int`.</summary>
     static string ToInt(string pfx, string term) => IsSigned(pfx) ? $"{term}.toInt" : $"({term}.toNat : Int)";
@@ -167,9 +176,8 @@ sealed partial class Translator
 
     static string Sym(IBinaryOperation b) => b.OperatorKind == BinaryOperatorKind.Divide ? "/" : "%";
 
-    static bool IsWidening(string from, string to) => (from, to) switch
-    {
-        ("I32", "I64") or ("U32", "I64") or ("U32", "U64") => true,
-        _ => false,
-    };
+    /// <summary>Every value of `from` is representable in `to` (so the conversion is exact).</summary>
+    static bool IsWidening(string from, string to) =>
+        IsSigned(from) == IsSigned(to) ? Width(to) >= Width(from)
+        : !IsSigned(from) && IsSigned(to) && Width(to) > Width(from);
 }

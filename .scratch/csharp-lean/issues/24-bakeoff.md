@@ -24,3 +24,12 @@ Stu's bar for usefulness (2026-10-31): "catch something that typical unit tests,
     - about 60 false positives from missing type invariants (now **Type invariants for immutable value types**), caller context (now **Caller context for zero-annotation checking**) and decimal lemmas.
   - **Confirmation:** every candidate was checked against the real library. One counterexample is genuine at the method level but unreachable.
   - **Methodology lesson:** compiler options (checked arithmetic) must come from the real build. 79 bogus alarms appeared before that was fixed.
+- 2026-10-31, round 3 (NodaMoney). [Report](https://stu-devbox.mongoose-escalator.ts.net/share/2026-10-31-2159-leanverify-nodamoney-bug.html).
+  - **Finding: a real bug.** `FastMoney.Negate` returns the same negative amount for `long.MinValue` ticks, a value NodaMoney's own tests construct. The unchecked negation wraps, whereas the rest of the type uses `checked`.
+  - **How it was found:** LeanVerify found it with zero annotations, as the only alarm over the in-subset public API, and it was confirmed on the real library.
+  - **Who else would have:**
+    - NodaMoney's own suite: missed (no `FastMoney` negation test).
+    - A typical unit test: passes and kills the mutant.
+    - FsCheck, and property tests over amounts: missed.
+    - CsCheck over raw ticks: finds it, because its `Gen.Long` is edge-biased (0.7% `long.MinValue`).
+  - **Upstream:** not reported. That's an outward-facing action needing Stu's go-ahead.

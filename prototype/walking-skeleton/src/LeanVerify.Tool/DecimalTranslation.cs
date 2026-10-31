@@ -162,10 +162,10 @@ sealed partial class Translator
 
     /// <summary>C# record equality compares fields with their own equality, so decimal fields compare by value.</summary>
     string RecordEquality(INamedTypeSymbol type, string l, string r) =>
-        RecordFields(type).Any(f => IsDecimal(f.Type) || (f.Type is INamedTypeSymbol n && IsRecord(n)))
-            ? "(" + string.Join(" && ", RecordFields(type).Select(f =>
-                IsDecimal(f.Type) ? $"(decide ({l}.{Ident(f.Name)}.units = {r}.{Ident(f.Name)}.units))"
-                : f.Type is INamedTypeSymbol n && IsRecord(n) ? RecordEquality(n, $"{l}.{Ident(f.Name)}", $"{r}.{Ident(f.Name)}")
-                : $"(decide ({l}.{Ident(f.Name)} = {r}.{Ident(f.Name)}))")) + ")"
+        StructFields(type).Any(f => IsDecimal(f.Type) || (f.Type is INamedTypeSymbol n && (IsRecord(n) || IsModelType(n))))
+            ? "(" + string.Join(" && ", StructFields(type).Select(f =>
+                IsDecimal(f.Type) ? $"(decide ({l}.{f.Name}.units = {r}.{f.Name}.units))"
+                : f.Type is INamedTypeSymbol n && (IsRecord(n) || IsModelType(n)) ? RecordEquality(n, $"{l}.{f.Name}", $"{r}.{f.Name}")
+                : $"(decide ({l}.{f.Name} = {r}.{f.Name}))")) + ")"
             : $"(decide ({l} = {r}))";
 }

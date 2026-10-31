@@ -13,12 +13,20 @@ static class Scan
     public static CSharpCompilation Compile(string srcDir, string refDir, string? specFile = null)
     {
         var symbols = new[] { "NET", "NETCOREAPP", "NET5_0_OR_GREATER", "NET6_0_OR_GREATER", "NET7_0_OR_GREATER", "NET8_0_OR_GREATER",
-            "NETCOREAPP2_1_OR_GREATER", "NETCOREAPP3_0_OR_GREATER", "NETCOREAPP3_1_OR_GREATER", "NETSTANDARD2_1_OR_GREATER", "RELEASE" };
+            "NETCOREAPP2_1_OR_GREATER", "NETCOREAPP3_0_OR_GREATER", "NETCOREAPP3_1_OR_GREATER", "NETSTANDARD2_1_OR_GREATER", "RELEASE",
+            "NET9_0_OR_GREATER", "NET10_0_OR_GREATER", "NET10_0" };
         var parse = new CSharpParseOptions(LanguageVersion.Preview, documentationMode: DocumentationMode.Parse, preprocessorSymbols: symbols);
         var files = Directory.EnumerateFiles(srcDir, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains("/obj/") && !f.Contains("/bin/")).ToList();
         if (specFile is not null) files.Add(Path.GetFullPath(specFile));
         var trees = files.Select(f => CSharpSyntaxTree.ParseText(File.ReadAllText(f), parse, f)).ToList();
+        if (BuildSetting(srcDir, "ImplicitUsings", "enable"))
+        {
+            // What the SDK generates for <ImplicitUsings>enable</ImplicitUsings> (Microsoft.NET.Sdk).
+            Console.WriteLine("leanverify: adding the SDK's implicit global usings (from the repo's build files)");
+            trees.Add(CSharpSyntaxTree.ParseText(string.Join("\n", new[] { "System", "System.Collections.Generic", "System.IO", "System.Linq",
+                "System.Net.Http", "System.Threading", "System.Threading.Tasks" }.Select(n => $"global using global::{n};")), parse, "ImplicitUsings.g.cs"));
+        }
         var refs = Directory.EnumerateFiles(refDir, "*.dll").Select(f => MetadataReference.CreateFromFile(f));
         var isChecked = DetectChecked(srcDir);
         Console.WriteLine($"leanverify: compiling {srcDir} with checked arithmetic {(isChecked ? "ON" : "off")} (from the repo's build files)");
@@ -29,7 +37,19 @@ static class Scan
 
     /// <summary>Faithfulness depends on compiler options: honour <c>CheckForOverflowUnderflow</c> set in the
     /// project file or any Directory.Build.props above it (the real tool reads csc's actual arguments instead).</summary>
-    static bool DetectChecked(string srcDir)
+    static bool DetectChecked(string srcDir) => BuildSetting(srcDir, "CheckForOverflowUnderflow", "true");
+
+    /// <summary>Is an MSBuild property set to a value in the project file or any Directory.Build.props above it?</summary>
+    static bool BuildSetting(string srcDir, string property, string value)
+    {
+        var files0 = Directory.EnumerateFiles(srcDir, "*.csproj").ToList();
+        for (var d = new DirectoryInfo(srcDir); d is not null; d = d.Parent)
+            files0.AddRange(d.EnumerateFiles("Directory.Build.props").Select(f => f.FullName));
+        return files0.Any(f => System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(f),
+            $@"<{property}>\s*{value}\s*</{property}>", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+    }
+
+    static bool DetectCheckedOld(string srcDir)
     {
         var files = Directory.EnumerateFiles(srcDir, "*.csproj").ToList();
         for (var d = new DirectoryInfo(srcDir); d is not null; d = d.Parent)
@@ -57,15 +77,9 @@ static class Scan
 
     public static int Run(string srcDir, string outJson, string refDir)
     {
-        var symbols = new[] { "NET", "NETCOREAPP", "NET5_0_OR_GREATER", "NET6_0_OR_GREATER", "NET7_0_OR_GREATER", "NET8_0_OR_GREATER",
-            "NETCOREAPP2_1_OR_GREATER", "NETCOREAPP3_0_OR_GREATER", "NETCOREAPP3_1_OR_GREATER", "NETSTANDARD2_1_OR_GREATER", "RELEASE" };
-        var parse = new CSharpParseOptions(LanguageVersion.Preview, documentationMode: DocumentationMode.Parse, preprocessorSymbols: symbols);
-        var files = Directory.EnumerateFiles(srcDir, "*.cs", SearchOption.AllDirectories)
-            .Where(f => !f.Contains("/obj/") && !f.Contains("/bin/")).ToList();
-        var trees = files.Select(f => CSharpSyntaxTree.ParseText(File.ReadAllText(f), parse, f)).ToList();
-        var refs = Directory.EnumerateFiles(refDir, "*.dll").Select(f => MetadataReference.CreateFromFile(f));
-        var comp = CSharpCompilation.Create("corpus", trees, refs,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, allowUnsafe: true, nullableContextOptions: NullableContextOptions.Enable));
+        var comp = Compile(srcDir, refDir);
+        var trees = comp.SyntaxTrees.Where(t => !t.FilePath.EndsWith(".g.cs")).ToList();
+        var files = trees.Select(t => t.FilePath).ToList();
         var errors = comp.GetDiagnostics().Count(d => d.Severity == DiagnosticSeverity.Error);
 
         var results = new List<object>();

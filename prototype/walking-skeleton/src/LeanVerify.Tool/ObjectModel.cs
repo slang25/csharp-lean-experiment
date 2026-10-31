@@ -14,7 +14,7 @@ sealed partial class Translator
 {
     /// <summary>A source type modelled as an immutable value: readonly struct, or class with only readonly fields.</summary>
     static bool IsModelType(ITypeSymbol? t) =>
-        t is INamedTypeSymbol { IsRecord: false, IsGenericType: false } n
+        t is INamedTypeSymbol { IsGenericType: false } n && !IsRecord(n)
         && n.TypeKind is TypeKind.Struct or TypeKind.Class
         && n.DeclaringSyntaxReferences.Length > 0
         && n.SpecialType == SpecialType.None
@@ -174,6 +174,29 @@ sealed partial class Translator
                 }
                 CheckInvariantAt(term, oc.Type!, oc, b);
                 return true;
+
+            case IWithOperation w when IsModelType(w.Type):
+            {
+                // `x with { P = v }` on an immutable value type: copy, replacing the backing fields of auto-properties.
+                NoteType(w.Type!, w.Syntax.GetLocation());
+                var src = Expr(w.Operand, b);
+                var sets = new List<string>();
+                foreach (var winit in (w.Initializer?.Initializers ?? []))
+                {
+                    if (winit is not ISimpleAssignmentOperation a) throw new TranslationException("Unsupported with-initializer", winit.Syntax.GetLocation());
+                    var field = a.Target switch
+                    {
+                        IFieldReferenceOperation fr => fr.Field,
+                        IPropertyReferenceOperation { Property: var p } when IsAutoProperty(p) =>
+                            p.ContainingType.GetMembers().OfType<IFieldSymbol>().First(x => SymbolEqualityComparer.Default.Equals(x.AssociatedSymbol, p)),
+                        _ => throw new TranslationException("'with' on a property with a custom accessor is not supported yet", winit.Syntax.GetLocation()),
+                    };
+                    sets.Add($"{FieldName(field)} := {Expr(a.Value, b)}");
+                }
+                term = sets.Count == 0 ? src : $"{{ {src} with {string.Join(", ", sets)} }}";
+                CheckInvariantAt(term, w.Type!, w, b);
+                return true;
+            }
 
             case IDefaultValueOperation dv when dv.Type is { } dt:
                 term = $"(default : {LeanType(dt, dv.Syntax.GetLocation())})";

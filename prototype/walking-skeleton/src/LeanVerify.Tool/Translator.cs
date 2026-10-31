@@ -316,7 +316,7 @@ sealed partial class Translator(Compilation compilation)
             return (null, null, _info.TryGetValue(m.OriginalDefinition, out var mi) ? mi.Sites.Count : 0);
         }
         catch (TranslationException ex) { return (ex.Message, ex.Location, 0); }
-        catch (Exception ex) { return ("Translator crash: " + ex.GetType().Name, null, 0); }
+        catch (Exception ex) { return ("Translator crash: " + ex.GetType().Name + " " + ex.Message + " @ " + ex.StackTrace?.Split('\n').FirstOrDefault(l => l.Contains("LeanVerify.Tool"))?.Trim(), null, 0); }
     }
 
     void Visit(IMethodSymbol m)
@@ -684,7 +684,8 @@ sealed partial class Translator(Compilation compilation)
     {
         if (bin.OperatorMethod is { } opm)
         {
-            if (IsRecord(bin.LeftOperand.Type) && opm.IsImplicitlyDeclared && bin.OperatorKind is BinaryOperatorKind.Equals or BinaryOperatorKind.NotEquals)
+            if (bin.LeftOperand.Type is INamedTypeSymbol { IsRecord: true } && (IsRecord(bin.LeftOperand.Type) || IsModelType(bin.LeftOperand.Type))
+                && opm.IsImplicitlyDeclared && bin.OperatorKind is BinaryOperatorKind.Equals or BinaryOperatorKind.NotEquals)
             {
                 var (rl, rr) = (Expr(bin.LeftOperand, b), Expr(bin.RightOperand, b));
                 var eq = RecordEquality((INamedTypeSymbol)bin.LeftOperand.Type!, rl, rr);
@@ -757,7 +758,10 @@ sealed partial class Translator(Compilation compilation)
 
     // ---- names and types ----------------------------------------------------------------------
 
-    static bool IsRecord(ITypeSymbol? t) => t is INamedTypeSymbol { IsRecord: true, IsValueType: true };
+    /// <summary>A *positional* record struct (`record struct P(int X, int Y)`): fields are its positional properties.
+    /// Non-positional records are modelled like any other immutable value type.</summary>
+    static bool IsRecord(ITypeSymbol? t) => t is INamedTypeSymbol { IsRecord: true, IsValueType: true } n
+        && n.DeclaringSyntaxReferences.Any(r => r.GetSyntax() is Microsoft.CodeAnalysis.CSharp.Syntax.RecordDeclarationSyntax { ParameterList: not null });
 
     static IEnumerable<IPropertySymbol> RecordFields(INamedTypeSymbol r)
     {
@@ -831,6 +835,10 @@ sealed partial class Translator(Compilation compilation)
         SpecialType.System_Boolean => "Bool",
         SpecialType.System_Decimal => "Dec",
         SpecialType.System_Void => "Unit",
+        SpecialType.System_Int16 => "Int16",
+        SpecialType.System_UInt16 => "UInt16",
+        SpecialType.System_SByte => "Int8",
+        SpecialType.System_Byte => "UInt8",
         _ when IsRecord(t) || IsModelType(t) => TypeName((INamedTypeSymbol)t),
         _ => throw new TranslationException($"Type '{t.ToDisplayString()}' is outside the walking-skeleton subset", at),
     };
