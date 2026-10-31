@@ -1,0 +1,19 @@
+abs: 27697/27697 agree
+add: 28035/28035 agree
+ceil: 27667/27667 agree
+cmp: 27893/27893 agree
+div: 27947/27947 agree
+floor: 27619/27619 agree
+fromi32: 27711/27711 agree
+fromi64: 27627/27627 agree
+max: 27950/27950 agree
+min: 27901/27901 agree
+mul: 27808/27808 agree
+neg: 27743/27743 agree
+rem: 27814/27814 agree
+rem cases where .NET (x86-64) threw OverflowException on a representable remainder: 6
+round: 27564/27564 agree
+sub: 27911/27911 agree
+toi32: 27697/27697 agree
+toi64: 27544/27544 agree
+trunc: 27872/27872 agree

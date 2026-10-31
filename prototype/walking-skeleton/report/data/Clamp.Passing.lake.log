@@ -1,5 +1,12 @@
-✔ [2/4] Built Prelude (282ms)
-✔ [3/4] Built Generated (252ms)
-Build completed successfully (4 jobs).
+✔ [2/7] Built LeanVerify.Decimal (284ms)
+ℹ [3/7] Built LeanVerify.DecimalLemmas (1.7s)
+info: LeanVerify/DecimalLemmas.lean:939:0: 'LeanVerify.Dec.div_ok' depends on axioms: [propext, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:940:0: 'LeanVerify.Dec.add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:941:0: 'LeanVerify.Dec.mul_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:942:0: 'LeanVerify.Dec.round_units_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/7] Built Prelude (321ms)
+✔ [5/7] Built Defs (172ms)
+✔ [6/7] Built Generated (247ms)
+Build completed successfully (7 jobs).
 info: generated: no previous manifest, creating one from scratch
 info: toolchain not updated; already up-to-date

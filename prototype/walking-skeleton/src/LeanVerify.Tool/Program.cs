@@ -50,10 +50,18 @@ catch (TranslationException ex)
 Directory.CreateDirectory(outDir);
 File.WriteAllText(Path.Combine(outDir, "lean-toolchain"), toolchain + "\n");
 File.WriteAllText(Path.Combine(outDir, "lakefile.toml"),
-    "name = \"generated\"\ndefaultTargets = [\"Generated\"]\n\n[[lean_lib]]\nname = \"Generated\"\nroots = [\"Prelude\", \"Generated\"]\n");
-File.Copy(Path.Combine(AppContext.BaseDirectory, "Prelude.lean"), Path.Combine(outDir, "Prelude.lean"), overwrite: true);
+    "name = \"generated\"\ndefaultTargets = [\"Generated\"]\n\n[[lean_lib]]\nname = \"LeanVerify\"\nroots = [\"LeanVerify.Decimal\", \"LeanVerify.DecimalLemmas\"]\n\n[[lean_lib]]\nname = \"Generated\"\nroots = [\"Prelude\", \"Defs\", \"Generated\"]\n");
+// The trusted, hand-written Lean (prelude + decimal model + proven lemmas) ships with the tool.
+var leanSrc = Path.Combine(AppContext.BaseDirectory, "lean");
+foreach (var f in Directory.EnumerateFiles(leanSrc, "*.lean", SearchOption.AllDirectories))
+{
+    var dest = Path.Combine(outDir, Path.GetRelativePath(leanSrc, f));
+    Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+    File.Copy(f, dest, overwrite: true);
+}
 var leanFile = Path.Combine(outDir, "Generated.lean");
 File.WriteAllText(leanFile, translation.LeanSource);
+File.WriteAllText(Path.Combine(outDir, "Defs.lean"), translation.DefsSource);
 File.WriteAllText(Path.Combine(outDir, "sourcemap.json"), JsonSerializer.Serialize(new
 {
     obligations = translation.Obligations.Select(o => new
@@ -88,6 +96,7 @@ File.WriteAllText(logPath, lakeOutput);
 // 5. Map Lean errors back to C#.
 var errors = ParseLeanErrors(lakeOutput).ToList();
 var failed = new HashSet<string>();
+var pending = new List<(Obligation Ob, string Code, string Text, string Message, Dictionary<string, string>? Model)>();
 foreach (var e in errors)
 {
     var ob = translation.Obligations.FirstOrDefault(o => e.Line >= o.LeanStartLine && e.Line <= o.LeanEndLine);
@@ -100,10 +109,7 @@ foreach (var e in errors)
             ObligationKind.Safety => ("LV0006", $"Could not prove this never throws: {ob.Description}"),
             _ => ("LV0007", ob.Description),
         };
-        var cex = Counterexample(e.Detail, ob.Parameters);
-        Report(ob.CSharpLocation, code, cex is null
-            ? $"{text}: {Summarise(e.Message)} [Lean: {ob.LeanName}]"
-            : $"{text}. Possible counterexample: {cex} [Lean: {ob.LeanName}]");
+        pending.Add((ob, code, text, Summarise(e.Message), Model(e.Detail, ob.Parameters)));
         continue;
     }
     var def = translation.Defs.FirstOrDefault(d => e.Line >= d.LeanStartLine && e.Line <= d.LeanEndLine);
@@ -116,6 +122,16 @@ foreach (var e in errors)
         Report(def.CSharpLocation, "LV0003", $"Generated Lean for '{def.LeanName}' does not elaborate (translator bug): {Summarise(e.Message)}");
     else
         Console.WriteLine($"{leanFile}({e.Line},{e.Column + 1}): error LV0004: unmapped Lean error: {Summarise(e.Message)}");
+}
+
+// Confirm candidate counterexamples by *running* the generated Lean (the faithful model) on them.
+var confirmed = ConfirmCounterexamples(pending.Select(p => (p.Ob, p.Model)).ToList(), outDir, lake);
+for (var i = 0; i < pending.Count; i++)
+{
+    var (ob, code, text, message, model) = pending[i];
+    Report(ob.CSharpLocation, code, confirmed[i] && model is not null
+        ? $"{text}. Counterexample (confirmed by running the model): {ShowModel(model, ob.Parameters)} [Lean: {ob.LeanName}]"
+        : $"{text}: {message} [Lean: {ob.LeanName}]");
 }
 if (proc.ExitCode != 0 && errors.Count == 0)
     return Fail("LV9003", $"lake build failed without a Lean error (see {logPath})");
@@ -168,6 +184,13 @@ static IEnumerable<(int Line, int Column, string Message, string Detail)> ParseL
     {
         var m = rx.Match(lines[i].TrimEnd('\r'));
         if (!m.Success) continue;
+        if (Path.GetFileName(m.Groups["file"].Value) == "Defs.lean") continue; // executable copy; errors duplicate Generated.lean
+        if (Path.GetFileName(m.Groups["file"].Value) != "Generated.lean")
+        {
+            // An error in the shipped prelude is a tool bug, never a property of the user's code.
+            Console.WriteLine($"leanverify: error LV9004: the LeanVerify prelude failed to build: {m.Groups["file"].Value}:{m.Groups["line"].Value}: {m.Groups["msg"].Value}");
+            continue;
+        }
         var end = i + 1;
         while (end < lines.Length && !lines[end].StartsWith("error:") && !lines[end].StartsWith("warning:")) end++;
         yield return (int.Parse(m.Groups["line"].Value), int.Parse(m.Groups["col"].Value), m.Groups["msg"].Value,
@@ -176,24 +199,81 @@ static IEnumerable<(int Line, int Column, string Message, string Detail)> ParseL
 }
 
 // grind's failure report includes "[cutsat] Assignment satisfying linear constraints": a model of the
-// negated goal. When it pins every parameter, that's a counterexample we can show in C# terms.
-static string? Counterexample(string detail, IReadOnlyList<(string Name, ITypeSymbol Type)> parameters)
+// negated goal. Read parameter values from it (ints via `.toInt`, decimals via `.units`); parameters it
+// leaves unconstrained default to zero. The model can be spurious, so it is confirmed by execution below.
+static Dictionary<string, string>? Model(string detail, IReadOnlyList<(string Name, ITypeSymbol Type)> parameters)
 {
     if (parameters.Count == 0 || !detail.Contains("[cutsat] Assignment")) return null;
+    if (parameters.Any(p => p.Type.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Decimal))) return null;
     var values = new Dictionary<string, string>();
-    foreach (Match m in Regex.Matches(detail, @"\[assign\] (?<name>[A-Za-z_][A-Za-z0-9_]*)(?<sfx>\.toInt|\.toNat)? := (?<v>-?\d+)\s*$", RegexOptions.Multiline))
+    foreach (Match m in Regex.Matches(detail, @"\[assign\] (?<name>[A-Za-z_][A-Za-z0-9_]*)(?<sfx>\.toInt|\.toNat|\.units)? := (?<v>-?\d+)\s*$", RegexOptions.Multiline))
     {
         var name = m.Groups["name"].Value;
-        var signed = parameters.FirstOrDefault(p => p.Name == name).Type?.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64;
-        // For signed C# types prefer the .toInt view (the raw BitVec value is unsigned).
-        if (m.Groups["sfx"].Value == ".toInt" || !values.ContainsKey(name) && !(signed && m.Groups["sfx"].Value == ""))
+        var p = parameters.FirstOrDefault(x => x.Name == name);
+        if (p.Type is null) continue;
+        var sfx = m.Groups["sfx"].Value;
+        if (p.Type.SpecialType == SpecialType.System_Decimal ? sfx == ".units" : sfx == ".toInt" || (sfx == "" && !values.ContainsKey(name)))
             values[name] = m.Groups["v"].Value;
-        else if (!values.ContainsKey(name)) values[name] = m.Groups["v"].Value;
     }
-    var shown = parameters.Where(p => values.ContainsKey(p.Name)).ToList();
-    if (shown.Count == 0) return null;
-    var text = string.Join(", ", shown.Select(p => $"{p.Name} = {Pretty(values[p.Name], p.Type)}"));
-    return shown.Count < parameters.Count ? text + " (other parameters unconstrained)" : text;
+    if (values.Count == 0) return null;
+    foreach (var p in parameters) values.TryAdd(p.Name, "0");
+    return values;
+}
+
+static string ShowModel(Dictionary<string, string> model, IReadOnlyList<(string Name, ITypeSymbol Type)> parameters) =>
+    string.Join(", ", parameters.Select(p => $"{p.Name} = {(p.Type.SpecialType == SpecialType.System_Decimal ? DecimalText(model[p.Name]) : Pretty(model[p.Name], p.Type))}"));
+
+/// <summary>Units of 10^-28 → C# decimal literal text (smallest scale that represents it).</summary>
+static string DecimalText(string units)
+{
+    var v = System.Numerics.BigInteger.Parse(units);
+    var neg = v.Sign < 0;
+    var a = System.Numerics.BigInteger.Abs(v);
+    var whole = a / System.Numerics.BigInteger.Pow(10, 28);
+    var frac = (a % System.Numerics.BigInteger.Pow(10, 28)).ToString().PadLeft(28, '0').TrimEnd('0');
+    return (neg ? "-" : "") + whole + (frac.Length > 0 ? "." + frac : "") + "m";
+}
+
+/// <summary>Lean term for a model value: `(n : Int32)` or `(Dec.lit neg mant scale)` at the smallest exact scale.</summary>
+static string? LeanArg(string value, ITypeSymbol type)
+{
+    var v = System.Numerics.BigInteger.Parse(value);
+    if (type.SpecialType == SpecialType.System_Int32)
+        return v < int.MinValue || v > int.MaxValue ? null : $"({v} : Int32)";
+    var a = System.Numerics.BigInteger.Abs(v);
+    for (var s = 0; s <= 28; s++)
+    {
+        var p = System.Numerics.BigInteger.Pow(10, 28 - s);
+        if (a % p != 0) continue;
+        var mant = a / p;
+        return mant >= System.Numerics.BigInteger.Pow(2, 96) ? null : $"(Dec.lit {(v.Sign < 0 ? "true" : "false")} {mant} {s})";
+    }
+    return null;
+}
+
+static bool[] ConfirmCounterexamples(List<(Obligation Ob, Dictionary<string, string>? Model)> items, string outDir, string lake)
+{
+    var result = new bool[items.Count];
+    var checks = new List<(int Index, string Term)>();
+    for (var i = 0; i < items.Count; i++)
+    {
+        var (ob, model) = items[i];
+        if (model is null || ob.CheckTemplate is null) continue;
+        var args = ob.Parameters.Select(p => LeanArg(model[p.Name], p.Type)).ToList();
+        if (args.Any(a => a is null)) continue;
+        checks.Add((i, ob.CheckTemplate.Replace("{ARGS}", string.Join(" ", args))));
+    }
+    if (checks.Count == 0) return result;
+    var file = Path.Combine(outDir, "Check.lean");
+    File.WriteAllText(file, "import Defs\nopen LeanVerify\n" + string.Join("\n", checks.Select(c => $"#eval {c.Term}")) + "\n");
+    var psi = new ProcessStartInfo(lake, "env lean Check.lean") { WorkingDirectory = outDir, RedirectStandardOutput = true, RedirectStandardError = true };
+    using var proc = Process.Start(psi)!;
+    var output = proc.StandardOutput.ReadToEnd() + proc.StandardError.ReadToEnd();
+    proc.WaitForExit();
+    var answers = output.Split('\n').Select(l => l.Trim()).Where(l => l is "true" or "false").ToList();
+    if (answers.Count != checks.Count) return result; // couldn't run the checks: show no counterexamples rather than unconfirmed ones
+    for (var k = 0; k < checks.Count; k++) result[checks[k].Index] = answers[k] == "true";
+    return result;
 }
 
 static string Pretty(string v, ITypeSymbol t) => (t.SpecialType, v) switch

@@ -1,1 +1,1 @@
-  leanverify: 6 verified method(s), 12/12 obligation(s) proven in 1.9s (Lean project: samples/Phase2.Proven/obj/Debug/net10.0/leanverify/lean)
+  leanverify: 6 verified method(s), 12/12 obligation(s) proven in 4.6s (Lean project: samples/Phase2.Proven/obj/Debug/net10.0/leanverify/lean)

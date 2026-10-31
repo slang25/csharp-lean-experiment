@@ -8,7 +8,7 @@
     <RollForward>Major</RollForward>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="Prelude.lean" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="lean/**/*.lean" CopyToOutputDirectory="PreserveNewest" LinkBase="lean" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
   </ItemGroup>
 </Project>

@@ -18,6 +18,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
   - Faithful semantics by default, with opt-in idealisation that turns its assumptions into proof obligations.
   - Shallow monadic embedding: methods become Lean `def`s returning a `Result` ([ADR 0001](../../docs/adr/0001-shallow-monadic-embedding.md), [ADR 0002](../../docs/adr/0002-faithful-semantics-by-default.md)).
   - Absence of runtime errors is an implicit proof obligation on every verified method.
+  - **`decimal` is in v1** (Stu, 2026-10-31): finance is a target domain, so faithful `decimal` support is essential.
   - v1 pure subset: ints, bool, control flow, pattern matching, recursion, loops, records, readonly structs, read-only arrays/spans, generics (including `INumber<T>`), `string`, LINQ, enums and nullable value types.
   - Contracts: `Contract.Requires`/`Invariant`/`Decreases` calls in the body, and `[Ensures(nameof(Pred))]` predicate methods.
   - Total by default: termination is an obligation, and there is no `partial`.
@@ -38,6 +39,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - [Prior art: Aeneas, Hax, Verus, Dafny, SPARK and any .NET→prover efforts](issues/01-prior-art.md): copy Aeneas (opaque `Result`, `loop.spec` with invariant and measure); unchecked C# overflow wraps rather than erroring; ship our own contract class; differential testing needs proof-hygiene checks alongside it; no source-level C# translator exists, the nearest being LeanCIL (IL-level)
 - [Install Lean (elan) and confirm a hello-world Lake project builds](issues/05-install-lean.md): Lean v4.35.0 via elan is the default here; an `Int32` `clamp` postcondition proves with `grind` or with `simp`+`omega` in about 0.4 s cold; Lake rebuilds by content hash; raw `grind` failures print unreadable `BitVec` goals
 - [Walking skeleton: `Clamp` end to end](issues/06-walking-skeleton.md): works under `dotnet build` (about 1 s of Lean per project, errors land on `[Ensures]`); the real risks are user experience: weak contracts, unreadable failures, brittle text scraping
+- [Exact .NET `decimal` semantics](issues/19-decimal-semantics.md): per-operation spec from `DecCalc.cs`, validated on 3M pairs per operation; one shared half-even `fit` rule; zero-sign and scale quirks; found a real x86-64 `%` bug
 
 ## Not yet specified
 
@@ -52,6 +54,8 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - AI-assisted proof search for companion proofs.
 - How Lake handles incremental rebuilds of regenerated `.lean` files at scale (it does rebuild by content hash, so rewriting identical output is free), and races when several projects trigger the first toolchain install at once.
 - Contract-strength checking: mutate a verified method and confirm that some obligation fails. In the walking skeleton, a swapped-branch bug passed two of its three contracts. Could reuse mutation-testing tooling.
+- Proof performance: case-heavy decimal proofs need a raised heartbeat budget (the bill split takes about 10 s), and timeouts on false-but-hard goals slow down failing builds.
+- More decimal lemma families (other precisions, variable × variable), and whether a C# `Contract.Precision(x, 2)`-style annotation should replace `Math.Round(x, 2) == x`.
 - The CI story: Lean toolchain caching and build times.
 
 ## Out of scope

@@ -5,6 +5,8 @@ import Prelude
 open LeanVerify
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+-- Proof budget per obligation (Lean's default is 200000; case-heavy decimal proofs need more).
+set_option maxHeartbeats 1000000
 
 @[ext, grind ext] structure Samples.Point where
   X : Int32

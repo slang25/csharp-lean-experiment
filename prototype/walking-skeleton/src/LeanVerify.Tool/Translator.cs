@@ -20,6 +20,9 @@ enum ObligationKind { Ensures, Safety, Precondition }
 sealed record Obligation(string LeanName, ObligationKind Kind, string Description, Location CSharpLocation)
 {
     public IReadOnlyList<(string Name, ITypeSymbol Type)> Parameters { get; init; } = [];
+    /// <summary>A Lean `Bool` term, with `{ARGS}` for the arguments, that is true exactly when the
+    /// arguments are a genuine counterexample (precondition holds, and the fault/postcondition failure happens).</summary>
+    public string? CheckTemplate { get; init; }
     public int LeanStartLine { get; set; }
     public int LeanEndLine { get; set; }
 }
@@ -30,6 +33,8 @@ sealed record DefSpan(string LeanName, Location CSharpLocation, int LeanStartLin
 sealed class Translation
 {
     public required string LeanSource { get; init; }
+    /// <summary>Just the defs (no theorems): always builds, so candidate counterexamples can be executed.</summary>
+    public required string DefsSource { get; init; }
     public required List<Obligation> Obligations { get; init; }
     public required List<DefSpan> Defs { get; init; }
     public required int VerifiedMethodCount { get; init; }
@@ -58,7 +63,7 @@ sealed class MethodInfo
     public List<Site> Sites { get; } = [];
 }
 
-sealed class Translator(Compilation compilation)
+sealed partial class Translator(Compilation compilation)
 {
     const string LeanVerifyAttr = "LeanVerify.LeanVerifyAttribute";
     const string EnsuresAttr = "LeanVerify.EnsuresAttribute";
@@ -121,6 +126,8 @@ sealed class Translator(Compilation compilation)
         sb.AppendLine("open LeanVerify");
         sb.AppendLine("set_option linter.unusedVariables false");
         sb.AppendLine("set_option linter.unusedSimpArgs false");
+        sb.AppendLine("-- Proof budget per obligation (Lean's default is 200000; case-heavy decimal proofs need more).");
+        sb.AppendLine("set_option maxHeartbeats 1000000");
         sb.AppendLine();
 
         foreach (var r in _records)
@@ -157,6 +164,13 @@ sealed class Translator(Compilation compilation)
             sb.AppendLine();
         }
 
+        // The executable copy for counterexample checks must build even when a termination proof fails:
+        // recursive methods become `partial def` there (runnable, but nothing is proven about them).
+        var defsSource = System.Text.RegularExpressions.Regex.Replace(sb.ToString(),
+            @"termination_by [^\n]*\n|decreasing_by\n(  [^\n]*\n)*", "");
+        foreach (var rec in _defOrder.Where(x => x.IsRecursive))
+            defsSource = defsSource.Replace($"def {LeanName(rec.Symbol)} ", $"partial def {LeanName(rec.Symbol)} ");
+
         // Safety obligations: every fault site in a verified method or in a non-verified helper it reaches.
         foreach (var m in verified)
         {
@@ -167,7 +181,11 @@ sealed class Translator(Compilation compilation)
                 var name = $"{LeanName(m)}.safe_s{site.Id}_{site.FaultKind}";
                 var via = SymbolEqualityComparer.Default.Equals(site.Owner, m) ? "" : $" (reached from '{m.Name}')";
                 var kind = site.FaultKind == "precondition" ? ObligationKind.Precondition : ObligationKind.Safety;
-                var ob = new Obligation(name, kind, site.Description + via, site.Location) { LeanStartLine = Line(), Parameters = Params(m) };
+                var ob = new Obligation(name, kind, site.Description + via, site.Location)
+                {
+                    LeanStartLine = Line(), Parameters = Params(m),
+                    CheckTemplate = WithPre(mi, $"(match {LeanName(m)} {{ARGS}} with | .error f => decide (f = (⟨.{site.FaultKind}, {site.Id}⟩ : Fault)) | _ => false)"),
+                };
                 sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
                 sb.AppendLine($"    {Call(m)} ≠ .error ⟨.{site.FaultKind}, {site.Id}⟩ := by");
                 AppendProof(sb, mi, verifiedSet, extraUnfold: null);
@@ -183,7 +201,11 @@ sealed class Translator(Compilation compilation)
             var name = $"{LeanName(m)}.ensures_{pred.Name}";
             var args = string.Join(" ", m.Parameters.Select(p => Ident(p.Name)));
             var ob = new Obligation(name, ObligationKind.Ensures, $"Postcondition '{pred.Name}' of '{m.Name}'",
-                attr.ApplicationSyntaxReference!.GetSyntax().GetLocation()) { LeanStartLine = Line(), Parameters = Params(m) };
+                attr.ApplicationSyntaxReference!.GetSyntax().GetLocation())
+            {
+                LeanStartLine = Line(), Parameters = Params(m),
+                CheckTemplate = WithPre(mi, $"(match {LeanName(m)} {{ARGS}} with | .ok r => (match {LeanName(pred)} {{ARGS}} r with | .ok true => false | _ => true) | _ => false)"),
+            };
             sb.AppendLine($"theorem {name} {Binders(m)}{Hyp(mi)} :");
             sb.AppendLine($"    ∀ result, {Call(m)} = .ok result → {LeanName(pred)} {args} result = .ok true := by");
             if (!mi.IsRecursive) sb.AppendLine("  intro result hresult");
@@ -196,6 +218,7 @@ sealed class Translator(Compilation compilation)
         return new Translation
         {
             LeanSource = sb.ToString(),
+            DefsSource = defsSource,
             Obligations = obligations,
             Defs = defs,
             VerifiedMethodCount = verified.Count,
@@ -240,7 +263,10 @@ sealed class Translator(Compilation compilation)
     IEnumerable<string> RequiresDefsReachable(MethodInfo mi) =>
         Reachable(mi, null).Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires");
 
-    string Hyp(MethodInfo mi) => mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)";
+    string Hyp(MethodInfo mi) => ValidityHyps(mi.Symbol) + (mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)");
+    string WithPre(MethodInfo mi, string body) => mi.RequiresDef is null ? body
+        : $"(match {LeanName(mi.Symbol)}.requires {{ARGS}} with | .ok true => {body} | _ => false)";
+
     static IReadOnlyList<(string, ITypeSymbol)> Params(IMethodSymbol m) => m.Parameters.Select(p => (Ident(p.Name), p.Type)).ToList();
     static string Args(IMethodSymbol m) => string.Join(" ", m.Parameters.Select(p => Ident(p.Name)));
     static string Call(IMethodSymbol m) => m.Parameters.Length == 0 ? LeanName(m) : $"{LeanName(m)} {Args(m)}";
@@ -266,7 +292,7 @@ sealed class Translator(Compilation compilation)
         foreach (var call in block.Descendants().OfType<IInvocationOperation>())
         {
             var target = call.TargetMethod.OriginalDefinition;
-            if (target.ContainingType.ToDisplayString() == ContractType) continue;
+            if (target.ContainingType.ToDisplayString() == ContractType || IsIntrinsic(target)) continue;
             if (_visiting.Contains(target) && !SymbolEqualityComparer.Default.Equals(target, m))
                 throw new TranslationException($"Mutual recursion ('{m.Name}' ↔ '{target.Name}') is not supported yet", call.Syntax.GetLocation());
             Visit(target);
@@ -408,6 +434,7 @@ sealed class Translator(Compilation compilation)
     /// for anything that can fault.</summary>
     string Expr(IOperation op, Block b)
     {
+        if (TryDecimal(op, b, out var decimalTerm)) return decimalTerm;
         switch (op)
         {
             case ILiteralOperation { ConstantValue: { HasValue: true, Value: bool v } }: return v ? "true" : "false";
@@ -551,23 +578,28 @@ sealed class Translator(Compilation compilation)
         return t;
     }
 
-    string Pattern(IPatternOperation p, string v, ITypeSymbol type) => p switch
+    string Pattern(IPatternOperation p, string v, ITypeSymbol type)
     {
-        IDiscardPatternOperation => "true",
-        IConstantPatternOperation c => $"(decide ({v} = {ConstTerm(c.Value)}))",
-        IRelationalPatternOperation r => r.OperatorKind switch
+        // Decimal patterns compare by value (units), like C# does.
+        var (lhs, wrap) = IsDecimal(type) ? ($"{v}.units", (Func<string, string>)(c => $"{c}.units")) : (v, (Func<string, string>)(c => c));
+        return p switch
         {
-            BinaryOperatorKind.LessThan => $"(decide ({v} < {ConstTerm(r.Value)}))",
-            BinaryOperatorKind.LessThanOrEqual => $"(decide ({v} ≤ {ConstTerm(r.Value)}))",
-            BinaryOperatorKind.GreaterThan => $"(decide ({v} > {ConstTerm(r.Value)}))",
-            BinaryOperatorKind.GreaterThanOrEqual => $"(decide ({v} ≥ {ConstTerm(r.Value)}))",
-            _ => throw new TranslationException("Unsupported relational pattern", p.Syntax.GetLocation()),
-        },
-        IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.And } a => $"({Pattern(a.LeftPattern, v, type)} && {Pattern(a.RightPattern, v, type)})",
-        IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.Or } o => $"({Pattern(o.LeftPattern, v, type)} || {Pattern(o.RightPattern, v, type)})",
-        INegatedPatternOperation n => $"(!{Pattern(n.Pattern, v, type)})",
-        _ => throw new TranslationException($"Pattern '{p.Kind}' is outside the walking-skeleton subset", p.Syntax.GetLocation()),
-    };
+            IDiscardPatternOperation => "true",
+            IConstantPatternOperation c => $"(decide ({lhs} = {wrap(ConstTerm(c.Value))}))",
+            IRelationalPatternOperation r => r.OperatorKind switch
+            {
+                BinaryOperatorKind.LessThan => $"(decide ({lhs} < {wrap(ConstTerm(r.Value))}))",
+                BinaryOperatorKind.LessThanOrEqual => $"(decide ({lhs} ≤ {wrap(ConstTerm(r.Value))}))",
+                BinaryOperatorKind.GreaterThan => $"(decide ({lhs} > {wrap(ConstTerm(r.Value))}))",
+                BinaryOperatorKind.GreaterThanOrEqual => $"(decide ({lhs} ≥ {wrap(ConstTerm(r.Value))}))",
+                _ => throw new TranslationException("Unsupported relational pattern", p.Syntax.GetLocation()),
+            },
+            IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.And } a => $"({Pattern(a.LeftPattern, v, type)} && {Pattern(a.RightPattern, v, type)})",
+            IBinaryPatternOperation { OperatorKind: BinaryOperatorKind.Or } o => $"({Pattern(o.LeftPattern, v, type)} || {Pattern(o.RightPattern, v, type)})",
+            INegatedPatternOperation n => $"(!{Pattern(n.Pattern, v, type)})",
+            _ => throw new TranslationException($"Pattern '{p.Kind}' is outside the walking-skeleton subset", p.Syntax.GetLocation()),
+        };
+    }
 
     string ConstTerm(IOperation op)
     {
@@ -584,7 +616,8 @@ sealed class Translator(Compilation compilation)
             if (IsRecord(bin.LeftOperand.Type) && opm.IsImplicitlyDeclared && bin.OperatorKind is BinaryOperatorKind.Equals or BinaryOperatorKind.NotEquals)
             {
                 var (rl, rr) = (Expr(bin.LeftOperand, b), Expr(bin.RightOperand, b));
-                return bin.OperatorKind == BinaryOperatorKind.Equals ? $"(decide ({rl} = {rr}))" : $"(decide ({rl} ≠ {rr}))";
+                var eq = RecordEquality((INamedTypeSymbol)bin.LeftOperand.Type!, rl, rr);
+                return bin.OperatorKind == BinaryOperatorKind.Equals ? eq : $"(!{eq})";
             }
             throw new TranslationException("User-defined operators are not supported", bin.Syntax.GetLocation());
         }
@@ -710,6 +743,7 @@ sealed class Translator(Compilation compilation)
         SpecialType.System_UInt32 => "UInt32",
         SpecialType.System_UInt64 => "UInt64",
         SpecialType.System_Boolean => "Bool",
+        SpecialType.System_Decimal => "Dec",
         _ when IsRecord(t) => TypeName((INamedTypeSymbol)t),
         _ => throw new TranslationException($"Type '{t.ToDisplayString()}' is outside the walking-skeleton subset", at),
     };

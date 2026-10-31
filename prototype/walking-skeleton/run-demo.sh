@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 out=report/data; rm -rf "$out"; mkdir -p "$out"
 dotnet build src/LeanVerify.Tool -v q -nologo > "$out/tool-build.txt" 2>&1
-for s in Clamp.Passing Clamp.Failing Unsupported Phase2.Proven Phase2.Caught; do
+for s in Clamp.Passing Clamp.Failing Unsupported Phase2.Proven Phase2.Caught Finance.Proven Finance.Caught; do
   rm -rf samples/$s/obj samples/$s/bin
   start=$(date +%s.%N)
   dotnet build samples/$s -nologo 2>&1 | grep -E "leanverify|error LV" | sort -u \
@@ -19,4 +19,8 @@ lean=samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean
 { awk '/^theorem/{exit} {print}' $lean/Generated.lean; cat diffcheck/Eval.lean.in; } > $lean/Eval.lean
 (cd $lean && lake env lean Eval.lean 2>/dev/null | grep -E "^Except") > "$out/eval-lean.txt"
 dotnet run --project diffcheck 2>/dev/null | grep -v NETSDK > "$out/eval-dotnet.txt"
+# Decimal model vs the real .NET runtime: random + edge-case operations, bit-for-bit.
+(cd decimal && lake build difftest >/dev/null 2>&1 && (cd gen && dotnet run -c Release -- 500000 2026 2>/dev/null) > cases.txt \
+  && .lake/build/bin/difftest cases.txt 3 | sort > "../$out/decimal-difftest.txt"; rm -f cases.txt)
+grep -c "^theorem" src/LeanVerify.Tool/lean/LeanVerify/DecimalLemmas.lean > "$out/decimal-theorems.txt"
 python3 report/make-report.py

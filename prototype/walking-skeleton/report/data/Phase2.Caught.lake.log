@@ -1,7 +1,14 @@
-✔ [2/4] Built Prelude (291ms)
-✖ [3/4] Building Generated (4.8s)
+✔ [2/7] Built LeanVerify.Decimal (283ms)
+ℹ [3/7] Built LeanVerify.DecimalLemmas (1.6s)
+info: LeanVerify/DecimalLemmas.lean:939:0: 'LeanVerify.Dec.div_ok' depends on axioms: [propext, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:940:0: 'LeanVerify.Dec.add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:941:0: 'LeanVerify.Dec.mul_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:942:0: 'LeanVerify.Dec.round_units_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/7] Built Prelude (345ms)
+✔ [5/7] Built Defs (196ms)
+✖ [6/7] Building Generated (25s)
 trace: .> LEAN_PATH=/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean /home/stu/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/Generated.lean -o /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.olean -i /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.ilean -c /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.c --setup /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.setup.json --json
-error: Generated.lean:67:2: `grind` failed
+error: Generated.lean:69:2: `grind` failed
 case grind.1.1.1.1.2
 n : Int32
 h : ¬n = 0
@@ -225,7 +232,7 @@ right : 4294967296 ≤ 2 * n.toBitVec.toNat
       [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
       [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
       [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
-error: Generated.lean:97:2: `grind` failed
+error: Generated.lean:99:2: `grind` failed
 case grind
 a b : Int32
 h : a = Int32.minValue ∧ b = -1
@@ -263,7 +270,7 @@ h : a = Int32.minValue ∧ b = -1
     [basis] Basis
       [_] ↑b.toBitVec.toNat + -4294967295 = 0
       [_] ↑a.toBitVec.toNat + -2147483648 = 0
-error: Generated.lean:102:2: `grind` failed
+error: Generated.lean:104:2: `grind` failed
 case grind
 x : Int32
 h : Int32.toInt 0 ≤ x.toInt
@@ -294,7 +301,7 @@ h_1 : x.toInt ≤ Int32.toInt 0
   [ring] Ring `Int`
     [basis] Basis
       [_] x.toInt + -1 * x.toBitVec.toInt = 0
-error: Generated.lean:107:2: `grind` failed
+error: Generated.lean:109:2: `grind` failed
 case grind.1
 a b : Int32
 h : a.toBitVec.saddOverflow b.toBitVec = true
@@ -360,7 +367,7 @@ h_1 : -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0
   [ematch] E-matching Diagnostics
     [thm] Theorem Instance Count
       [thm] BitVec.saddOverflow.eq_1 ↦ 1
-error: Generated.lean:116:2: `grind` failed
+error: Generated.lean:118:2: `grind` failed
 case grind.1
 a b : Int32
 h : Int32.toInt 0 ≤ a.toInt → b.toInt < a.toInt
@@ -403,7 +410,7 @@ h_1 : -1 * a.toInt ≤ 0
     [basis] Basis
       [_] a.toInt + -1 * a.toBitVec.toInt = 0
       [_] b.toInt + -1 * b.toBitVec.toInt = 0
-error: Generated.lean:132:2: `grind` failed
+error: Generated.lean:134:2: `grind` failed
 case grind.1.1.2.1.1.1.2.1
 lo hi : Int32
 hpre : Int32.toInt 0 ≤ lo.toInt ∧ lo.toInt ≤ hi.toInt
@@ -1506,7 +1513,7 @@ right : 2 * hi.toBitVec.toNat ≤ 4294967295
       [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
       [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
       [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
-error: Generated.lean:136:128: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+error: Generated.lean:138:128: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
 
 Note: Use `set_option maxHeartbeats <num>` to set the limit.
 

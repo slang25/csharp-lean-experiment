@@ -5,6 +5,8 @@ import Prelude
 open LeanVerify
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+-- Proof budget per obligation (Lean's default is 200000; case-heavy decimal proofs need more).
+set_option maxHeartbeats 1000000
 
 def Samples.Shapes.MidNaive.requires (lo : Int32) (hi : Int32) : Result Bool := do
   pure ((decide ((0 : Int32) ≤ lo)) && (decide (lo ≤ hi)))

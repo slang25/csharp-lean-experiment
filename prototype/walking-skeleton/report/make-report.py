@@ -9,7 +9,9 @@ samples = [
     ("Clamp.Failing", "Failing", "MathUtil.cs", 1, "Four deliberate mistakes: a real bug, a bug only a stronger contract catches, a missing precondition, and overflow."),
     ("Unsupported", "Unsupported", "MathUtil.cs", 1, "A loop, which is outside the walking-skeleton subset."),
     ("Phase2.Proven", "Proven", "Shapes.cs", 2, "Division, checked arithmetic, a switch expression, recursion with Decreases, records with `with` and ==, and a caller that must meet a callee's precondition. Everything here should prove."),
-    ("Phase2.Caught", "Caught", "Shapes.cs", 2, "One deliberate bug per method. Every one should be reported at the right C# span, most with a possible counterexample."),
+    ("Phase2.Caught", "Caught", "Shapes.cs", 2, "One deliberate bug per method. Every one should be reported at the right C# span, most with a counterexample."),
+    ("Finance.Proven", "Finance: proven", "Billing.cs", 3, "Rounding to cents, tiered fees, exact sums, capped refunds, VAT, a three-way bill split whose parts always add back up, and an average that never divides by zero."),
+    ("Finance.Caught", "Finance: caught", "Billing.cs", 3, "Six realistic money bugs: a split that loses a cent, an empty-basket average, banker's rounding, VAT overflow on unbounded input, (int) overflow."),
 ]
 diag_rx = re.compile(r"^(?P<file>[^(]+)\((?P<l>\d+),(?P<c>\d+),(?P<el>\d+),(?P<ec>\d+)\): error (?P<code>LV\d+): (?P<msg>.*)$")
 
@@ -36,7 +38,7 @@ def grind_excerpt(log, theorem_line):
             return "\n".join(out)
     return None
 
-sections, tabs = {1: [], 2: []}, {1: [], 2: []}
+sections, tabs = {1: [], 2: [], 3: []}, {1: [], 2: [], 3: []}
 for idx, (proj, label, srcfile, phase, blurb) in enumerate(samples):
     src = (root / "samples" / proj / srcfile).read_text()
     build = (data / f"{proj}.build.txt").read_text() if (data / f"{proj}.build.txt").exists() else ""
@@ -113,7 +115,7 @@ findings = [
      "<code>simp only [all defs] at *; repeat' split; all_goals grind</code> proved both Clamp contracts and the caller "
      "<code>ClampPercent</code> by unfolding <code>Clamp</code>. Contract predicates translate to <code>Bool</code> with "
      "<code>decide</code>, and <code>Requires</code> becomes <code>h : … = true</code> hypotheses. That's fine for "
-     "<code>grind</code>, but it may not scale; that's for <b>What the generated Lean looks like</b>."),
+     "<code>grind</code>, but it may not scale; that's for <b>What the generated Lean looks like</b> · <b>Faithful <code>decimal</code> in Lean, with proof automation</b>."),
     ("The MSBuild traps the research predicted were real.",
      "<code>IntermediateOutputPath</code> isn't final when a <code>.targets</code> file imported from the csproj is evaluated. The "
      "first run wrote to the wrong directory, so the property has to be resolved inside the target. The rsp is rewritten only when "
@@ -178,7 +180,49 @@ eval_rows = "".join(
     f"<tr><td><code>{esc(n.split(' ')[0])}</code></td><td><code>{esc(' '.join(n.split(' ')[1:]))}</code></td><td><code>{esc(l)}</code></td></tr>"
     for n, l in zip(net_evals, lean_evals))
 eval_table = f"<table class='evals'><tr><th>call</th><th>.NET runtime</th><th>Lean <code>#eval</code> of the generated def</th></tr>{eval_rows}</table>"
-prelude_src = (root / "src" / "LeanVerify.Tool" / "Prelude.lean").read_text()
+prelude_src = (root / "src" / "LeanVerify.Tool" / "lean" / "Prelude.lean").read_text()
+difftest = (data / "decimal-difftest.txt").read_text().splitlines() if (data / "decimal-difftest.txt").exists() else []
+dt_rows = "".join(f"<tr><td><code>{esc(l.split(':')[0])}</code></td><td>{esc(l.split(':',1)[1].strip())}</td></tr>" for l in difftest if ":" in l and "rem cases" not in l)
+dt_bug = next((l for l in difftest if "rem cases" in l), "")
+dt_table = f"<table class='evals'><tr><th>operation</th><th>Lean model vs .NET 10 (bit-for-bit: sign, mantissa, scale, exception)</th></tr>{dt_rows}</table><p class='muted'>{esc(dt_bug)}</p>"
+n_thms = (data / "decimal-theorems.txt").read_text().strip() if (data / "decimal-theorems.txt").exists() else "?"
+
+findings3 = [
+    ("A faithful <code>decimal</code> model, checked against the real runtime.",
+     "<code>Dec</code> = sign, 96-bit mantissa, scale 0–28, so representation is kept (<code>1.0m</code> ≠ <code>1.00m</code> structurally). "
+     "C# <code>==</code>/<code>&lt;</code> translate via <code>Dec.units</code>, an exact integer count of 10<sup>-28</sup>, because C# compares decimals by "
+     "<i>value</i>. The rules for every operation come from a research pass over <code>Decimal.DecCalc.cs</code>: result scale, single "
+     "half-even rounding, the sign of zero, <code>/</code> stripping trailing zeros, and a Roslyn quirk where <code>-0m</code> runs as +0. A "
+     "differential harness then replays hundreds of thousands of random and edge-case operations through .NET and through the compiled Lean "
+     "model. <b>Every operation agrees bit for bit</b>; see the table."),
+    (f"{n_thms} proven lemmas, no <code>sorry</code>, standard axioms only.",
+     "Rounding is within half a step, rounding is idempotent, and rounding to 2 places gives whole cents. ± is exact whenever the exact "
+     "result has ≤ j decimals and fits, which is proven against .NET's real addition including its operand-ordering and zero rules. "
+     "× is exact likewise, through all four .NET multiplication paths. ÷ by anything with |b| ≥ 1 never throws and |a/b| ≤ |a| + 1, proven "
+     "through the scale search and zero-stripping. These are all theorems about the <i>same</i> definitions the differential test executes."),
+    ("Making it automatic took one key change of encoding.",
+     "<code>grind</code> handles huge <i>coefficients</i> fine but chokes on divisibility by huge <i>moduli</i>: \"10²⁶ ∣ x\" timed out even "
+     "in trivial cases. So \"is whole cents\" is stated as an equation <code>units = 10²⁶ · cents</code>, with <code>cents</code> opaque, "
+     "and the exactness lemmas are registered with <code>grind_pattern</code> on the terms the translator emits. Finance obligations went "
+     "from 3 of 8 proven in 59 s to <b>16 of 16 in about 15 s</b>. The bill split is the heaviest at about 10 s, mostly case splitting."),
+    ("<b>Counterexamples are now confirmed by execution.</b>",
+     "<code>grind</code>'s model is only a candidate, and for decimals it is often spurious because <code>units</code> is opaque to it. So the "
+     "tool now runs each candidate through the generated Lean, which is the faithful model, and reports it only if the fault or "
+     "postcondition failure really happens: <code>amount = 0.005m</code> for the banker's-rounding bug, <code>orders = 0</code> for the "
+     "empty-basket average. Unconfirmed candidates are silently dropped, so a shown counterexample is never wrong."),
+    ("<b>Found a real .NET bug.</b>",
+     "On x86-64, <code>a % b</code> sometimes throws <code>OverflowException</code> when the remainder is representable, e.g. "
+     "<code>decimal.MaxValue % 1.0000000000000000000000000000m</code>. The research agent pinned an exact predicate for when it fires. On "
+     "ARM64 the same code path probably returns a <i>wrong remainder silently</i>. The model currently computes the exact remainder, and "
+     "the harness counts the x64 throws separately. <b>Decision needed</b>: model the x64 throw (\"never throws\" proofs then rule it out), "
+     "or keep the exact model and document <code>%</code> as unverified on .NET."),
+    ("Limits, honestly stated.",
+     "Automation covers whole cents (2 dp), small results, and cents × cents (4 dp). Other precisions, such as rates with 4–6 dp feeding "
+     "further arithmetic, and properties of variable × variable products, need more lemma families or companion proofs. "
+     "<code>(int)decimal</code> and unbounded multiplication are caught but get no counterexample, because the model can't pin those values "
+     "down. Proof time grows with case splitting. The x64 <code>%</code> question is open."),
+]
+findings3_html = "".join(f"<li><p class='ft'>{t}</p><p>{b}</p></li>" for t, b in findings3)
 
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -208,13 +252,28 @@ ol.findings li {{ margin-bottom:10px }} ol.findings p {{ margin:2px 0 }} .ft {{ 
 </style></head><body><main>
 <p class="muted">PROTOTYPE · wayfinder tickets <b>Walking skeleton: <code>Clamp</code> end to end</b> and <b>What the generated Lean looks like</b> · branch <code>prototype/walking-skeleton</code> · generated {datetime.date.today().isoformat()}</p>
 <h1>LeanVerify walking skeleton</h1>
-<p class="muted">Phase 2 is at the top, and phase 1 (plumbing, already accepted) is below it.</p>
+<p class="muted">Newest first: phase 3 (decimal, for finance), phase 2 (the shape of the generated Lean), phase 1 (plumbing, already accepted).</p>
 <p>Phase 1 question: can one verified method go all the way from <code>[LeanVerify]</code> through Roslyn, generated <code>.lean</code> and <code>lake build</code>,
 and come back as a C# diagnostic on the contract's location? What does the cheapest real pipeline look like, and which risks does it expose?</p>
 <div class="card verdict"><b>Phase 1 verdict: yes.</b> The pipeline works under <code>dotnet build</code> in about a second of Lean time per project. Failed
 contracts become clickable <code>error LV0001</code>s on the <code>[Ensures]</code> attribute, and unsupported code becomes <code>LV0002</code> at the
 construct. The riskiest parts turned out to be the <b>user experience</b> (unreadable failures, contracts too weak to catch bugs), not the plumbing.</div>
 <div class="pipeline"><span class="step">[LeanVerify] C#</span>→<span class="step">CoreCompile</span>→<span class="step">@(CscCommandLineArgs) → csc.rsp</span>→<span class="step">leanverify: rebuild Compilation</span>→<span class="step">IOperation → Lean defs + theorems</span>→<span class="step">lake build (obj/)</span>→<span class="step">source map</span>→<span class="step">file(l,c): error LVxxxx</span></div>
+<h2>Phase 3: <code>decimal</code>, for finance</h2>
+<p>Stu: <i>"decimal support is essential, because I see this being used in finance domains."</i> This phase adds a faithful
+<code>System.Decimal</code> model, proven lemmas about it, automation that makes money properties prove without help, and counterexamples
+confirmed by execution.</p>
+<div class="card verdict"><b>Verdict:</b> yes, finance-style code verifies. The model is bit-for-bit faithful to .NET, with no
+disagreements in the differential test. Realistic money properties prove automatically: rounding to cents, exact sums, VAT never
+undercharging, a bill split whose parts always add up, no divide-by-zero. Realistic money bugs are caught with confirmed
+counterexamples. Along the way the research found a real .NET <code>%</code> bug.</div>
+<div class="tabs">{"".join(tabs[3])}</div>
+{"".join(sections[3])}
+<h3>The decimal model vs the real .NET runtime</h3>
+{dt_table}
+<h3>What phase 3 taught us</h3>
+<ol class="findings">{findings3_html}</ol>
+
 <h2>Phase 2: what the generated Lean looks like</h2>
 <p>Wayfinder ticket <b>What the generated Lean looks like</b>. Instead of hand-writing Lean for representative methods, the
 skeleton's translator was extended to generate it: the <code>Result</code> monad, fault sites, <code>checked</code>,

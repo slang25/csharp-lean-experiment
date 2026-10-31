@@ -1,0 +1,410 @@
+{
+  "obligations": [
+    {
+      "LeanName": "Samples.Billing.AddLines.safe_s3_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027\u002B\u0027 may throw (OverflowException)",
+      "leanLines": [
+        95,
+        98
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 40,
+        "column": 16
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AddVat.safe_s5_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027*\u0027 may throw (OverflowException)",
+      "leanLines": [
+        100,
+        103
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 60,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.safe_s6_divideByZero",
+      "kind": "Safety",
+      "Description": "decimal \u0027/\u0027 may throw (DivideByZeroException)",
+      "leanLines": [
+        105,
+        108
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 73,
+        "column": 32
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.safe_s6_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027/\u0027 may throw (OverflowException)",
+      "leanLines": [
+        110,
+        113
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 73,
+        "column": 32
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.safe_s7_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027-\u0027 may throw (OverflowException)",
+      "leanLines": [
+        115,
+        118
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 74,
+        "column": 40
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.safe_s8_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027-\u0027 may throw (OverflowException)",
+      "leanLines": [
+        120,
+        123
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 74,
+        "column": 40
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AveragePerOrder.safe_s11_divideByZero",
+      "kind": "Safety",
+      "Description": "decimal \u0027/\u0027 may throw (DivideByZeroException)",
+      "leanLines": [
+        125,
+        128
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 87,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AveragePerOrder.safe_s11_overflow",
+      "kind": "Safety",
+      "Description": "decimal \u0027/\u0027 may throw (OverflowException)",
+      "leanLines": [
+        130,
+        133
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 87,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.ToCents.ensures_IsWholeCents",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IsWholeCents\u0027 of \u0027ToCents\u0027",
+      "leanLines": [
+        135,
+        139
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 12,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.ToCents.ensures_WithinHalfCent",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027WithinHalfCent\u0027 of \u0027ToCents\u0027",
+      "leanLines": [
+        141,
+        145
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 13,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.ShippingFee.ensures_FeeIsSane",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027FeeIsSane\u0027 of \u0027ShippingFee\u0027",
+      "leanLines": [
+        147,
+        151
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 21,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AddLines.ensures_IsSum",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IsSum\u0027 of \u0027AddLines\u0027",
+      "leanLines": [
+        153,
+        157
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 34,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.Refund.ensures_RefundIsCapped",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027RefundIsCapped\u0027 of \u0027Refund\u0027",
+      "leanLines": [
+        159,
+        163
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 47,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AddVat.ensures_GrossIsSane",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027GrossIsSane\u0027 of \u0027AddVat\u0027",
+      "leanLines": [
+        165,
+        169
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 55,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.ensures_PartsAddUp",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027PartsAddUp\u0027 of \u0027SplitThreeWays\u0027",
+      "leanLines": [
+        171,
+        175
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 67,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays.ensures_PartsAreCents",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027PartsAreCents\u0027 of \u0027SplitThreeWays\u0027",
+      "leanLines": [
+        177,
+        181
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 68,
+        "column": 6
+      }
+    }
+  ],
+  "defs": [
+    {
+      "LeanName": "Samples.Billing.ToCents",
+      "leanLines": [
+        17,
+        18
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 14,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.IsWholeCents",
+      "leanLines": [
+        20,
+        21
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 16,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.WithinHalfCent",
+      "leanLines": [
+        23,
+        29
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 17,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.ShippingFee",
+      "leanLines": [
+        31,
+        39
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 22,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.FeeIsSane",
+      "leanLines": [
+        41,
+        42
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 29,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AddLines",
+      "leanLines": [
+        44,
+        48
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 35,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.IsSum",
+      "leanLines": [
+        50,
+        52
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 43,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.Refund",
+      "leanLines": [
+        54,
+        55
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 48,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.RefundIsCapped",
+      "leanLines": [
+        57,
+        58
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 50,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AddVat",
+      "leanLines": [
+        60,
+        65
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 56,
+        "column": 27
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.GrossIsSane",
+      "leanLines": [
+        67,
+        68
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 63,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.SplitThreeWays",
+      "leanLines": [
+        70,
+        78
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 69,
+        "column": 25
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.PartsAddUp",
+      "leanLines": [
+        80,
+        83
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 77,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.PartsAreCents",
+      "leanLines": [
+        85,
+        86
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 78,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Billing.AveragePerOrder",
+      "leanLines": [
+        88,
+        93
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Finance.Proven/Billing.cs",
+        "line": 83,
+        "column": 27
+      }
+    }
+  ]
+}
