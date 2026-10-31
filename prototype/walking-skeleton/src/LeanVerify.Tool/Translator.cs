@@ -109,6 +109,8 @@ sealed partial class Translator(Compilation compilation)
     {
         var verifiedSet = verified.ToHashSet<IMethodSymbol>(SymbolEqualityComparer.Default);
         var ensures = new List<(IMethodSymbol Method, IMethodSymbol Predicate, AttributeData Attr)>();
+        foreach (var inv in verified.SelectMany(InvariantsUsedBy).Distinct(SymbolEqualityComparer.Default).Cast<IMethodSymbol>())
+            Visit(inv);
         foreach (var m in verified)
         {
             Visit(m);
@@ -244,6 +246,8 @@ sealed partial class Translator(Compilation compilation)
     void AppendProof(StringBuilder sb, MethodInfo mi, HashSet<IMethodSymbol> verified, MethodInfo? extraUnfold)
     {
         var involved = Reachable(mi, verified: null).ToList();
+        foreach (var inv in InvariantsUsedBy(mi.Symbol))
+            if (_info.TryGetValue(inv, out var ii)) involved.AddRange(Reachable(ii, verified: null));
         if (extraUnfold is not null) involved.AddRange(Reachable(extraUnfold, verified: null));
         var unfold = involved.Where(x => !x.IsRecursive).Select(x => LeanName(x.Symbol))
             .Concat(involved.Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires"))
@@ -277,7 +281,7 @@ sealed partial class Translator(Compilation compilation)
     IEnumerable<string> RequiresDefsReachable(MethodInfo mi) =>
         Reachable(mi, null).Where(x => x.RequiresDef is not null).Select(x => LeanName(x.Symbol) + ".requires");
 
-    string Hyp(MethodInfo mi) => ValidityHyps(mi.Symbol) + (mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)");
+    string Hyp(MethodInfo mi) => ValidityHyps(mi.Symbol) + InvariantHyps(mi.Symbol) + (mi.RequiresDef is null ? "" : $" (hpre : {LeanName(mi.Symbol)}.requires {Args(mi.Symbol)} = .ok true)");
     static string? ExceptionName(string kind) => kind switch
     {
         "overflow" => "OverflowException",

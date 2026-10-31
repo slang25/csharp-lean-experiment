@@ -10,6 +10,8 @@ inductive FaultKind where
   | thrown
   /-- Strict mode only: unchecked arithmetic that silently wrapped (not an exception in C#). -/
   | wrap
+  /-- A constructed value broke its type's invariant (a ghost check: never an exception in C#). -/
+  | invariant
   deriving Repr, DecidableEq, Inhabited
 
 /-- A C# exception (or a violated callee precondition), tagged with the throw site. -/
@@ -35,6 +37,21 @@ abbrev Result (α : Type) := Except Fault α
   cases b <;> rfl
 @[simp] theorem callWithPre_error {α} (e : Fault) (site : Nat) (call : Except.error e = .ok true → Result α) :
     callWithPre (.error e) site call = .error e := rfl
+
+/-- Widening `int` → `long` preserves the value (C# implicit conversion). -/
+theorem Int64.ofInt_toInt_of_Int32 (x : Int32) : (Int64.ofInt x.toInt).toInt = x.toInt := by
+  have h1 := Int32.toInt_lt x; have h2 := Int32.le_toInt x
+  rw [Int64.toInt_ofInt]; apply Int.bmod_eq_of_le <;> simp at * <;> omega
+theorem signExtend32_64 (x : BitVec 32) : (BitVec.signExtend 64 x).toInt = x.toInt :=
+  BitVec.toInt_signExtend_of_le (by decide)
+attribute [grind =] Int64.ofInt_toInt_of_Int32 signExtend32_64 Int32.toInt_toBitVec
+
+/-- Ghost check after constructing a value whose type has an invariant. -/
+@[inline] def checkInv (ok : Result Bool) (site : Nat) : Result Unit :=
+  match ok with
+  | .ok true => pure ()
+  | .ok false => fault .invariant site
+  | .error e => .error e
 
 namespace I32
 @[inline] def checkedAdd (a b : Int32) (site : Nat) : Result Int32 :=
@@ -190,7 +207,7 @@ macro "lv_decreasing" : tactic => `(tactic| (
 macro "lv_auto" : tactic => `(tactic| (
   try simp only [LeanVerify.fault, LeanVerify.callWithPre_ok, LeanVerify.callWithPre_error, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedSub,
     LeanVerify.I32.abs, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedMul, LeanVerify.I32.checkedNeg, LeanVerify.I32.checkedSub, LeanVerify.I32.div, LeanVerify.I32.ofIntChecked, LeanVerify.I32.ofIntWrapChecked, LeanVerify.I32.rem, LeanVerify.I32.wrapAdd, LeanVerify.I32.wrapMul, LeanVerify.I32.wrapNeg, LeanVerify.I32.wrapSub, LeanVerify.I64.abs, LeanVerify.I64.checkedAdd, LeanVerify.I64.checkedMul, LeanVerify.I64.checkedNeg, LeanVerify.I64.checkedSub, LeanVerify.I64.div, LeanVerify.I64.ofIntChecked, LeanVerify.I64.ofIntWrapChecked, LeanVerify.I64.rem, LeanVerify.I64.wrapAdd, LeanVerify.I64.wrapMul, LeanVerify.I64.wrapNeg, LeanVerify.I64.wrapSub, LeanVerify.U32.checkedAdd, LeanVerify.U32.checkedMul, LeanVerify.U32.checkedSub, LeanVerify.U32.div, LeanVerify.U32.ofIntChecked, LeanVerify.U32.ofIntWrapChecked, LeanVerify.U32.rem, LeanVerify.U32.wrapAdd, LeanVerify.U32.wrapMul, LeanVerify.U32.wrapSub, LeanVerify.U64.checkedAdd, LeanVerify.U64.checkedMul, LeanVerify.U64.checkedSub, LeanVerify.U64.div, LeanVerify.U64.ofIntChecked, LeanVerify.U64.ofIntWrapChecked, LeanVerify.U64.rem, LeanVerify.U64.wrapAdd, LeanVerify.U64.wrapMul, LeanVerify.U64.wrapSub,
-    LeanVerify.D.lift, LeanVerify.D.add, LeanVerify.D.sub, LeanVerify.D.mul, LeanVerify.D.div, LeanVerify.D.rem, LeanVerify.D.toInt32,
+    LeanVerify.checkInv, LeanVerify.D.lift, LeanVerify.D.add, LeanVerify.D.sub, LeanVerify.D.mul, LeanVerify.D.div, LeanVerify.D.rem, LeanVerify.D.toInt32,
     LeanVerify.Dec.units_lit_pos, LeanVerify.Dec.units_lit_neg, LeanVerify.Dec.round_round, LeanVerify.Dec.units_negate,
     LeanVerify.Dec.units_max, LeanVerify.Dec.units_min,
     bind, Except.bind, pure, Except.pure] at *

@@ -16,6 +16,23 @@ checked "never throws unexpectedly". Guard-clause <code>throw</code>s count as i
 mature, heavily tested code every alarm traced to missing context, not a defect. One counterexample was genuine at the method level
 (<code>HebrewScripturalCalculator.IsLeapYear(306783379)</code> really throws <code>OverflowException</code>), but the public API caps years at
 9999, so no caller can reach it.</div>
+<h2>Update: with type invariants and caller context</h2>
+<div class="card" style="border-left-color:var(--ok)"><b>NodaTime's public in-subset API: 0 unexplained alarms.</b> The 89 alarms fall to
+<b>8 obligations proven for every input</b> and <b>23 overflow sites the method documents</b> (<code>Period.Normalize</code>,
+<code>Duration.ToInt64Nanoseconds</code>, <code>Instant64.FromInstant</code> each declare <code>&lt;exception cref="OverflowException"&gt;</code>).
+That leaves no false positives and no unexplained alarms.</div>
+<ul>
+<li><b>Type invariants</b> live in a sidecar spec written in C# (<code>corpus/specs/NodaTime.Invariants.cs</code>: three one-line predicates using
+NodaTime's own <code>Min/Max</code> constants). Each is <i>assumed</i> for every parameter and <code>self</code> of that type, and <i>proven</i> at every
+construction site in translated code (a new obligation, "may construct an invalid <code>Offset</code>"). Construction sites outside the subset
+are a stated trust boundary.</li>
+<li><b>Caller context:</b> only public entry points are checked (55 methods). Internal helpers are unfolded into them, so the Hebrew calendar
+and parser-helper alarms vanish: no public path in the subset reaches their bad inputs.</li>
+<li>The last two alarms (<code>Instant.ToUnixTimeSeconds/Milliseconds</code>) were a missing proof fact: widening <code>int</code> to
+<code>long</code> preserves the value. It's now a prelude lemma, and both prove.</li>
+<li>So on mature code the tool now gives <b>proof of absence</b> where tests can only sample. It still hasn't found a bug in NodaTime,
+which is consistent with NodaTime having none in this slice.</li>
+</ul>
 <h2>Reach: how much real code is in the subset</h2>
 <table><tr><th>library</th><th>methods</th><th>before this round</th><th>after</th><th>top blockers now</th></tr>
 <tr><td>NodaTime</td><td>1,346</td><td>4 (0.3%)</td><td><b>90 (6.7%)</b></td><td>string 386 · generics 166 · mutable classes 97 · calendar cache arrays 90</td></tr>

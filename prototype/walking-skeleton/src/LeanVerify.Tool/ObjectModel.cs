@@ -102,8 +102,10 @@ sealed partial class Translator
                                                      && pr.Property.GetMethod is { DeclaringSyntaxReferences.Length: > 0 } g:
                     yield return g;
                     break;
-                case IObjectCreationOperation { Constructor: { } c } when IsModelType(c.ContainingType) && !c.IsImplicitlyDeclared:
-                    yield return c;
+                case IObjectCreationOperation { Constructor: { } c } when IsModelType(c.ContainingType):
+                    if (!c.IsImplicitlyDeclared) yield return c;
+                    if (Invariants.TryGetValue(c.ContainingType, out var invc) && !SymbolEqualityComparer.Default.Equals(invc, _current?.Symbol))
+                        yield return invc;
                     break;
                 case IFieldReferenceOperation { Field: { IsStatic: true, IsConst: false, IsReadOnly: true } f } when seenFields.Add(f):
                     if (StaticInitializer(f) is { } initOp)
@@ -164,9 +166,13 @@ sealed partial class Translator
 
             case IObjectCreationOperation { Constructor: { } ctor } oc when IsModelType(oc.Type):
                 NoteType(oc.Type!, oc.Syntax.GetLocation());
-                if (ctor.IsImplicitlyDeclared) { term = $"(default : {TypeName((INamedTypeSymbol)oc.Type!)})"; return true; }
-                if (oc.Initializer is not null) throw new TranslationException("Object initializers are not supported", oc.Syntax.GetLocation());
-                term = CallDef(ctor, oc.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)).ToList(), oc, b);
+                if (ctor.IsImplicitlyDeclared) term = $"(default : {TypeName((INamedTypeSymbol)oc.Type!)})";
+                else
+                {
+                    if (oc.Initializer is not null) throw new TranslationException("Object initializers are not supported", oc.Syntax.GetLocation());
+                    term = CallDef(ctor, oc.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)).ToList(), oc, b);
+                }
+                CheckInvariantAt(term, oc.Type!, oc, b);
                 return true;
 
             case IDefaultValueOperation dv when dv.Type is { } dt:

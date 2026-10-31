@@ -20,9 +20,14 @@ if (opts.TryGetValue("--hunt", out var huntDir))
 {
     // Hunt mode: every in-subset method of a source tree, zero annotations; obligations are "never throws
     // unexpectedly" (and, with --strict, "never silently overflows").
-    var compilationH = LeanVerify.Tool.Scan.Compile(huntDir, opts["--refs"]);
+    var compilationH = LeanVerify.Tool.Scan.Compile(huntDir, opts["--refs"], opts.GetValueOrDefault("--spec"));
+    // Caller context: only public entry points are checked; internal helpers are unfolded into them, so a
+    // helper's fault counts only when a public path reaches it.
+    var publicOnly = opts.GetValueOrDefault("--entry", "public") == "public";
     var strict = opts.ContainsKey("--strict");
     var candidates = LeanVerify.Tool.Scan.Methods(compilationH)
+        .Where(m => !publicOnly || (m.DeclaredAccessibility == Accessibility.Public && IsPubliclyVisible(m.ContainingType)))
+        .Where(m => m.ContainingNamespace?.ToDisplayString() != "LeanVerify.Spec")
         .Where(m => new Translator(compilationH) { StrictOverflow = strict }.Probe(m).Blocker is null)
         .Where(m => !opts.TryGetValue("--filter", out var flt) || (m.ContainingType.ToDisplayString() + "." + m.Name).Contains(flt))
         .ToList();
@@ -138,6 +143,7 @@ foreach (var e in errors)
         var (code, text) = ob.Kind switch
         {
             ObligationKind.Ensures => ("LV0001", $"{ob.Description} could not be proven"),
+            ObligationKind.Safety when ob.Description.StartsWith("may construct an invalid") => ("LV0008", $"Could not prove the type invariant is kept: {ob.Description}"),
             ObligationKind.Safety => ("LV0006", $"Could not prove this never throws: {ob.Description}"),
             _ => ("LV0007", ob.Description),
         };
@@ -186,6 +192,13 @@ Console.WriteLine($"leanverify: {translation.VerifiedMethodCount} verified metho
 return failed.Count == 0 && proc.ExitCode == 0 ? 0 : 1;
 
 // ---- helpers ------------------------------------------------------------------------------------
+
+static bool IsPubliclyVisible(INamedTypeSymbol? t)
+{
+    for (; t is not null; t = t.ContainingType)
+        if (t.DeclaredAccessibility != Accessibility.Public) return false;
+    return true;
+}
 
 static Dictionary<string, string> ParseArgs(string[] a)
 {

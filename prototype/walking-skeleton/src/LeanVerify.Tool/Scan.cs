@@ -10,13 +10,14 @@ namespace LeanVerify.Tool;
 
 static class Scan
 {
-    public static CSharpCompilation Compile(string srcDir, string refDir)
+    public static CSharpCompilation Compile(string srcDir, string refDir, string? specFile = null)
     {
         var symbols = new[] { "NET", "NETCOREAPP", "NET5_0_OR_GREATER", "NET6_0_OR_GREATER", "NET7_0_OR_GREATER", "NET8_0_OR_GREATER",
             "NETCOREAPP2_1_OR_GREATER", "NETCOREAPP3_0_OR_GREATER", "NETCOREAPP3_1_OR_GREATER", "NETSTANDARD2_1_OR_GREATER", "RELEASE" };
         var parse = new CSharpParseOptions(LanguageVersion.Preview, documentationMode: DocumentationMode.Parse, preprocessorSymbols: symbols);
         var files = Directory.EnumerateFiles(srcDir, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains("/obj/") && !f.Contains("/bin/")).ToList();
+        if (specFile is not null) files.Add(Path.GetFullPath(specFile));
         var trees = files.Select(f => CSharpSyntaxTree.ParseText(File.ReadAllText(f), parse, f)).ToList();
         var refs = Directory.EnumerateFiles(refDir, "*.dll").Select(f => MetadataReference.CreateFromFile(f));
         var isChecked = DetectChecked(srcDir);
