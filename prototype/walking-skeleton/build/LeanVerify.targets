@@ -1,0 +1,20 @@
+<!-- PROTOTYPE (walking skeleton): runs leanverify after CoreCompile. In the real package this is build/LeanVerify.targets. -->
+<Project>
+  <PropertyGroup>
+    <ProvideCommandLineArgs>true</ProvideCommandLineArgs>
+    <LeanVerifyToolDll Condition="'$(LeanVerifyToolDll)' == ''">$(MSBuildThisFileDirectory)../src/LeanVerify.Tool/bin/$(Configuration)/net10.0/leanverify.dll</LeanVerifyToolDll>
+  </PropertyGroup>
+
+  <Target Name="LeanVerify" AfterTargets="CoreCompile" Condition="'$(LeanVerifyEnabled)' != 'false'">
+    <PropertyGroup>
+      <!-- IntermediateOutputPath is only final once the SDK targets are evaluated, so resolve it here. -->
+      <LeanVerifyOutDir>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)leanverify/</LeanVerifyOutDir>
+      <LeanVerifyRsp>$(LeanVerifyOutDir)csc.rsp</LeanVerifyRsp>
+    </PropertyGroup>
+    <MakeDir Directories="$(LeanVerifyOutDir)" />
+    <!-- @(CscCommandLineArgs) is empty when CoreCompile was skipped as up to date: keep the previous rsp then. -->
+    <WriteLinesToFile Condition="'@(CscCommandLineArgs)' != ''" File="$(LeanVerifyRsp)" Lines="@(CscCommandLineArgs)" Overwrite="true" />
+    <Exec Command="dotnet &quot;$(LeanVerifyToolDll)&quot; --rsp &quot;$(LeanVerifyRsp)&quot; --project-dir &quot;$(MSBuildProjectDirectory)&quot; --out &quot;$(LeanVerifyOutDir)lean&quot;"
+          IgnoreExitCode="true" StandardOutputImportance="high" />
+  </Target>
+</Project>

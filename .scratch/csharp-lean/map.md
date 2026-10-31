@@ -50,6 +50,7 @@ A **v1 spec** for an open-source NuGet tool. It verifies `[LeanVerify]` C# metho
 - Null: nullable reference types and how null is handled.
 - AI-assisted proof search for companion proofs.
 - How Lake handles incremental rebuilds of regenerated `.lean` files at scale (it does rebuild by content hash, so rewriting identical output is free), and races when several projects trigger the first toolchain install at once.
+- Contract-strength checking: mutate a verified method and confirm that some obligation fails. In the walking skeleton, a swapped-branch bug passed two of its three contracts. Could reuse mutation-testing tooling.
 - The CI story: Lean toolchain caching and build times.
 
 ## Out of scope

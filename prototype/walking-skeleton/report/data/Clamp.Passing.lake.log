@@ -1,0 +1,68 @@
+⚠ [2/3] Built Generated (218ms)
+warning: Generated.lean:28:63: This simp argument is unused:
+  Samples.MathUtil.IdentityWhenInRange
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampPercent,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:28:101: This simp argument is unused:
+  Samples.MathUtil.ClampPercent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:28:132: This simp argument is unused:
+  Samples.MathUtil.IsPercent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
+    Samples.MathUtil.ClampPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:34:37: This simp argument is unused:
+  Samples.MathUtil.InRange
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampPercent,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:34:101: This simp argument is unused:
+  Samples.MathUtil.ClampPercent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:34:132: This simp argument is unused:
+  Samples.MathUtil.IsPercent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.IdentityWhenInRange,
+    Samples.MathUtil.ClampPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:40:37: This simp argument is unused:
+  Samples.MathUtil.InRange
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.IdentityWhenInRange, Samples.MathUtil.ClampPercent,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Generated.lean:40:63: This simp argument is unused:
+  Samples.MathUtil.IdentityWhenInRange
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Samples.MathUtil.Clamp, Samples.MathUtil.InRange, Samples.MathUtil.ClampPercent,
+    Samples.MathUtil.IsPercent] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (3 jobs).
+info: generated: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
