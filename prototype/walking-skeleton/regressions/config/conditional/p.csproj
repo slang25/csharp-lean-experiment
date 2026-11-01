@@ -1,0 +1,3 @@
+<Project>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'"><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+</Project>

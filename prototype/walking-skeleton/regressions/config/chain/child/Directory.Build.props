@@ -1,0 +1,3 @@
+<Project>
+  <!-- the nearest file wins, and this one imports nothing from above -->
+</Project>
