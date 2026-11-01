@@ -10,7 +10,7 @@ namespace LeanVerify.Tool;
 
 static class Scan
 {
-    public static CSharpCompilation Compile(string srcDir, string refDir, string? specFile = null)
+    public static CSharpCompilation Compile(string srcDir, string refDir, string? specFile = null, bool? checkOverride = null)
     {
         var symbols = new[] { "NET", "NETCOREAPP", "NET5_0_OR_GREATER", "NET6_0_OR_GREATER", "NET7_0_OR_GREATER", "NET8_0_OR_GREATER",
             "NETCOREAPP2_1_OR_GREATER", "NETCOREAPP3_0_OR_GREATER", "NETCOREAPP3_1_OR_GREATER", "NETSTANDARD2_1_OR_GREATER", "RELEASE",
@@ -20,7 +20,9 @@ static class Scan
             .Where(f => !f.Contains("/obj/") && !f.Contains("/bin/")).ToList();
         if (specFile is not null) files.Add(Path.GetFullPath(specFile));
         var trees = files.Select(f => CSharpSyntaxTree.ParseText(File.ReadAllText(f), parse, f)).ToList();
-        if (BuildSetting(srcDir, "ImplicitUsings", "enable"))
+        // Wrongly adding usings is harmless, so an undeterminable setting counts as on.
+        var implicitUsings = EffectiveProperty(srcDir, "ImplicitUsings");
+        if (implicitUsings.Ambiguous || implicitUsings.Value?.ToLowerInvariant() is "enable" or "true")
         {
             // What the SDK generates for <ImplicitUsings>enable</ImplicitUsings> (Microsoft.NET.Sdk).
             Console.WriteLine("leanverify: adding the SDK's implicit global usings (from the repo's build files)");
@@ -28,34 +30,74 @@ static class Scan
                 "System.Net.Http", "System.Threading", "System.Threading.Tasks" }.Select(n => $"global using global::{n};")), parse, "ImplicitUsings.g.cs"));
         }
         var refs = Directory.EnumerateFiles(refDir, "*.dll").Select(f => MetadataReference.CreateFromFile(f));
-        var isChecked = DetectChecked(srcDir);
-        Console.WriteLine($"leanverify: compiling {srcDir} with checked arithmetic {(isChecked ? "ON" : "off")} (from the repo's build files)");
+        var isChecked = checkOverride ?? DetectChecked(srcDir);
+        Console.WriteLine($"leanverify: compiling {srcDir} with checked arithmetic {(isChecked ? "ON" : "off")} ({(checkOverride is null ? "from the repo's build files" : "from --checked")})");
         return CSharpCompilation.Create("corpus", trees, refs,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, allowUnsafe: true, checkOverflow: isChecked,
                 nullableContextOptions: NullableContextOptions.Enable));
     }
 
-    /// <summary>Faithfulness depends on compiler options: honour <c>CheckForOverflowUnderflow</c> set in the
-    /// project file or any Directory.Build.props above it (the real tool reads csc's actual arguments instead).</summary>
-    static bool DetectChecked(string srcDir) => BuildSetting(srcDir, "CheckForOverflowUnderflow", "true");
-
-    /// <summary>Is an MSBuild property set to a value in the project file or any Directory.Build.props above it?</summary>
-    static bool BuildSetting(string srcDir, string property, string value)
+    /// <summary>Faithfulness depends on compiler options, so a <c>CheckForOverflowUnderflow</c> we can't determine
+    /// statically is an error unless overridden (the build-integrated mode reads csc's actual arguments instead).</summary>
+    static bool DetectChecked(string srcDir)
     {
-        var files0 = Directory.EnumerateFiles(srcDir, "*.csproj").ToList();
-        for (var d = new DirectoryInfo(srcDir); d is not null; d = d.Parent)
-            files0.AddRange(d.EnumerateFiles("Directory.Build.props").Select(f => f.FullName));
-        return files0.Any(f => System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(f),
-            $@"<{property}>\s*{value}\s*</{property}>", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+        var (value, ambiguous) = EffectiveProperty(srcDir, "CheckForOverflowUnderflow");
+        if (ambiguous)
+        {
+            Console.Error.WriteLine($"{srcDir}: error LV9005: can't determine CheckForOverflowUnderflow from the build files (it is conditional or computed). Pass --checked true or --checked false.");
+            Environment.Exit(1);
+        }
+        return string.Equals(value, "true", StringComparison.OrdinalIgnoreCase);
     }
 
-    static bool DetectCheckedOld(string srcDir)
+    /// <summary>An MSBuild property's value after evaluating, in order, the nearest Directory.Build.props, the project
+    /// file and the nearest Directory.Build.targets: the last definition wins, comments don't count, and a parent
+    /// Directory.Build.* counts only if imported. A conditional or computed definition makes it ambiguous until a later
+    /// unconditional one replaces it. Other imports aren't followed.</summary>
+    static (string? Value, bool Ambiguous) EffectiveProperty(string srcDir, string property)
     {
-        var files = Directory.EnumerateFiles(srcDir, "*.csproj").ToList();
-        for (var d = new DirectoryInfo(srcDir); d is not null; d = d.Parent)
-            files.AddRange(d.EnumerateFiles("Directory.Build.props").Select(f => f.FullName));
-        return files.Any(f => System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(f),
-            @"<CheckForOverflowUnderflow>\s*true\s*</CheckForOverflowUnderflow>", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+        var projects = Directory.EnumerateFiles(srcDir, "*.csproj").OrderBy(f => f, StringComparer.Ordinal).Select(f => (string?)f).DefaultIfEmpty(null);
+        var results = projects.Select(project =>
+        {
+            var e = (Value: (string?)null, Ambiguous: false);
+            foreach (var file in new[] { FileAbove(srcDir, "Directory.Build.props"), project, FileAbove(srcDir, "Directory.Build.targets") })
+                if (file is not null) Evaluate(file, property, ref e);
+            return e;
+        }).Distinct().ToList();
+        return results.Count == 1 ? results[0] : (null, true);
+    }
+
+    static string? FileAbove(string? dir, string name)
+    {
+        for (var d = dir is null ? null : new DirectoryInfo(dir); d is not null; d = d.Parent)
+            if (File.Exists(Path.Combine(d.FullName, name))) return Path.Combine(d.FullName, name);
+        return null;
+    }
+
+    static void Evaluate(string file, string property, ref (string? Value, bool Ambiguous) e)
+    {
+        System.Xml.Linq.XDocument doc;
+        try { doc = System.Xml.Linq.XDocument.Load(file); }
+        catch (System.Xml.XmlException) { e.Ambiguous = true; return; }
+        foreach (var element in doc.Root!.Elements())
+        {
+            if (element.Name.LocalName == "Import" && element.Attribute("Project")?.Value is { } import)
+            {
+                // The usual chain: <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+                var name = new[] { "Directory.Build.props", "Directory.Build.targets" }.FirstOrDefault(import.Contains);
+                if (name is not null && FileAbove(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(file))), name) is { } parent)
+                    Evaluate(parent, property, ref e);
+            }
+            else if (element.Name.LocalName == "PropertyGroup")
+                foreach (var definition in element.Elements().Where(x => x.Name.LocalName == property))
+                {
+                    var value = definition.Value.Trim();
+                    if (element.Attribute("Condition") is not null || definition.Attribute("Condition") is not null || value.Contains("$("))
+                        e.Ambiguous = true;
+                    else
+                        e = (value, false);
+                }
+        }
     }
 
     /// <summary>Exceptions a method documents with <c>&lt;exception cref="..."&gt;</c> (intended behaviour, not bugs).</summary>
@@ -80,9 +122,9 @@ static class Scan
                 .Select(d => model.GetDeclaredSymbol(d)).OfType<IMethodSymbol>();
         });
 
-    public static int Run(string srcDir, string outJson, string refDir)
+    public static int Run(string srcDir, string outJson, string refDir, bool? checkOverride = null)
     {
-        var comp = Compile(srcDir, refDir);
+        var comp = Compile(srcDir, refDir, checkOverride: checkOverride);
         var trees = comp.SyntaxTrees.Where(t => !t.FilePath.EndsWith(".g.cs")).ToList();
         var files = trees.Select(t => t.FilePath).ToList();
         var errors = comp.GetDiagnostics().Count(d => d.Severity == DiagnosticSeverity.Error);

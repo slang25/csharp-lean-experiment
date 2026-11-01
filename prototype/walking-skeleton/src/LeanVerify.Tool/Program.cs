@@ -9,8 +9,10 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
 var opts = ParseArgs(args);
+bool? CheckOverride() => opts.TryGetValue("--checked", out var c) ? bool.Parse(c) : null;
+
 if (opts.TryGetValue("--scan", out var scanDir))
-    return LeanVerify.Tool.Scan.Run(scanDir, opts["--out"], opts["--refs"]);
+    return LeanVerify.Tool.Scan.Run(scanDir, opts["--out"], opts["--refs"], CheckOverride());
 var outDir = Path.GetFullPath(opts["--out"]);
 var toolchain = opts.GetValueOrDefault("--toolchain", "leanprover/lean4:v4.35.0");
 var sw = Stopwatch.StartNew();
@@ -20,7 +22,7 @@ if (opts.TryGetValue("--hunt", out var huntDir))
 {
     // Hunt mode: every in-subset method of a source tree, zero annotations; obligations are "never throws
     // unexpectedly" (and, with --strict, "never silently overflows").
-    var compilationH = LeanVerify.Tool.Scan.Compile(huntDir, opts["--refs"], opts.GetValueOrDefault("--spec"));
+    var compilationH = LeanVerify.Tool.Scan.Compile(huntDir, opts["--refs"], opts.GetValueOrDefault("--spec"), CheckOverride());
     // Caller context: only public entry points are checked; internal helpers are unfolded into them, so a
     // helper's fault counts only when a public path reaches it.
     var publicOnly = opts.GetValueOrDefault("--entry", "public") == "public";
