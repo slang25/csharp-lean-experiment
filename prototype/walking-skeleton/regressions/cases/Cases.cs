@@ -22,8 +22,8 @@ public sealed class Pair
 
 public static class Cases
 {
-    static int Stop() => throw new InvalidOperationException();
-    static decimal StopDec() => throw new InvalidOperationException();
+    static int Stop() { throw new InvalidOperationException(); }
+    static decimal StopDec() { throw new InvalidOperationException(); }
     static int Sub(int a, int b) => a - b;
 
     // C# evaluates named arguments in source order: each division runs before the throw, so d = 0 faults.
