@@ -175,6 +175,9 @@ namespace U64
 end U64
 
 namespace I16
+/-- `Math.Abs`: throws OverflowException on short.MinValue. -/
+@[inline] def abs (a : Int16) (site : Nat) : Result Int16 :=
+  if a = Int16.minValue then fault .overflow site else pure (if a < 0 then -a else a)
 @[inline] def ofIntChecked (v : Int) (site : Nat) : Result Int16 :=
   if -(2 ^ 15) ≤ v ∧ v < 2 ^ 15 then pure (Int16.ofInt v) else fault .overflow site
 @[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result Int16 :=
@@ -189,6 +192,9 @@ namespace U16
 end U16
 
 namespace I8
+/-- `Math.Abs`: throws OverflowException on sbyte.MinValue. -/
+@[inline] def abs (a : Int8) (site : Nat) : Result Int8 :=
+  if a = Int8.minValue then fault .overflow site else pure (if a < 0 then -a else a)
 @[inline] def ofIntChecked (v : Int) (site : Nat) : Result Int8 :=
   if -(2 ^ 7) ≤ v ∧ v < 2 ^ 7 then pure (Int8.ofInt v) else fault .overflow site
 @[inline] def ofIntWrapChecked (v : Int) (site : Nat) : Result Int8 :=
@@ -238,7 +244,7 @@ macro "lv_decreasing" : tactic => `(tactic| (
     the decimal lemmas in `LeanVerify.DecimalLemmas` are registered with `grind` via `grind_pattern`. -/
 macro "lv_auto" : tactic => `(tactic| (
   try simp only [LeanVerify.fault, LeanVerify.callWithPre_ok, LeanVerify.callWithPre_error, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedSub,
-    LeanVerify.I32.abs, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedMul, LeanVerify.I32.checkedNeg, LeanVerify.I32.checkedSub, LeanVerify.I32.div, LeanVerify.I32.ofIntChecked, LeanVerify.I32.ofIntWrapChecked, LeanVerify.I32.rem, LeanVerify.I32.wrapAdd, LeanVerify.I32.wrapMul, LeanVerify.I32.wrapNeg, LeanVerify.I32.wrapSub, LeanVerify.I64.abs, LeanVerify.I64.checkedAdd, LeanVerify.I64.checkedMul, LeanVerify.I64.checkedNeg, LeanVerify.I64.checkedSub, LeanVerify.I64.div, LeanVerify.I64.ofIntChecked, LeanVerify.I64.ofIntWrapChecked, LeanVerify.I64.rem, LeanVerify.I64.wrapAdd, LeanVerify.I64.wrapMul, LeanVerify.I64.wrapNeg, LeanVerify.I64.wrapSub, LeanVerify.U32.checkedAdd, LeanVerify.U32.checkedMul, LeanVerify.U32.checkedSub, LeanVerify.U32.div, LeanVerify.U32.ofIntChecked, LeanVerify.U32.ofIntWrapChecked, LeanVerify.U32.rem, LeanVerify.U32.wrapAdd, LeanVerify.U32.wrapMul, LeanVerify.U32.wrapSub, LeanVerify.U64.checkedAdd, LeanVerify.U64.checkedMul, LeanVerify.U64.checkedSub, LeanVerify.U64.div, LeanVerify.U64.ofIntChecked, LeanVerify.U64.ofIntWrapChecked, LeanVerify.U64.rem, LeanVerify.U64.wrapAdd, LeanVerify.U64.wrapMul, LeanVerify.U64.wrapSub,
+    LeanVerify.I8.abs, LeanVerify.I16.abs, LeanVerify.I32.abs, LeanVerify.I32.checkedAdd, LeanVerify.I32.checkedMul, LeanVerify.I32.checkedNeg, LeanVerify.I32.checkedSub, LeanVerify.I32.div, LeanVerify.I32.ofIntChecked, LeanVerify.I32.ofIntWrapChecked, LeanVerify.I32.rem, LeanVerify.I32.wrapAdd, LeanVerify.I32.wrapMul, LeanVerify.I32.wrapNeg, LeanVerify.I32.wrapSub, LeanVerify.I64.abs, LeanVerify.I64.checkedAdd, LeanVerify.I64.checkedMul, LeanVerify.I64.checkedNeg, LeanVerify.I64.checkedSub, LeanVerify.I64.div, LeanVerify.I64.ofIntChecked, LeanVerify.I64.ofIntWrapChecked, LeanVerify.I64.rem, LeanVerify.I64.wrapAdd, LeanVerify.I64.wrapMul, LeanVerify.I64.wrapNeg, LeanVerify.I64.wrapSub, LeanVerify.U32.checkedAdd, LeanVerify.U32.checkedMul, LeanVerify.U32.checkedSub, LeanVerify.U32.div, LeanVerify.U32.ofIntChecked, LeanVerify.U32.ofIntWrapChecked, LeanVerify.U32.rem, LeanVerify.U32.wrapAdd, LeanVerify.U32.wrapMul, LeanVerify.U32.wrapSub, LeanVerify.U64.checkedAdd, LeanVerify.U64.checkedMul, LeanVerify.U64.checkedSub, LeanVerify.U64.div, LeanVerify.U64.ofIntChecked, LeanVerify.U64.ofIntWrapChecked, LeanVerify.U64.rem, LeanVerify.U64.wrapAdd, LeanVerify.U64.wrapMul, LeanVerify.U64.wrapSub,
     LeanVerify.checkInv, LeanVerify.I16.ofIntChecked, LeanVerify.U16.ofIntChecked, LeanVerify.I8.ofIntChecked, LeanVerify.U8.ofIntChecked,
     LeanVerify.D.lift, LeanVerify.D.add, LeanVerify.D.sub, LeanVerify.D.mul, LeanVerify.D.div, LeanVerify.D.rem, LeanVerify.D.toInt32, LeanVerify.D.toInt64,
     LeanVerify.Dec.units_lit_pos, LeanVerify.Dec.units_lit_neg, LeanVerify.Dec.round_round, LeanVerify.Dec.units_negate,
