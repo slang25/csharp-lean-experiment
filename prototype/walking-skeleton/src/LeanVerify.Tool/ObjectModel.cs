@@ -37,6 +37,9 @@ sealed partial class Translator
 
     static string FieldName(IFieldSymbol f) => Ident(Sanitize(f.AssociatedSymbol?.Name ?? f.Name));
 
+    /// <summary>A constructor's local for a field. Built without guillemets: `f_«end»` isn't a Lean identifier.</summary>
+    static string CtorLocal(IFieldSymbol f) => "f_" + FieldName(f).Trim('«', '»');
+
     static string Sanitize(string s) => new string(s.Select(ch => char.IsLetterOrDigit(ch) || ch == '_' ? ch : '_').ToArray()).TrimStart('_') is { Length: > 0 } r ? r : "f";
 
     /// <summary>Fields of a structure we emit: records use their positional properties, other types their instance fields.</summary>
@@ -147,7 +150,7 @@ sealed partial class Translator
                 return true;
 
             case IFieldReferenceOperation { Field: var f, Instance: { } inst } fr when IsModelType(f.ContainingType) || IsModelType(inst.Type):
-                term = inst is IInstanceReferenceOperation && _current.IsCtor ? $"f_{FieldName(f)}" : $"{Expr(inst, b)}.{FieldName(f)}";
+                term = inst is IInstanceReferenceOperation && _current.IsCtor ? $"{CtorLocal(f)}" : $"{Expr(inst, b)}.{FieldName(f)}";
                 return true;
 
             case IPropertyReferenceOperation { Property: var p } pr when !IsRecord(p.ContainingType):
@@ -156,7 +159,7 @@ sealed partial class Translator
                 {
                     var bf = p.ContainingType.GetMembers().OfType<IFieldSymbol>().First(x => SymbolEqualityComparer.Default.Equals(x.AssociatedSymbol, p));
                     if (bf.IsStatic) throw new TranslationException($"Static auto-property '{p.Name}' is outside the pure subset", pr.Syntax.GetLocation());
-                    term = pr.Instance is IInstanceReferenceOperation && _current.IsCtor ? $"f_{FieldName(bf)}" : $"{Expr(pr.Instance!, b)}.{FieldName(bf)}";
+                    term = pr.Instance is IInstanceReferenceOperation && _current.IsCtor ? $"{CtorLocal(bf)}" : $"{Expr(pr.Instance!, b)}.{FieldName(bf)}";
                     return true;
                 }
                 var getter = p.GetMethod ?? throw new TranslationException($"Property '{p.Name}' has no getter", pr.Syntax.GetLocation());
@@ -260,13 +263,13 @@ sealed partial class Translator
                 b.Add(_current.EndTerm ?? throw new TranslationException("'return;' in a non-void method", s.Syntax.GetLocation()));
                 return true;
             case IExpressionStatementOperation { Operation: ISimpleAssignmentOperation { Target: IFieldReferenceOperation { Instance: IInstanceReferenceOperation, Field: var f } } a } when _current.IsCtor:
-                b.Add($"let f_{FieldName(f)} := {Expr(a.Value, b)}");
+                b.Add($"let {CtorLocal(f)} := {Expr(a.Value, b)}");
                 Stmts(rest, b);
                 return true;
             case IExpressionStatementOperation { Operation: ISimpleAssignmentOperation { Target: IPropertyReferenceOperation { Instance: IInstanceReferenceOperation, Property: var p } } a } when _current.IsCtor && IsAutoProperty(p):
             {
                 var bf = p.ContainingType.GetMembers().OfType<IFieldSymbol>().First(x => SymbolEqualityComparer.Default.Equals(x.AssociatedSymbol, p));
-                b.Add($"let f_{FieldName(bf)} := {Expr(a.Value, b)}");
+                b.Add($"let {CtorLocal(bf)} := {Expr(a.Value, b)}");
                 Stmts(rest, b);
                 return true;
             }

@@ -360,16 +360,16 @@ sealed partial class Translator(Compilation compilation)
             var type = m.ContainingType;
             var fields = InstanceFields(type);
             foreach (var f in fields)
-                prologue.Add($"let f_{FieldName(f)} : {LeanType(f.Type, Loc(m))} := default");
+                prologue.Add($"let {CtorLocal(f)} : {LeanType(f.Type, Loc(m))} := default");
             foreach (var f in fields)
                 if (f.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer: { } fi })
-                    prologue.Add($"let f_{FieldName(f)} := {Expr(compilation.GetSemanticModel(fi.SyntaxTree).GetOperation(fi.Value)!, prologue)}");
+                    prologue.Add($"let {CtorLocal(f)} := {Expr(compilation.GetSemanticModel(fi.SyntaxTree).GetOperation(fi.Value)!, prologue)}");
             if (ctorInit is not null)
             {
                 var other = CallDef(ctorInit.TargetMethod, ctorInit.Arguments.Select(a => Expr(a.Value, prologue)).ToList(), ctorInit, prologue);
-                foreach (var f in fields) prologue.Add($"let f_{FieldName(f)} := {other}.{FieldName(f)}");
+                foreach (var f in fields) prologue.Add($"let {CtorLocal(f)} := {other}.{FieldName(f)}");
             }
-            mi.EndTerm = fields.Count == 0 ? $"pure (default : {TypeName(type)})" : $"pure ({TypeName(type)}.mk {string.Join(" ", fields.Select(f => "f_" + FieldName(f)))})";
+            mi.EndTerm = fields.Count == 0 ? $"pure (default : {TypeName(type)})" : $"pure ({TypeName(type)}.mk {string.Join(" ", fields.Select(CtorLocal))})";
         }
         else if (m.ReturnType.SpecialType == SpecialType.System_Void) mi.EndTerm = "pure ()";
 

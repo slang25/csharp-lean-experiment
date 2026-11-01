@@ -20,6 +20,13 @@ public sealed class Pair
     public Pair(int a, int b) { A = a; B = b; }
 }
 
+// `end` is a Lean keyword.
+public readonly struct Span
+{
+    public readonly int end;
+    public Span(int end) { this.end = end; }
+}
+
 public static class Cases
 {
     static int Stop() { throw new InvalidOperationException(); }
@@ -51,6 +58,8 @@ public static class Cases
     /// <summary>Divides.</summary>
     /// <exception cref="DivideByZeroException">When <paramref name="d"/> is zero.</exception>
     public static int ReallyDocumented(int d) => 1 / d;
+
+    public static int KeywordField() => new Span(1).end;
 
     // An out-of-range MidpointRounding throws in .NET, so it must be rejected, not crash the tool.
     public static decimal BadRoundingMode(decimal a) => Math.Round(a, 2, (MidpointRounding)5);

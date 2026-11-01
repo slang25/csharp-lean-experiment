@@ -37,6 +37,7 @@ blocked BadRoundingMode
 # Narrow Math.Abs
 alarm AbsShort LV0006; alarm AbsSbyte LV0006; clean AbsShortGuarded; clean AbsSbyteGuarded
 grep -q LV0003 <<<"$hunt" && bad "translator bug (LV0003) reported" || ok "no translator bugs"
+clean KeywordField
 # Overflow-checking setting
 setting override "checked arithmetic off"
 setting commented "checked arithmetic off"
