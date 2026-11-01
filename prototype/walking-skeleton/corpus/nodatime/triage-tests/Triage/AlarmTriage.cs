@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using NodaTime;
 using NodaTime.HighPerformance;
@@ -44,16 +45,24 @@ namespace LvTriage
         {
             const long perDay = NodaConstants.NanosecondsPerDay;
             BigInteger lo = long.MinValue, hi = long.MaxValue;
-            int representableChecked = 0, thrown = 0;
-            for (int days = -106760; days <= 106760; days += days is < -106740 or > 106740 ? 1 : 1000)
+            int representable = 0, tooLow = 0, tooHigh = 0;
+            // Every day around both limits, where Int64 representability ends, and a coarse sweep between them.
+            var boundaryDays = Enumerable.Range(-106760, 21).Concat(Enumerable.Range(106740, 21));
+            var coarseDays = Enumerable.Range(-100, 201).Select(i => i * 1000);
+            foreach (int days in boundaryDays.Concat(coarseDays))
                 foreach (long nano in new[] { 0L, 1L, perDay / 2, perDay - 1 })
                 {
                     var d = new Duration(days, nano);
                     BigInteger exact = (BigInteger) days * perDay + nano;
-                    if (exact >= lo && exact <= hi) { Assert.Equal((long) exact, d.ToInt64Nanoseconds()); representableChecked++; }
-                    else { Assert.Throws<OverflowException>(() => d.ToInt64Nanoseconds()); thrown++; }
+                    if (exact >= lo && exact <= hi) { Assert.Equal((long) exact, d.ToInt64Nanoseconds()); representable++; }
+                    else
+                    {
+                        Assert.Throws<OverflowException>(() => d.ToInt64Nanoseconds());
+                        if (exact < lo) tooLow++; else tooHigh++;
+                    }
                 }
-            Assert.True(representableChecked > 100 && thrown > 10, $"{representableChecked} {thrown}");
+            // Both limits must really have been crossed, not just one of them.
+            Assert.True(representable > 100 && tooLow > 10 && tooHigh > 10, $"{representable} {tooLow} {tooHigh}");
         }
     }
 
