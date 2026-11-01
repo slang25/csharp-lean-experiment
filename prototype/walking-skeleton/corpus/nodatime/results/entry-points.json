@@ -1,0 +1,662 @@
+[
+ {
+  "sig": "NodaTime.AnnualDate.GetHashCode()",
+  "kind": "Method",
+  "file": "AnnualDate.cs",
+  "line": 125
+ },
+ {
+  "sig": "NodaTime.AnnualDate.Equals(NodaTime.AnnualDate)",
+  "kind": "Method",
+  "file": "AnnualDate.cs",
+  "line": 157
+ },
+ {
+  "sig": "NodaTime.AnnualDate.operator ==(NodaTime.AnnualDate, NodaTime.AnnualDate)",
+  "kind": "Operator",
+  "file": "AnnualDate.cs",
+  "line": 199
+ },
+ {
+  "sig": "NodaTime.AnnualDate.operator !=(NodaTime.AnnualDate, NodaTime.AnnualDate)",
+  "kind": "Operator",
+  "file": "AnnualDate.cs",
+  "line": 208
+ },
+ {
+  "sig": "NodaTime.Duration.operator +(NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 522
+ },
+ {
+  "sig": "NodaTime.Duration.operator ==(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 778
+ },
+ {
+  "sig": "NodaTime.Duration.operator !=(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 788
+ },
+ {
+  "sig": "NodaTime.Duration.operator <(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 797
+ },
+ {
+  "sig": "NodaTime.Duration.operator <=(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 807
+ },
+ {
+  "sig": "NodaTime.Duration.operator >(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 817
+ },
+ {
+  "sig": "NodaTime.Duration.operator >=(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Operator",
+  "file": "Duration.cs",
+  "line": 827
+ },
+ {
+  "sig": "NodaTime.Duration.Equals(NodaTime.Duration)",
+  "kind": "Method",
+  "file": "Duration.cs",
+  "line": 922
+ },
+ {
+  "sig": "NodaTime.Duration.ToInt64Nanoseconds()",
+  "kind": "Method",
+  "file": "Duration.cs",
+  "line": 1229
+ },
+ {
+  "sig": "NodaTime.Duration.Max(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Method",
+  "file": "Duration.cs",
+  "line": 1286
+ },
+ {
+  "sig": "NodaTime.Duration.Min(NodaTime.Duration, NodaTime.Duration)",
+  "kind": "Method",
+  "file": "Duration.cs",
+  "line": 1302
+ },
+ {
+  "sig": "NodaTime.Instant.operator ==(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 381
+ },
+ {
+  "sig": "NodaTime.Instant.operator !=(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 390
+ },
+ {
+  "sig": "NodaTime.Instant.operator <(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 399
+ },
+ {
+  "sig": "NodaTime.Instant.operator <=(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 408
+ },
+ {
+  "sig": "NodaTime.Instant.operator >(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 417
+ },
+ {
+  "sig": "NodaTime.Instant.operator >=(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Operator",
+  "file": "Instant.cs",
+  "line": 426
+ },
+ {
+  "sig": "NodaTime.Instant.Max(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Method",
+  "file": "Instant.cs",
+  "line": 478
+ },
+ {
+  "sig": "NodaTime.Instant.Min(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Method",
+  "file": "Instant.cs",
+  "line": 489
+ },
+ {
+  "sig": "NodaTime.Instant.Equals(NodaTime.Instant)",
+  "kind": "Method",
+  "file": "Instant.cs",
+  "line": 529
+ },
+ {
+  "sig": "NodaTime.Instant.ToUnixTimeSeconds()",
+  "kind": "Method",
+  "file": "Instant.cs",
+  "line": 661
+ },
+ {
+  "sig": "NodaTime.Instant.ToUnixTimeMilliseconds()",
+  "kind": "Method",
+  "file": "Instant.cs",
+  "line": 698
+ },
+ {
+  "sig": "NodaTime.Interval.Interval(NodaTime.Instant, NodaTime.Instant)",
+  "kind": "Constructor",
+  "file": "Interval.cs",
+  "line": 58
+ },
+ {
+  "sig": "NodaTime.Interval.Contains(NodaTime.Instant)",
+  "kind": "Method",
+  "file": "Interval.cs",
+  "line": 160
+ },
+ {
+  "sig": "NodaTime.Interval.Equals(NodaTime.Interval)",
+  "kind": "Method",
+  "file": "Interval.cs",
+  "line": 185
+ },
+ {
+  "sig": "NodaTime.Interval.operator ==(NodaTime.Interval, NodaTime.Interval)",
+  "kind": "Operator",
+  "file": "Interval.cs",
+  "line": 233
+ },
+ {
+  "sig": "NodaTime.Interval.operator !=(NodaTime.Interval, NodaTime.Interval)",
+  "kind": "Operator",
+  "file": "Interval.cs",
+  "line": 242
+ },
+ {
+  "sig": "NodaTime.LocalDate.operator +(NodaTime.LocalDate, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalDate.cs",
+  "line": 358
+ },
+ {
+  "sig": "NodaTime.LocalDate.operator ==(NodaTime.LocalDate, NodaTime.LocalDate)",
+  "kind": "Operator",
+  "file": "LocalDate.cs",
+  "line": 441
+ },
+ {
+  "sig": "NodaTime.LocalDate.operator !=(NodaTime.LocalDate, NodaTime.LocalDate)",
+  "kind": "Operator",
+  "file": "LocalDate.cs",
+  "line": 450
+ },
+ {
+  "sig": "NodaTime.LocalDate.GetHashCode()",
+  "kind": "Method",
+  "file": "LocalDate.cs",
+  "line": 591
+ },
+ {
+  "sig": "NodaTime.LocalDate.Equals(NodaTime.LocalDate)",
+  "kind": "Method",
+  "file": "LocalDate.cs",
+  "line": 607
+ },
+ {
+  "sig": "NodaTime.LocalDate.WithOffset(NodaTime.Offset)",
+  "kind": "Method",
+  "file": "LocalDate.cs",
+  "line": 759
+ },
+ {
+  "sig": "NodaTime.LocalDate.At(NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "LocalDate.cs",
+  "line": 769
+ },
+ {
+  "sig": "NodaTime.LocalDateTime.Equals(NodaTime.LocalDateTime)",
+  "kind": "Method",
+  "file": "LocalDateTime.cs",
+  "line": 381
+ },
+ {
+  "sig": "NodaTime.LocalDateTime.operator ==(NodaTime.LocalDateTime, NodaTime.LocalDateTime)",
+  "kind": "Operator",
+  "file": "LocalDateTime.cs",
+  "line": 392
+ },
+ {
+  "sig": "NodaTime.LocalDateTime.operator !=(NodaTime.LocalDateTime, NodaTime.LocalDateTime)",
+  "kind": "Operator",
+  "file": "LocalDateTime.cs",
+  "line": 401
+ },
+ {
+  "sig": "NodaTime.LocalDateTime.WithOffset(NodaTime.Offset)",
+  "kind": "Method",
+  "file": "LocalDateTime.cs",
+  "line": 830
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator ==(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 565
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator !=(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 574
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator <(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 583
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator <=(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 592
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator >(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 601
+ },
+ {
+  "sig": "NodaTime.LocalTime.operator >=(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Operator",
+  "file": "LocalTime.cs",
+  "line": 610
+ },
+ {
+  "sig": "NodaTime.LocalTime.Equals(NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "LocalTime.cs",
+  "line": 657
+ },
+ {
+  "sig": "NodaTime.LocalTime.WithOffset(NodaTime.Offset)",
+  "kind": "Method",
+  "file": "LocalTime.cs",
+  "line": 743
+ },
+ {
+  "sig": "NodaTime.LocalTime.On(NodaTime.LocalDate)",
+  "kind": "Method",
+  "file": "LocalTime.cs",
+  "line": 753
+ },
+ {
+  "sig": "NodaTime.LocalTime.Max(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "LocalTime.cs",
+  "line": 776
+ },
+ {
+  "sig": "NodaTime.LocalTime.Min(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "LocalTime.cs",
+  "line": 787
+ },
+ {
+  "sig": "NodaTime.Offset.operator +(NodaTime.Offset)",
+  "kind": "Operator",
+  "file": "Offset.cs",
+  "line": 191
+ },
+ {
+  "sig": "NodaTime.Offset.operator ==(NodaTime.Offset, NodaTime.Offset)",
+  "kind": "Operator",
+  "file": "Offset.cs",
+  "line": 259
+ },
+ {
+  "sig": "NodaTime.Offset.operator !=(NodaTime.Offset, NodaTime.Offset)",
+  "kind": "Operator",
+  "file": "Offset.cs",
+  "line": 268
+ },
+ {
+  "sig": "NodaTime.Offset.Equals(NodaTime.Offset)",
+  "kind": "Method",
+  "file": "Offset.cs",
+  "line": 370
+ },
+ {
+  "sig": "NodaTime.OffsetDate.OffsetDate(NodaTime.LocalDate, NodaTime.Offset)",
+  "kind": "Constructor",
+  "file": "OffsetDate.cs",
+  "line": 48
+ },
+ {
+  "sig": "NodaTime.OffsetDate.WithOffset(NodaTime.Offset)",
+  "kind": "Method",
+  "file": "OffsetDate.cs",
+  "line": 107
+ },
+ {
+  "sig": "NodaTime.OffsetDate.At(NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "OffsetDate.cs",
+  "line": 141
+ },
+ {
+  "sig": "NodaTime.OffsetDate.Equals(NodaTime.OffsetDate)",
+  "kind": "Method",
+  "file": "OffsetDate.cs",
+  "line": 165
+ },
+ {
+  "sig": "NodaTime.OffsetDate.operator ==(NodaTime.OffsetDate, NodaTime.OffsetDate)",
+  "kind": "Operator",
+  "file": "OffsetDate.cs",
+  "line": 174
+ },
+ {
+  "sig": "NodaTime.OffsetDate.operator !=(NodaTime.OffsetDate, NodaTime.OffsetDate)",
+  "kind": "Operator",
+  "file": "OffsetDate.cs",
+  "line": 183
+ },
+ {
+  "sig": "NodaTime.OffsetDateTime.OffsetDateTime(NodaTime.LocalDateTime, NodaTime.Offset)",
+  "kind": "Constructor",
+  "file": "OffsetDateTime.cs",
+  "line": 126
+ },
+ {
+  "sig": "NodaTime.OffsetDateTime.ToOffsetTime()",
+  "kind": "Method",
+  "file": "OffsetDateTime.cs",
+  "line": 447
+ },
+ {
+  "sig": "NodaTime.OffsetTime.OffsetTime(NodaTime.LocalTime, NodaTime.Offset)",
+  "kind": "Constructor",
+  "file": "OffsetTime.cs",
+  "line": 62
+ },
+ {
+  "sig": "NodaTime.Period.FromYears(int)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 255
+ },
+ {
+  "sig": "NodaTime.Period.FromMonths(int)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 262
+ },
+ {
+  "sig": "NodaTime.Period.FromWeeks(int)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 269
+ },
+ {
+  "sig": "NodaTime.Period.FromDays(int)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 276
+ },
+ {
+  "sig": "NodaTime.Period.FromHours(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 283
+ },
+ {
+  "sig": "NodaTime.Period.FromMinutes(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 290
+ },
+ {
+  "sig": "NodaTime.Period.FromSeconds(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 297
+ },
+ {
+  "sig": "NodaTime.Period.FromMilliseconds(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 304
+ },
+ {
+  "sig": "NodaTime.Period.FromTicks(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 311
+ },
+ {
+  "sig": "NodaTime.Period.FromNanoseconds(long)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 318
+ },
+ {
+  "sig": "NodaTime.Period.NanosecondsBetween(NodaTime.LocalTime, NodaTime.LocalTime)",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 435
+ },
+ {
+  "sig": "NodaTime.Period.Normalize()",
+  "kind": "Method",
+  "file": "Period.cs",
+  "line": 902
+ },
+ {
+  "sig": "NodaTime.Period.operator +(NodaTime.Period)",
+  "kind": "Operator",
+  "file": "Period.cs",
+  "line": 931
+ },
+ {
+  "sig": "NodaTime.YearMonth.GetHashCode()",
+  "kind": "Method",
+  "file": "YearMonth.cs",
+  "line": 288
+ },
+ {
+  "sig": "NodaTime.YearMonth.Equals(NodaTime.YearMonth)",
+  "kind": "Method",
+  "file": "YearMonth.cs",
+  "line": 304
+ },
+ {
+  "sig": "NodaTime.YearMonth.operator ==(NodaTime.YearMonth, NodaTime.YearMonth)",
+  "kind": "Operator",
+  "file": "YearMonth.cs",
+  "line": 313
+ },
+ {
+  "sig": "NodaTime.YearMonth.operator !=(NodaTime.YearMonth, NodaTime.YearMonth)",
+  "kind": "Operator",
+  "file": "YearMonth.cs",
+  "line": 322
+ },
+ {
+  "sig": "NodaTime.Extensions.DayOfWeekExtensions.ToIsoDayOfWeek(System.DayOfWeek)",
+  "kind": "Method",
+  "file": "Extensions/DayOfWeekExtensions.cs",
+  "line": 21
+ },
+ {
+  "sig": "NodaTime.Extensions.IsoDayOfWeekExtensions.ToDayOfWeek(NodaTime.IsoDayOfWeek)",
+  "kind": "Method",
+  "file": "Extensions/IsoDayOfWeekExtensions.cs",
+  "line": 21
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator +(NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 142
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator ==(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 191
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator !=(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 200
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator <(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 209
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator <=(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 218
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator >(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 227
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.operator >=(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 236
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.Equals(NodaTime.HighPerformance.Duration64)",
+  "kind": "Method",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 318
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.Max(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Method",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 409
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Duration64.Min(NodaTime.HighPerformance.Duration64, NodaTime.HighPerformance.Duration64)",
+  "kind": "Method",
+  "file": "HighPerformance/Duration64.cs",
+  "line": 422
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator ==(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 245
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator !=(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 254
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator <(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 263
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator <=(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 272
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator >(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 281
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.operator >=(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Operator",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 290
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.Max(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Method",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 346
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.Min(NodaTime.HighPerformance.Instant64, NodaTime.HighPerformance.Instant64)",
+  "kind": "Method",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 354
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.Equals(NodaTime.HighPerformance.Instant64)",
+  "kind": "Method",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 390
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.ToUnixTimeNanoseconds()",
+  "kind": "Method",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 542
+ },
+ {
+  "sig": "NodaTime.HighPerformance.Instant64.FromInstant(NodaTime.Instant)",
+  "kind": "Method",
+  "file": "HighPerformance/Instant64.cs",
+  "line": 564
+ },
+ {
+  "sig": "NodaTime.Text.InvalidPatternException.InvalidPatternException()",
+  "kind": "Constructor",
+  "file": "Text/InvalidPatternException.cs",
+  "line": 28
+ },
+ {
+  "sig": "NodaTime.TimeZones.BclDateTimeZoneSource.BclDateTimeZoneSource()",
+  "kind": "Constructor",
+  "file": "TimeZones/BclDateTimeZoneSource.cs",
+  "line": 35
+ },
+ {
+  "sig": "NodaTime.Utility.BclConversions.ToDayOfWeek(NodaTime.IsoDayOfWeek)",
+  "kind": "Method",
+  "file": "Utility/BclConversions.cs",
+  "line": 30
+ },
+ {
+  "sig": "NodaTime.Utility.BclConversions.ToIsoDayOfWeek(System.DayOfWeek)",
+  "kind": "Method",
+  "file": "Utility/BclConversions.cs",
+  "line": 48
+ }
+]

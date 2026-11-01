@@ -1,0 +1,64 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NodaTime.Triage -> ~/.cache/lvx/nodatime-ops-triage/bin/Debug/net10.0/NodaTime.Triage.dll
+Test run for ~/.cache/lvx/nodatime-ops-triage/bin/Debug/net10.0/NodaTime.Triage.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.13]   Discovering: NodaTime.Triage
+[xUnit.net 00:00:00.20]   Discovered:  NodaTime.Triage
+[xUnit.net 00:00:00.22]   Starting:    NodaTime.Triage
+  Passed LvTriage.NewEntryPoints.Trivial_Public_Constructors_DoNotThrow [5 ms]
+  Passed LvTriage.PeriodNormalize.DocumentedSpuriousOverflow_WhenPositiveAndNegativeBalance [3 ms]
+  Passed LvTriage.ProvenSitesAtTheExtremes.UnixTime_NeverThrows_EvenOnSentinels [1 ms]
+  Passed LvTriage.CheckedBuild.HarnessIsCompiledWithCheckedArithmetic [4 ms]
+  Passed LvTriage.LocalTimeInvariant.Factories_RejectOutOfRange [3 ms]
+  Passed LvTriage.LocalTimeInvariant.Extremes [2 ms]
+  Passed LvTriage.PeriodNanosecondsBetween.LocalTime_PublicRange_IsWithinOneDay [7 ms]
+  Passed LvTriage.PeriodNanosecondsBetween.Extremes_DoNotWrap [< 1 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.Negative_Subtract_Overflows [12 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.ExactLimits_RoundTrip [< 1 ms]
+  Passed LvTriage.Instant64FromInstant.ExactLimits_RoundTrip [12 ms]
+  Passed LvTriage.Instant64FromInstant.Sentinels_Overflow [< 1 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.Negative_Multiply_Overflows [5 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.Positive_Add_Overflows [< 1 ms]
+  Passed LvTriage.Instant64FromInstant.Positive_Add_Overflows [3 ms]
+  Passed LvTriage.Instant64FromInstant.Positive_Multiply_Overflows [< 1 ms]
+  Passed LvTriage.Instant64FromInstant.Negative_Multiply_Overflows [< 1 ms]
+  Passed LvTriage.Instant64FromInstant.Negative_Subtract_Overflows [< 1 ms]
+  Passed LvTriage.InvariantsHoldAtTheEdges.Durations [17 ms]
+  Passed LvTriage.InvariantsHoldAtTheEdges.DurationArithmetic_CannotLeaveTheRange [< 1 ms]
+  Passed LvTriage.InvariantsHoldAtTheEdges.Offsets [1 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.GuardedUncheckedPath_NeverWraps_AroundEveryBoundaryDay [4 ms]
+  Passed LvTriage.DurationToInt64Nanoseconds.Positive_Multiply_Overflows [< 1 ms]
+  Passed LvTriage.NewEntryPoints.Duration_Comparisons [19 ms]
+  Passed LvTriage.NewEntryPoints.Instant64_Comparisons [< 1 ms]
+  Passed LvTriage.NewEntryPoints.LocalTime_Comparisons [3 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+ticks", p: PT1t9223372036854775807n) [6 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+milliseconds", p: PT1s9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+seconds", p: PT1S9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+minutes", p: PT1M9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+hours", p: PT1H9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+days", p: P1DT9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachAdd_Overflows(site: "+weeks", p: P1WT9223372036854775807n) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.DaysCast_CannotOverflow_AtBothExtremes [4 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "ticks", p: PT9223372036854775807t) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "milliseconds", p: PT9223372036854775807s) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "seconds", p: PT9223372036854775807S) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "minutes", p: PT9223372036854775807M) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "hours", p: PT9223372036854775807H) [< 1 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "days", p: P2147483647D) [< 1 ms]
+  Passed LvTriage.NewEntryPoints.Interval_Constructor_AndEquality [9 ms]
+  Passed LvTriage.PeriodNormalize.EachMultiply_Overflows(site: "weeks", p: P2147483647W) [< 1 ms]
+  Passed LvTriage.NewEntryPoints.Duration64_Comparisons [1 ms]
+  Passed LvTriage.LocalTimeInvariant.Arithmetic_StaysInRange_AtEdgesAndOnSeededRandomDeltas [34 ms]
+  Passed LvTriage.NewEntryPoints.Offset_Constructors_KeepTheirParts [9 ms]
+  Passed LvTriage.NewEntryPoints.UnaryPlus_IsIdentity [5 ms]
+[xUnit.net 00:00:00.35]   Finished:    NodaTime.Triage
+  Passed LvTriage.NewEntryPoints.Equalities_SeeEveryComponent [6 ms]
+  Passed LvTriage.NewEntryPoints.Instant_Comparisons_IncludingSentinels [4 ms]
+  Passed LvTriage.InvariantsHoldAtTheEdges.Instants [50 ms]
+
+Test Run Successful.
+Total tests: 49
+     Passed: 49
+ Total time: 0.7928 Seconds

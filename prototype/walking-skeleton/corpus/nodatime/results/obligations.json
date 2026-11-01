@@ -1,0 +1,1050 @@
+{
+ "plain": [
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 23,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '-' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 908,
+   "column": 20,
+   "description": "checked conversion to Int32 may overflow (OverflowException)",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 865,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 866,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 867,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 868,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 869,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 870,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 871,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 26,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '-' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  }
+ ],
+ "strict": [
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 23,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '-' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1251,
+   "column": 61,
+   "description": "'*' may silently overflow (wraps around) (reached from 'ToInt64Nanoseconds')",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1251,
+   "column": 61,
+   "description": "'+' may silently overflow (wraps around) (reached from 'ToInt64Nanoseconds')",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Period.NanosecondsBetween",
+   "file": "Period.cs",
+   "line": 436,
+   "column": 19,
+   "description": "'-' may silently overflow (wraps around)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 908,
+   "column": 20,
+   "description": "checked conversion to Int32 may overflow (OverflowException)",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 865,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 866,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 867,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 868,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 869,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 870,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 871,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 26,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '-' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  }
+ ],
+ "plain-inv": [
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 23,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '-' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 908,
+   "column": 20,
+   "description": "checked conversion to Int32 may overflow (OverflowException)",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 865,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 866,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 867,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 868,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 869,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 870,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 871,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 26,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '-' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  }
+ ],
+ "strict-inv": [
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 23,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1234,
+   "column": 22,
+   "description": "checked '-' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1236,
+   "column": 11,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1251,
+   "column": 61,
+   "description": "'*' may silently overflow (wraps around) (reached from 'ToInt64Nanoseconds')",
+   "outcome": "proven"
+  },
+  {
+   "method": "Duration.ToInt64Nanoseconds",
+   "file": "Duration.cs",
+   "line": 1251,
+   "column": 61,
+   "description": "'+' may silently overflow (wraps around) (reached from 'ToInt64Nanoseconds')",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeSeconds",
+   "file": "Instant.cs",
+   "line": 664,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '*' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Instant.ToUnixTimeMilliseconds",
+   "file": "Instant.cs",
+   "line": 701,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Period.NanosecondsBetween",
+   "file": "Period.cs",
+   "line": 436,
+   "column": 19,
+   "description": "'-' may silently overflow (wraps around)",
+   "outcome": "proven"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 908,
+   "column": 20,
+   "description": "checked conversion to Int32 may overflow (OverflowException)",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 865,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 866,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 867,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 868,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 869,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 870,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 871,
+   "column": 13,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "Period.Normalize",
+   "file": "Period.cs",
+   "line": 864,
+   "column": 9,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'Normalize')",
+   "outcome": "timeout"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 299,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 26,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '*' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '+' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "proven"
+  },
+  {
+   "method": "HighPerformance.Instant64.FromInstant",
+   "file": "HighPerformance/Instant64.cs",
+   "line": 300,
+   "column": 25,
+   "description": "checked '-' may overflow (OverflowException) (reached from 'FromInstant')",
+   "outcome": "grind failed"
+  }
+ ]
+}

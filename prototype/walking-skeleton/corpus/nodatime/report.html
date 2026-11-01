@@ -1,0 +1,120 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LeanVerify on NodaTime: operators and constructors as entry points</title><style>
+:root{color-scheme:light dark;--mut:#666;--line:#ddd;--code:#f2f2f2;--bad:#fdf0e6}
+@media(prefers-color-scheme:dark){:root{--mut:#aaa;--line:#444;--code:#2a2a2a;--bad:#3a2a1c}}
+body{font:16px/1.55 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em}
+h1{font-size:1.6em;line-height:1.25}h2{margin-top:1.8em;font-size:1.25em}
+code{background:var(--code);padding:0 .25em;border-radius:3px;font-size:.92em}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9em;margin:.8em 0}
+th,td{border-bottom:1px solid var(--line);padding:.35em .55em;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.bad td{background:var(--bad)}
+.mut{color:var(--mut);font-size:.9em}.call{border-left:4px solid #888;padding:.2em 1em;margin:1em 0}
+</style></head><body>
+<h1>LeanVerify on NodaTime: operators and constructors as entry points</h1>
+<p class=mut>2026-11-01. NodaTime <code>3d29052</code>, checked arithmetic ON (confirmed in the tool's startup line). Tool at <code>58afe8d</code>, unchanged. Default 200k heartbeats.</p>
+
+<div class=call>
+<p><strong>"0 unexplained alarms" still holds, but it says little about operators.</strong> No real bugs. The new entry points added no alarms, because they added no obligations: the 55 in reach are comparisons, unary plus and simple constructors. <code>Duration + Duration</code> and the rest of the arithmetic operators are still outside the subset.</p>
+<p>Strict mode raised one alarm, on an old entry point. It's a false alarm from a missing invariant, and one line of spec clears it.</p>
+</div>
+
+<h2>Results</h2>
+<div class=wrap><table>
+<tr><th>Run</th><th class=n>Entry points</th><th class=n>Obligations</th><th class=n>Proven</th><th class=n>Documented</th><th class=n>Alarms</th></tr>
+<tr><td>Recorded (<code>nodatime-inv2</code>, plain, old entry points)</td><td class=n>55</td><td class=n>31</td><td class=n>8</td><td class=n>23</td><td class=n>0</td></tr>
+<tr><td>Plain, original spec</td><td class=n>110</td><td class=n>31</td><td class=n>8</td><td class=n>23</td><td class=n>0</td></tr>
+<tr class=bad><td>Strict, original spec</td><td class=n>110</td><td class=n>34</td><td class=n>10</td><td class=n>23</td><td class=n>1</td></tr>
+<tr><td>Plain, with <code>LocalTime</code> invariant</td><td class=n>110</td><td class=n>31</td><td class=n>8</td><td class=n>23</td><td class=n>0</td></tr>
+<tr><td>Strict, with <code>LocalTime</code> invariant</td><td class=n>110</td><td class=n>34</td><td class=n>11</td><td class=n>23</td><td class=n>0</td></tr>
+</table></div>
+
+<h2>New versus old coverage</h2>
+<p>The scan moved from 90 to 204 of 1716 methods, 11.9% in the subset. None dropped out. The 114 added are 65 operators, 48 constructors and 1 internal method. Hunt checks only public ones, which gives 110 entry points: the 55 old methods plus these 55.</p>
+<div class=wrap><table>
+<tr><th>Public kind</th><th class=n>Declared</th><th class=n>In subset</th><th>What's in the subset</th></tr>
+<tr><td>Methods</td><td class=n>648</td><td class=n>55</td><td>Unchanged from the recorded run</td></tr>
+<tr><td>Operators</td><td class=n>121</td><td class=n>49</td><td><code>==</code>, <code>!=</code>, ordering, unary <code>+</code>, and <code>LocalDate + LocalTime</code></td></tr>
+<tr><td>Constructors</td><td class=n>51</td><td class=n>6</td><td><code>Interval</code>, <code>OffsetDate</code>, <code>OffsetDateTime</code>, <code>OffsetTime</code>, two with no arguments</td></tr>
+<tr><td>Conversion operators</td><td class=n>0</td><td class=n>0</td><td>NodaTime declares none</td></tr>
+</table></div>
+<p><strong>Still out of reach:</strong> 72 public operators, including all binary arithmetic on <code>Duration</code>, <code>Instant</code>, <code>Offset</code>, <code>Duration64</code> and <code>Instant64</code>. They're mostly blocked by a <code>string</code> in reachable code, generic <code>CheckNotNull</code>, or target-typed <code>new(...)</code>. That's where an operator bug would most likely be.</p>
+
+<h2>Separating the causes</h2>
+<p>Each run's obligations were compared by C# file, line, column, description and outcome, because Lean names change between runs.</p>
+<div class=wrap><table>
+<tr><th>Possible cause</th><th>Effect</th><th>Evidence</th></tr>
+<tr><td>Operators and constructors as entry points</td><td>None on alarms or proofs</td><td>All 34 strict obligations sit in or are reached from public <em>methods</em>; the 55 new entry points have none.</td></tr>
+<tr><td>Soundness-review batch</td><td>None on this result</td><td>The recorded run and today's plain run match on all 31 obligations and outcomes. The commit history is squashed, so I compared outcomes rather than running each fix separately.</td></tr>
+<tr><td>Strict mode with the spec and public entry points</td><td>3 more obligations, 1 alarm</td><td>First time this combination has been run. The alarm's site was already in the old strict run (90 methods, 98 obligations, no spec).</td></tr>
+</table></div>
+
+<h2>Full account of the alarms</h2>
+<div class=wrap><table>
+<tr><th>Class</th><th class=n>Count</th><th>Which</th></tr>
+<tr><td>Real bug</td><td class=n>0</td><td></td></tr>
+<tr><td>False alarm</td><td class=n>2</td><td><code>Period.NanosecondsBetween</code> (missing invariant); <code>Period.cs:908</code> (timeout under a documented label)</td></tr>
+<tr><td>Implicit precondition</td><td class=n>0</td><td></td></tr>
+<tr><td>Tool bug</td><td class=n>0</td><td>The earlier LV0003 on <code>Interval</code> is gone. Tool limitations are in the experience log.</td></tr>
+<tr><td>Documented behaviour, not an alarm</td><td class=n>22</td><td><code>ToInt64Nanoseconds</code> 4, <code>Instant64.FromInstant</code> 4, <code>Period.Normalize</code> 14</td></tr>
+</table></div>
+<p><strong><code>Period.NanosecondsBetween</code>, strict alarm.</strong> <code>unchecked(end.NanosecondOfDay - start.NanosecondOfDay)</code> can't wrap, because both values are within one day. The tool didn't know that, since <code>LocalTime</code> had no invariant. The public factories reject out-of-range values and arithmetic wraps within the day (tested on 10,000 seeded random deltas plus edge values, for each <code>Plus*</code> method from 3 starting times). NodaTime's own <code>NanosecondsBetweenLocalTimes</code> test pins the extremes.</p>
+<p><strong><code>Period.cs:908</code>, hidden false alarm.</strong> <code>(int)(totalNanoseconds / NanosecondsPerDay)</code> is at most 106,751 in magnitude, so it can't overflow. It's reported as a documented exception only because the method documents <code>OverflowException</code>. The Lean result was a timeout.</p>
+<p><strong>The 22 documented sites.</strong> Each has an <code>&lt;exception cref="OverflowException"&gt;</code> and a test that throws at an input chosen to reach it. Fourteen were heartbeat timeouts in Lean, so these tests are the evidence for them. Which site throws comes from working through the arithmetic, not from stack traces. NodaTime's tests pin <code>Normalize_Overflow</code> and the <code>FromInstant_Extreme</code> round trip. NodaTime's Duration test files don't pin the <code>ToInt64Nanoseconds</code> overflow itself; I didn't search its other tests for that.</p>
+<div class=wrap><table>
+<tr><th>Method</th><th>Location</th><th>Site</th><th>Lean outcome</th><th>Verdict</th></tr>
+<tr class='ok'><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1234</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class=''><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1234</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class='ok'><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1234</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class=''><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1234</td><td>checked &#x27;-&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1236</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1236</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class='ok'><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1251</td><td>&#x27;*&#x27; may silently overflow (wraps around)</td><td>proven</td><td>Proven</td></tr>
+<tr class='ok'><td><code>Duration.ToInt64Nanoseconds</code></td><td>Duration.cs:1251</td><td>&#x27;+&#x27; may silently overflow (wraps around)</td><td>proven</td><td>Proven</td></tr>
+<tr class='ok'><td><code>Instant.ToUnixTimeSeconds</code></td><td>Instant.cs:664</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class='ok'><td><code>Instant.ToUnixTimeSeconds</code></td><td>Instant.cs:664</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class='ok'><td><code>Instant.ToUnixTimeMilliseconds</code></td><td>Instant.cs:701</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class='ok'><td><code>Instant.ToUnixTimeMilliseconds</code></td><td>Instant.cs:701</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class='bad'><td><code>Period.NanosecondsBetween</code></td><td>Period.cs:436</td><td>&#x27;-&#x27; may silently overflow (wraps around)</td><td>grind failed</td><td>False alarm: missing invariant; proven once added</td></tr>
+<tr class='bad'><td><code>Period.Normalize</code></td><td>Period.cs:908</td><td>checked conversion to Int32 may overflow (OverflowException)</td><td>timeout</td><td>False alarm under a documented label: cannot throw</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:865</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:866</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:867</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:868</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:869</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:870</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:871</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>Period.Normalize</code></td><td>Period.cs:864</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>timeout</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:299</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class=''><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:299</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class='ok'><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:300</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class=''><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:300</td><td>checked &#x27;*&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+<tr class='ok'><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:300</td><td>checked &#x27;+&#x27; may overflow (OverflowException)</td><td>proven</td><td>Proven</td></tr>
+<tr class=''><td><code>HighPerformance.Instant64.FromInstant</code></td><td>Instant64.cs:300</td><td>checked &#x27;-&#x27; may overflow (OverflowException)</td><td>grind failed</td><td>Documented, reachable (witness test)</td></tr>
+</table></div>
+<p class=mut>Strict run, original spec. Nothing was sampled: all 34 obligations are listed.</p>
+
+<h2>Reproduced bugs and tests</h2>
+<p><strong>No bugs, so no failing test.</strong> 49 of 49 triage tests pass, compiled from NodaTime's source with <code>CheckForOverflowUnderflow</code> on, which one test checks directly. They assert today's behaviour, so a pass means the input behaves as described.</p>
+<ul>
+<li><strong>Calibration on the new entry points:</strong> every in-subset ordering operator on <code>Duration</code>, <code>Instant</code>, <code>LocalTime</code>, <code>Duration64</code> and <code>Instant64</code> agrees with a known order at the extremes, including <code>Instant</code>'s sentinels. Equality operators and constructors were checked by hand-picked cases. This isn't a LeanVerify result.</li>
+<li><strong>Guarded unchecked path:</strong> <code>ToInt64Nanoseconds</code> matches an exact <code>BigInteger</code> oracle around every boundary day. Lean also proved this in strict mode.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li><strong>Invariants are assumed, not proven.</strong> No translated code constructs an invariant-carrying type, so there are no LV0008 obligations. All four rest on the tests and on reading the code, and <code>Duration</code> and <code>LocalTime</code> constructors have <code>[Trusted]</code> parameters with only Debug checks.</li>
+<li><strong>Coverage is still small:</strong> 110 of 820 public callables, and 55 of those have nothing to prove.</li>
+<li><strong>Hunt checks for throwing and wrapping only,</strong> not whether a result is right.</li>
+<li><strong>The harness targets net10.0;</strong> NodaTime ships netstandard2.0 and net8.0. Tzdb wasn't embedded and isn't used.</li>
+</ul>
+
+<h2>Record correction</h2>
+<p>The brief says NodaTime hadn't been re-run, as does round 4 of <code>24-bakeoff.md</code>. A later line in that file records a plain re-run at 110 methods, and job <code>lv-review-nodatime</code> confirms it, with an LV0003 on <code>Interval</code> at the time. So the plain result had already been seen once. What's new here is a clean full plain run after that fix, and the first strict run with the spec.</p>
+<p class=mut>Results and tests: <code>prototype/walking-skeleton/corpus/nodatime/</code>. Nothing was reported upstream.</p>
+</body></html>
