@@ -14,7 +14,8 @@
     <MakeDir Directories="$(LeanVerifyOutDir)" />
     <!-- @(CscCommandLineArgs) is empty when CoreCompile was skipped as up to date: keep the previous rsp then. -->
     <WriteLinesToFile Condition="'@(CscCommandLineArgs)' != ''" File="$(LeanVerifyRsp)" Lines="@(CscCommandLineArgs)" Overwrite="true" />
+    <!-- A non-zero exit fails the build, so a verifier that can't run can't look like a pass. -->
     <Exec Command="dotnet &quot;$(LeanVerifyToolDll)&quot; --rsp &quot;$(LeanVerifyRsp)&quot; --project-dir &quot;$(MSBuildProjectDirectory)&quot; --out &quot;$(LeanVerifyOutDir)lean&quot;"
-          IgnoreExitCode="true" StandardOutputImportance="high" />
+          StandardOutputImportance="high" />
   </Target>
 </Project>
