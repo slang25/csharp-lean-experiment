@@ -1,0 +1,5 @@
+leanverify: compiling /home/stu/lv-corpus/FixedMath.Net/src with checked arithmetic off (from the repo's build files)
+leanverify: hunt: 12 methods, 2 obligations
+Fix64.cs(375,30,375,57): error LV0006: Could not prove this never throws: '%' may divide by zero (DivideByZeroException): `grind` failed [Lean: FixMath.NET.Fix64.FastMod.safe_s1_divideByZero]
+Fix64.cs(375,30,375,57): error LV0006: Could not prove this never throws: '%' may overflow on MinValue % -1 (OverflowException): `grind` failed [Lean: FixMath.NET.Fix64.FastMod.safe_s1_overflow]
+leanverify: 12 verified method(s), 0/2 obligation(s) proven in 8.5s (Lean project: /home/stu/lv-corpus/hunt/fixedmath-1)

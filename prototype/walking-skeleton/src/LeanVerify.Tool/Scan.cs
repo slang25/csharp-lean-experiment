@@ -66,11 +66,16 @@ static class Scan
         return System.Text.RegularExpressions.Regex.Matches(xml, "cref=\"T:System\\.(\\w+)\"").Select(x => x.Groups[1].Value).ToHashSet();
     }
 
+    /// <summary>Everything callable with a body: methods, and also operators, conversions and constructors,
+    /// which are where a value type's API lives.</summary>
+    static IEnumerable<BaseMethodDeclarationSyntax> Declarations(SyntaxTree t) =>
+        t.GetRoot().DescendantNodes().OfType<BaseMethodDeclarationSyntax>().Where(d => d is not DestructorDeclarationSyntax);
+
     public static IEnumerable<IMethodSymbol> Methods(Compilation comp) =>
         comp.SyntaxTrees.SelectMany(t =>
         {
             var model = comp.GetSemanticModel(t);
-            return t.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>()
+            return Declarations(t)
                 .Where(d => d.Body is not null || d.ExpressionBody is not null)
                 .Select(d => model.GetDeclaredSymbol(d)).OfType<IMethodSymbol>();
         });
@@ -88,7 +93,7 @@ static class Scan
         foreach (var tree in trees)
         {
             var model = comp.GetSemanticModel(tree);
-            foreach (var decl in tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())
+            foreach (var decl in Declarations(tree))
             {
                 if (decl.Body is null && decl.ExpressionBody is null) continue;
                 if (model.GetDeclaredSymbol(decl) is not IMethodSymbol m) continue;

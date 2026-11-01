@@ -33,3 +33,17 @@ Stu's bar for usefulness (2026-10-31): "catch something that typical unit tests,
     - FsCheck, and property tests over amounts: missed.
     - CsCheck over raw ticks: finds it, because its `Gen.Long` is edge-biased (0.7% `long.MinValue`).
   - **Upstream:** not reported. That's an outward-facing action needing Stu's go-ahead.
+- 2026-11-01, round 4 (FixedMath.Net). [Report](https://stu-devbox.mongoose-escalator.ts.net/share/2026-11-01-1049-leanverify-fixedmath.html). Test harness and log in `prototype/walking-skeleton/corpus/fixedmath/`.
+  - **Result: no bugs.** Strict hunt gave 27 alarms: 4 implicit preconditions, 11 documented or intended behaviours, 12 tool limitations. Every one was checked on the real code (23 of 23 triage tests pass).
+  - **Why this project:** best coverage of 11 candidates (`Fix64`, one `long`-backed struct, 28 of 56 methods in the subset). The other 10 were 0–4.5%, usually from a single non-`readonly` field.
+  - **Proofs:** 4 of 31 strict obligations. The guarded `Abs` and `%` are proven where their unguarded twins `FastAbs` and `FastMod` alarm, so the tool does see the guards.
+  - **Calibration, not a LeanVerify result:** an exact `BigInteger` oracle over 1.4M edge-biased pairs of `+ - * / %` found no mismatches, and the unreachable methods threw nothing undocumented. So this looks like a correct library, not a missed bug.
+  - **Who else would have:** nothing to find. The project's own tests already pin some of the behaviour behind these alarms, such as the `(Fix64)long` wrap and `Ceiling(MaxValue)`.
+  - **Limits:**
+    - The 17 hardest public methods are unreachable (`*`, `/`, `Sqrt`, trig): loops and `ref`/`out`.
+    - Hunt can't tell whether a result is right, only whether it throws or wraps.
+    - 1 alarm in 27 had a counterexample.
+    - `FastMul` timed out at 200k heartbeats and was OOM-killed at 8 GB at 1M, with no output.
+  - **Tool fixes:** scan and hunt now include operators, conversions and constructors; conversion operators get distinct Lean names; `decimal → long` is modelled.
+  - **Earlier results affected:** the first fix moves scan numbers (NodaMoney 12/244 → 30/370, NodaTime 90/1346 → 204/1716), and earlier hunts never used operators as entry points. NodaMoney strict was re-run and still gives its one alarm. **NodaTime hasn't been re-run, so its "0 unexplained alarms" only covers the old entry points.**
+  - **Upstream:** nothing reported.

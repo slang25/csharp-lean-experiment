@@ -813,7 +813,11 @@ sealed partial class Translator(Compilation compilation)
     static Location Loc(IMethodSymbol m) => m.Locations.FirstOrDefault() ?? Location.None;
 
     static string LeanName(IMethodSymbol m) => m.MethodKind == MethodKind.Constructor ? CtorName(m)
-        : string.Join(".", m.ContainingType.ToDisplayString().Split('.').Append(Sanitize(m.Name)).Select(Ident));
+        : string.Join(".", m.ContainingType.ToDisplayString().Split('.').Append(Sanitize(MemberName(m))).Select(Ident));
+
+    /// <summary>A type's conversion operators all share a metadata name, differing only by types.</summary>
+    static string MemberName(IMethodSymbol m) => m.MethodKind == MethodKind.Conversion
+        ? $"{m.Name}_{m.Parameters[0].Type.ToDisplayString()}_{m.ReturnType.ToDisplayString()}" : m.Name;
 
     static string ReturnType(IMethodSymbol m) => m.MethodKind == MethodKind.Constructor
         ? TypeName(m.ContainingType) : LeanType(m.ReturnType, Loc(m));

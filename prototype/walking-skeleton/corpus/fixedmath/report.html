@@ -1,0 +1,145 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LeanVerify on FixedMath.Net</title><style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;color:#222}
+h1{font-size:1.7em;margin-bottom:.2em}h2{margin-top:1.8em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.7em 0;font-size:14px;display:block;overflow-x:auto}th,td{border:1px solid #ddd;padding:.35em .55em;text-align:left;vertical-align:top}
+th{background:#f5f5f5}td.n{text-align:right;font-variant-numeric:tabular-nums}pre{background:#f5f5f5;padding:1em;overflow-x:auto;font-size:13px;border-radius:6px}
+code{background:#f0f0f0;padding:0 .2em;border-radius:3px;font-size:.92em}pre code{background:none}
+.box{background:#f6f8fa;border-left:4px solid #555;padding:.7em 1em;margin:1em 0}p.sub{color:#555;margin-top:0}
+@media(prefers-color-scheme:dark){body{background:#16181c;color:#ddd}th{background:#23262c}th,td{border-color:#3a3d44}pre,code{background:#23262c}.box{background:#20232a;border-color:#888}h2{border-color:#3a3d44}p.sub{color:#aaa}}
+</style></head><body>
+<h1>LeanVerify on FixedMath.Net</h1><p class=sub>A new project, used the way a new user would. Tried on 2026-11-01 against <code>asik/FixedMath.Net</code> at <code>b2adac7</code>.</p>
+<div class=box><b>It found no bugs.</b> 27 alarms in strict mode: 0 real bugs, 4 implicit preconditions, 11 documented or intended behaviours, 12 tool limitations. All of it was checked against the real code, and an independent exact oracle also found nothing wrong, so this looks like a correct library rather than a missed bug.<br><br>
+<b>The experience is the bigger finding.</b> Three tool gaps blocked the run until I fixed them, one of them affecting earlier results. Only 1 alarm in 27 came with a counterexample. Strict mode is mostly noise on bit-level code. The code that most needs checking (<code>*</code>, <code>/</code>, <code>Sqrt</code>, trig) can’t be reached, and hunt can’t say whether a result is <i>right</i>, only whether it throws or wraps.</div>
+
+<h2>Project choice</h2>
+<p>I chose FixedMath.Net because it’s one <code>long</code>-backed struct with integer and bit arithmetic, and it has by far the best coverage of the 11 candidates. It’s also unmaintained since 2018 and builds without overflow checking, so it seemed a good place to find bugs. The “methods” counts below are from the scan before the operator fix, which is what a new user choosing a project would have seen.</p>
+<table><tr><th>Project</th><th>Last commit</th><th>Methods</th><th>In subset</th><th>%</th><th>Top blocker</th><th>Note</th></tr><tr><td>asik/FixedMath.Net</td><td>2018-04</td><td class=n>34</td><td class=n>12</td><td class=n>35.3%</td><td>loops, ref/out params</td><td><b>Chosen</b> (56 / 28 once operators count)</td></tr><tr><td>nilpunch/fixed-point</td><td>2026-09</td><td class=n>515</td><td class=n>23</td><td class=n>4.5%</td><td>mutable struct</td><td>non-readonly field blocks the types</td></tr><tr><td>nathanpjones/DecimalMath</td><td>2022-07</td><td class=n>50</td><td class=n>2</td><td class=n>4.0%</td><td>BCL calls, generics</td><td>also loops and arrays</td></tr><tr><td>RomanZhu/FixedPoint-Sharp</td><td>2021-11</td><td class=n>165</td><td class=n>6</td><td class=n>3.6%</td><td>mutable struct</td><td>same pattern (raw field not readonly)</td></tr><tr><td>IsraelIyonsi/DecimalMath.NET</td><td>2026-08</td><td class=n>36</td><td class=n>1</td><td class=n>2.8%</td><td>loops</td><td>iterative series</td></tr><tr><td>mrdav30/FixedMathSharp</td><td>2026-11</td><td class=n>4425</td><td class=n>103</td><td class=n>2.3%</td><td>Vector3d, Fixed64 types</td><td>large; 398 compile errors</td></tr><tr><td>BYTEX-TRADE/bytex</td><td>2026-10</td><td class=n>955</td><td class=n>9</td><td class=n>0.9%</td><td>mutable state, string</td><td>the most realistic money code, but almost nothing reachable</td></tr><tr><td>jpernst/FixedPointy</td><td>2018-12</td><td class=n>70</td><td class=n>0</td><td class=n>0.0%</td><td>mutable struct</td><td>non-readonly raw field</td></tr><tr><td>stormmuller/fixed-point-types</td><td>2025-10</td><td class=n>1</td><td class=n>0</td><td class=n>0.0%</td><td>mutable struct</td><td>one method in scope</td></tr><tr><td>anderspedersen/FastDecimal</td><td>2025-01</td><td class=n>126</td><td class=n>0</td><td class=n>0.0%</td><td>generic</td><td><code>FastDecimal&lt;T&gt;</code></td></tr><tr><td>naveddeshmukh/monetary</td><td>2026-05</td><td class=n>53</td><td class=n>0</td><td class=n>0.0%</td><td>string</td><td>156 compile errors</td></tr></table>
+<p>The pattern matters more than the winner. One non-<code>readonly</code> field puts a whole struct out of the subset, and most fixed-point libraries have one. A user’s first experience of this tool is likely to be a scan saying 0–4%.</p>
+
+<h2>Coverage</h2>
+<table><tr><th></th><th class=n>Methods</th><th>Notes</th></tr>
+<tr><td>Scan, before the fix</td><td class=n>12 of 34</td><td>Operators, conversions and constructors weren’t counted at all</td></tr>
+<tr><td>Scan, after the fix</td><td class=n>28 of 56</td><td>Excludes the <code>RawValue</code> property</td></tr>
+<tr><td>Public entry points hunted</td><td class=n>27 of 48</td><td>56% of the public API</td></tr>
+<tr><td>…with a plain-mode obligation</td><td class=n>4</td><td><code>%</code>, <code>FastMod</code> and the two decimal conversions. 1 of 8 obligations proven.</td></tr>
+<tr><td>…with a strict-mode obligation</td><td class=n>15</td><td>4 of 31 proven: <code>Abs</code>, <code>%</code> on <code>MinValue % -1</code>, unary <code>-</code>, <code>new Fix64(int)</code></td></tr></table>
+<p><b>Reachable isn’t the same as useful.</b> Of the 21 public methods it can’t reach, 17 are the hard ones: <code>*</code> (a <code>ref</code> helper), <code>/</code>, <code>Sqrt</code>, <code>Ln</code>, <code>Pow</code> and <code>Atan</code> (loops), <code>Sin</code> and <code>Cos</code> (<code>out</code> parameters), and the <code>float</code>/<code>double</code> conversions. The other 4 are <code>Equals(object)</code>, <code>GetHashCode</code>, <code>CompareTo</code> and <code>ToString</code>. What it does reach is mostly code that can’t throw. The summary still calls those 27 “verified”, though nothing was proved about the value any of them return.</p>
+
+<h2>Alarm triage</h2>
+<p>Plain hunt gave 7 alarms and strict gave those plus 20 more. Each row was checked against the real source, compiled in a separate harness with the project’s build settings (no <code>CheckForOverflowUnderflow</code>).</p><h3>Implicit precondition: 4</h3><p>The fault is real, on inputs nobody documents as out of range. Reasonable behaviour.</p><table><tr><th>Where</th><th>Alarm</th><th>What the real code does</th></tr><tr><td>L366 <code>%</code></td><td>divide by zero</td><td><code>One % Zero</code> throws <code>DivideByZeroException</code>. Same as <code>/</code>, which throws it on purpose.</td></tr><tr><td>L375 <code>FastMod</code></td><td>divide by zero</td><td>Same.</td></tr><tr><td>L947 <code>(Fix64)decimal</code></td><td>decimal <code>*</code> overflow</td><td><code>(Fix64)decimal.MaxValue</code> throws <code>OverflowException</code>. The only alarm with a counterexample from the tool.</td></tr><tr><td>L947 <code>(Fix64)decimal</code></td><td><code>(long)</code> overflow</td><td><code>(Fix64)2147483648m</code> throws <code>OverflowException</code>, which matches C#’s own <code>(long)decimal</code>.</td></tr></table><h3>False alarm: documented or intended: 11</h3><p>The tool is right that this happens, but the project means it to.</p><table><tr><th>Where</th><th>Alarm</th><th>What the real code does</th></tr><tr><td>L375 <code>FastMod</code></td><td><code>MinValue % -1</code></td><td>Summary says “throws if x == MinValue and y == -1”. It does. Only <code>&lt;exception cref&gt;</code> is read.</td></tr><tr><td>L84 <code>FastAbs</code></td><td>wrap</td><td>Summary says <code>FastAbs(MinValue)</code> “is undefined”. Returns <code>MinValue</code>.</td></tr><tr><td>L151 <code>FastAdd</code>, L176 <code>FastSub</code></td><td>wrap (2)</td><td>Summaries say “without performing overflow checking”.</td></tr><tr><td>L290 <code>FastMul</code></td><td>wrap (2)</td><td>The last two additions really wrap. Summary says “without checking for overflow”.</td></tr><tr><td>L923 <code>(Fix64)long</code></td><td>wrap</td><td><code>(Fix64)(1L&lt;&lt;32)</code> is 0. The project’s own <code>LongToFix64AndBack</code> pins this exact behaviour.</td></tr><tr><td>L137 <code>+</code>, L162 <code>-</code></td><td>wrap (2)</td><td>Deliberate wrap-then-detect, documented as saturating. Exact oracle: 0 mismatches over 1.4M pairs, 47,053 of them saturating.</td></tr><tr><td>L94 <code>Floor</code></td><td>cast (2)</td><td><code>(ulong)</code> then <code>(long)</code> reinterprets the bits. No information is lost.</td></tr></table><h3>Tool limitation: 12</h3><p>The fault cannot happen, and the tool could not show that.</p><table><tr><th>Where</th><th>Alarm</th><th>What the real code does</th></tr><tr><td>L951 <code>(decimal)Fix64</code></td><td><code>/</code> by zero, overflow (2)</td><td>The divisor is the literal 2^32. There are no <code>ofInt64</code> lemmas. A 10-line hand proof closes both (<code>lean/Dec64.lean</code>).</td></tr><tr><td>L275–290 <code>FastMul</code></td><td>timeouts (10)</td><td>Interval arithmetic rules out all ten, e.g. <code>(ulong)(xl &amp; 0xFFFFFFFF)</code> can’t be negative. Reported as if they were findings.</td></tr></table>
+<h3>Real bugs: 0</h3>
+<p>There’s no failing test because nothing failed. The tests below pin what happens at each alarm’s input, and 23 of 23 pass against the unmodified code.</p>
+
+<h2>Checking for missed bugs</h2>
+<p>Finding nothing only means something if the code is actually fine, so I checked that separately. <b>This isn’t a LeanVerify result.</b> It asks hunt’s own question of the code hunt can’t reach, and checks arithmetic against an exact <code>BigInteger</code> oracle over edge-biased inputs. Upstream targets net45 while this runs on .NET 10 x64, and test inputs are a sample, not a proof.</p>
+<pre>trig inputs: 10320129
+no exceptions
+no undocumented exceptions
+pairs checked: 1399489; add saturated in 47053; FastMul differs from the oracle in 587526 (control: oracle can see overflow)
+no mismatches
+Total tests: 23
+Passed: 23</pre>
+<p>The control line shows that the oracle can detect overflow: it disagrees with the unchecked <code>FastMul</code> 587,526 times, while <code>*</code> stays within 1 ulp of it everywhere.</p>
+<p><b>Worth knowing, but not bugs:</b></p>
+<ul><li>Out-of-range conversions behave three different ways: <code>(Fix64)long</code> wraps (and a test pins it), <code>(Fix64)decimal</code> throws, and <code>(Fix64)double</code> saturates on .NET 10. Arithmetic saturates. Your call whether that’s worth raising upstream; I haven’t contacted anyone.</li>
+<li><code>Fix64Tests.Modulus</code> line 477 checks <code>f1 / f2</code> where it means <code>%</code>, so <code>%</code> by zero is untested. It does behave correctly.</li></ul>
+
+<h2>What it was like to use</h2>
+<p><b>Good:</b> scan took about 5 seconds even with 50k lines of lookup tables. Plain hunt used under 10 seconds of tool time. Install trouble: none. No annotations were needed. The proofs mean something, too: <code>Abs</code> is proven where its unguarded twin <code>FastAbs</code> alarms, and <code>%</code> is proven where <code>FastMod</code> alarms, so it does see the guards.</p>
+<p><b>Bad, most damaging first:</b></p>
+<table><tr><th>Problem</th><th>Detail</th></tr>
+<tr><td><b>A flag can silently do nothing</b></td><td><code>--strict</code> with no value, last on the line, is ignored without warning: 2 obligations rather than 31. It reads as a cleaner result. <code>--filter</code> with a typo exits 0 with “0/0 proven”.</td></tr>
+<tr><td><b>No counterexamples</b></td><td>1 alarm in 27 had one. Search only handles <code>int</code> and <code>decimal</code> parameters, so even <code>y = 0</code> on <code>%</code> reads “<code>grind</code> failed”. The rest I triaged by hand.</td></tr>
+<tr><td><b>Timeouts look like findings</b></td><td>12 of 27 strict alarms are <code>FastMul</code> timeouts, with the same LV0006 as everything else. I estimate they take about 200 of the 219 seconds.</td></tr>
+<tr><td><b>More budget made it worse</b></td><td>At 1M heartbeats, 12 obligations ran 17 minutes, hit the 8 GB cap and were OOM-killed, printing nothing, not even the ones it had finished.</td></tr>
+<tr><td><b>Strict can’t tell intent</b></td><td>Saturating arithmetic and bit reinterpretation always alarm. With no suppression or baseline, and Lean names that change between modes, you’d see all of them on every run.</td></tr>
+<tr><td><b>Only <code>&lt;exception cref&gt;</code> counts</b></td><td>“Throws if x == MinValue” and “is undefined” in a summary don’t count as documented.</td></tr>
+<tr><td><b>Getting started</b></td><td>No <code>--help</code>; every mistake is a stack trace. <code>--refs</code> has no default, and I found the path in an old job’s command file.</td></tr>
+<tr><td><b>Wording</b></td><td>“27 verified methods” when 1 of 8 obligations is proven. “Could not prove this never throws” for a wrap that doesn’t throw. “‘Int64’ has mutable state” for calling <code>GetHashCode()</code>.</td></tr></table>
+
+<h2>Tool fixes</h2>
+<p>All three blocked this project, and each is a few lines:</p>
+<ol><li><b>Scan and hunt now include operators, conversions and constructors.</b></li>
+<li><b>Conversion operators get distinct Lean names</b>, since they all share <code>op_Explicit</code>.</li>
+<li><b><code>decimal → long</code> is modelled</b>, so the one public conversion that can throw gets checked.</li></ol>
+<p>Regression checks: sample counts match a clean build of <code>HEAD</code>, and NodaMoney strict still finds its one real alarm.</p>
+<div class=box><b>The first fix affects earlier results.</b> Scan moves from 12/244 to 30/370 on NodaMoney and from 90/1346 to 204/1716 on NodaTime. Earlier hunts never used operators as entry points. I re-ran NodaMoney (unchanged). <b>I didn’t re-run NodaTime, so “0 unexplained alarms” only covers the old entry points.</b></div>
+
+<h2>What would stop a real user adopting it</h2>
+<ol><li><b>It can’t say a result is wrong.</b> A <code>+</code> returning garbage raises no alarm. Hunt found the NodaMoney bug because a wrap happened to be the bug. Saturation logic like this library’s is exactly where you’d want a proof, and it’s the part hunt calls noise. Sidecar specs carry only type invariants today; they’d need to carry postconditions too.</li>
+<li><b>Most code is out of reach,</b> including here, in the best candidate of 11. Loops, <code>ref</code>/<code>out</code> and non-<code>readonly</code> structs block the most in this round.</li>
+<li><b>The triage cost lands on the user.</b> 27 alarms for 0 bugs, nearly all without a counterexample. Nobody keeps a tool with that ratio in CI, particularly without a way to record decisions.</li>
+<li><b>Results don’t feel trustworthy yet:</b> silently ignored flags, “verified” wording, timeouts shown as findings.</li></ol>
+<h3>What I’d do next, cheapest first</h3>
+<ol><li>Argument validation and <code>--help</code>; default <code>--refs</code> from the running SDK. A small fix that removes the worst surprises.</li>
+<li>Report timeouts separately from failures, and stream results so an OOM doesn’t lose finished work.</li>
+<li>Counterexamples for <code>long</code> and single-field structs.</li>
+<li>Add <code>ofInt64</code> lemmas (two false alarms gone; proof sketched in <code>lean/Dec64.lean</code>).</li>
+<li>Try <code>bv_decide</code> as a fallback for bit-level goals. <code>grind</code> timed out on <code>FastMul</code>, while <code>bv_decide</code> settled two of the facts it needs in 0.5 s (<code>lean/Bv.lean</code>). That’s a promising sample of two, not evidence it would clear all ten.</li>
+<li>Stable obligation names and a baseline file.</li>
+<li>Re-run NodaTime with operators included.</li></ol>
+
+<h2>The triage tests</h2><p>In the project’s xUnit style, compiled from its source by a separate harness. Nothing from the upstream repo was built or run through its own project files. Files are in <code>prototype/walking-skeleton/corpus/fixedmath/</code>.</p>
+<pre><code>using System;
+using Xunit;
+
+namespace FixMath.NET
+{
+    // One test per LeanVerify alarm: what the real code does at the input the alarm is about.
+    // These assert today&#x27;s behaviour, so &quot;pass&quot; means &quot;the alarm&#x27;s input behaves as described&quot;.
+    public class AlarmTriage
+    {
+        static readonly Fix64 Tiny = Fix64.FromRaw(1);
+        static readonly Fix64 MinusTiny = Fix64.FromRaw(-1);
+
+        [Fact] public void Modulus_ByZero_Throws() =&gt; Assert.Throws&lt;DivideByZeroException&gt;(() =&gt; Fix64.One % Fix64.Zero);
+        [Fact] public void Modulus_MinByMinusTiny_ReturnsZero() =&gt; Assert.Equal(Fix64.Zero, Fix64.MinValue % MinusTiny);
+        [Fact] public void Division_ByZero_Throws() =&gt; Assert.Throws&lt;DivideByZeroException&gt;(() =&gt; Fix64.One / Fix64.Zero);
+        [Fact] public void FastMod_ByZero_Throws() =&gt; Assert.Throws&lt;DivideByZeroException&gt;(() =&gt; Fix64.FastMod(Fix64.One, Fix64.Zero));
+        [Fact] public void FastMod_MinByMinusTiny_ThrowsAsItsSummarySays()
+        {
+            // The &lt;summary&gt; says &quot;throws if x == MinValue and y == -1&quot;
+            Assert.Throws&lt;OverflowException&gt;(() =&gt; Fix64.FastMod(Fix64.MinValue, MinusTiny));
+        }
+
+        [Fact] public void FromDecimal_TooLarge_Throws() =&gt; Assert.Throws&lt;OverflowException&gt;(() =&gt; (Fix64)2147483648m);
+        [Fact] public void FromDecimal_MaxValue_Throws() =&gt; Assert.Throws&lt;OverflowException&gt;(() =&gt; (Fix64)decimal.MaxValue);
+        [Fact] public void FromDecimal_MinValue_Throws() =&gt; Assert.Throws&lt;OverflowException&gt;(() =&gt; (Fix64)decimal.MinValue);
+        [Fact] public void FromDecimal_MostNegativeRepresentable_Works() =&gt; Assert.Equal(Fix64.MinValue, (Fix64)(-2147483648m));
+
+        [Fact] public void ToDecimal_Extremes_NeverThrow()
+        {
+            Assert.Equal(-2147483648m, (decimal)Fix64.MinValue);
+            Assert.Equal(2147483647.99999999976716935634613037109375m, (decimal)Fix64.MaxValue);
+            Assert.Equal(0.00000000023283064365386962890625m, (decimal)Tiny);
+            Assert.Equal(-0.00000000023283064365386962890625m, (decimal)MinusTiny);
+        }
+
+        // Strict-mode alarms: do the wraps it flags reach the caller?
+        [Fact] public void FastAbs_MinValue_IsMinValue_DocumentedUndefined() =&gt; Assert.Equal(Fix64.MinValue, Fix64.FastAbs(Fix64.MinValue));
+        [Fact] public void Abs_MinValue_Saturates() =&gt; Assert.Equal(Fix64.MaxValue, Fix64.Abs(Fix64.MinValue));
+        [Fact] public void Floor_Negative_KeepsSign() =&gt; Assert.Equal((Fix64)(-2), Fix64.Floor(Fix64.FromRaw(-0x180000000)));
+        [Fact] public void Add_Saturates()
+        {
+            Assert.Equal(Fix64.MaxValue, Fix64.MaxValue + Fix64.One);
+            Assert.Equal(Fix64.MinValue, Fix64.MinValue + Fix64.MinValue);
+            Assert.Equal(Fix64.MinValue, Fix64.MinValue - Fix64.One);
+            Assert.Equal(Fix64.MaxValue, Fix64.Zero - Fix64.MinValue);
+        }
+        [Fact] public void Ceiling_MaxValue_Saturates() =&gt; Assert.Equal(Fix64.MaxValue, Fix64.Ceiling(Fix64.MaxValue));
+        [Fact] public void Round_MaxValue_Saturates() =&gt; Assert.Equal(Fix64.MaxValue, Fix64.Round(Fix64.MaxValue));
+        [Fact] public void FastAdd_Wraps_AsDocumented() =&gt; Assert.Equal(Fix64.MinValue, Fix64.FastAdd(Fix64.MaxValue, Tiny));
+        [Fact] public void FastSub_Wraps_AsDocumented() =&gt; Assert.Equal(Fix64.MaxValue, Fix64.FastSub(Fix64.MinValue, Tiny));
+        // Not an alarm: the same out-of-range question for the conversion the tool can&#x27;t model.
+        [Fact] public void FromDouble_OutOfRange_Saturates_OnNet10() =&gt; Assert.Equal(Fix64.MaxValue, (Fix64)1e30);
+        [Fact] public void FromLong_Wraps_PinnedByTheProjectsOwnTest()
+        {
+            // Fix64Tests.LongToFix64AndBack pins exactly this.
+            Assert.Equal(int.MinValue, (long)(Fix64)(int.MaxValue + 1L));
+            Assert.Equal(Fix64.Zero, (Fix64)(1L &lt;&lt; 32));
+        }
+    }
+}
+</code></pre>
+</body></html>

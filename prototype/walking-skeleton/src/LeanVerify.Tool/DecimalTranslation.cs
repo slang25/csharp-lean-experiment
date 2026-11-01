@@ -57,12 +57,16 @@ sealed partial class Translator
                 return true;
             case IConversionOperation c when IsDecimal(c.Operand.Type) && !IsDecimal(c.Type):
             {
-                if (c.Type?.SpecialType != SpecialType.System_Int32)
-                    throw new TranslationException($"Conversion from decimal to '{c.Type}' is not modelled yet", c.Syntax.GetLocation());
+                var (fn, name) = c.Type?.SpecialType switch
+                {
+                    SpecialType.System_Int32 => ("toInt32", "int"),
+                    SpecialType.System_Int64 => ("toInt64", "long"),
+                    _ => throw new TranslationException($"Conversion from decimal to '{c.Type}' is not modelled yet", c.Syntax.GetLocation()),
+                };
                 var d = Expr(c.Operand, b);
                 var t = Temp();
-                var site = NewSite("overflow", "(int) conversion of a decimal may overflow (OverflowException)", c);
-                b.Add($"let {t} ← D.toInt32 {d} {site.Id}");
+                var site = NewSite("overflow", $"({name}) conversion of a decimal may overflow (OverflowException)", c);
+                b.Add($"let {t} ← D.{fn} {d} {site.Id}");
                 term = t;
                 return true;
             }

@@ -1,0 +1,603 @@
+{
+  "srcDir": "/home/stu/lv-corpus/FixedMath.Net/src",
+  "files": 4,
+  "compileErrors": 0,
+  "total": 56,
+  "ok": 28,
+  "blockers": [
+    {
+      "Key": "OK",
+      "Value": 28
+    },
+    {
+      "Key": "statement: Loop",
+      "Value": 11
+    },
+    {
+      "Key": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "Value": 7
+    },
+    {
+      "Key": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "Value": 4
+    },
+    {
+      "Key": "type: float",
+      "Value": 2
+    },
+    {
+      "Key": "type: double",
+      "Value": 2
+    },
+    {
+      "Key": "type: object",
+      "Value": 1
+    },
+    {
+      "Key": "type: string",
+      "Value": 1
+    }
+  ],
+  "methods": [
+    {
+      "method": "FixMath.NET.Fix64.Sign",
+      "file": "Fix64.cs",
+      "line": 51,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "FixMath.NET.Fix64.Abs",
+      "file": "Fix64.cs",
+      "line": 64,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastAbs",
+      "file": "Fix64.cs",
+      "line": 80,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "FixMath.NET.Fix64.Floor",
+      "file": "Fix64.cs",
+      "line": 91,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "FixMath.NET.Fix64.Ceiling",
+      "file": "Fix64.cs",
+      "line": 100,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "FixMath.NET.Fix64.Round",
+      "file": "Fix64.cs",
+      "line": 110,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 18
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Addition",
+      "file": "Fix64.cs",
+      "line": 133,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastAdd",
+      "file": "Fix64.cs",
+      "line": 149,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Subtraction",
+      "file": "Fix64.cs",
+      "line": 158,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastSub",
+      "file": "Fix64.cs",
+      "line": 174,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.AddOverflowHelper",
+      "file": "Fix64.cs",
+      "line": 179,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027AddOverflowHelper\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Multiply",
+      "file": "Fix64.cs",
+      "line": 187,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027AddOverflowHelper\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 77
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastMul",
+      "file": "Fix64.cs",
+      "line": 269,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 24
+    },
+    {
+      "method": "FixMath.NET.Fix64.CountLeadingZeroes",
+      "file": "Fix64.cs",
+      "line": 294,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Division",
+      "file": "Fix64.cs",
+      "line": 303,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 57
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Modulus",
+      "file": "Fix64.cs",
+      "line": 361,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 2,
+      "lines": 7
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastMod",
+      "file": "Fix64.cs",
+      "line": 373,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 2,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_UnaryNegation",
+      "file": "Fix64.cs",
+      "line": 378,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Equality",
+      "file": "Fix64.cs",
+      "line": 383,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Inequality",
+      "file": "Fix64.cs",
+      "line": 388,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_GreaterThan",
+      "file": "Fix64.cs",
+      "line": 393,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_LessThan",
+      "file": "Fix64.cs",
+      "line": 398,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_GreaterThanOrEqual",
+      "file": "Fix64.cs",
+      "line": 403,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_LessThanOrEqual",
+      "file": "Fix64.cs",
+      "line": 408,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.Pow2",
+      "file": "Fix64.cs",
+      "line": 417,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 56
+    },
+    {
+      "method": "FixMath.NET.Fix64.Log2",
+      "file": "Fix64.cs",
+      "line": 481,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 42
+    },
+    {
+      "method": "FixMath.NET.Fix64.Ln",
+      "file": "Fix64.cs",
+      "line": 531,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.Pow",
+      "file": "Fix64.cs",
+      "line": 546,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 22
+    },
+    {
+      "method": "FixMath.NET.Fix64.Sqrt",
+      "file": "Fix64.cs",
+      "line": 575,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 71
+    },
+    {
+      "method": "FixMath.NET.Fix64.Sin",
+      "file": "Fix64.cs",
+      "line": 651,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027ClampSinValue\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 23
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastSin",
+      "file": "Fix64.cs",
+      "line": 680,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027ClampSinValue\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 16
+    },
+    {
+      "method": "FixMath.NET.Fix64.ClampSinValue",
+      "file": "Fix64.cs",
+      "line": 698,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027ClampSinValue\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 38
+    },
+    {
+      "method": "FixMath.NET.Fix64.Cos",
+      "file": "Fix64.cs",
+      "line": 741,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027ClampSinValue\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "FixMath.NET.Fix64.FastCos",
+      "file": "Fix64.cs",
+      "line": 752,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027ClampSinValue\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "FixMath.NET.Fix64.Tan",
+      "file": "Fix64.cs",
+      "line": 765,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 30
+    },
+    {
+      "method": "FixMath.NET.Fix64.Acos",
+      "file": "Fix64.cs",
+      "line": 800,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "FixMath.NET.Fix64.Atan",
+      "file": "Fix64.cs",
+      "line": 817,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 53
+    },
+    {
+      "method": "FixMath.NET.Fix64.Atan2",
+      "file": "Fix64.cs",
+      "line": 871,
+      "isStatic": true,
+      "category": "statement: Loop",
+      "blocker": "Statement \u0027Loop\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 47
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 921,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 925,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 929,
+      "isStatic": true,
+      "category": "type: float",
+      "blocker": "Type \u0027float\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 933,
+      "isStatic": true,
+      "category": "type: float",
+      "blocker": "Type \u0027float\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 937,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 941,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 945,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 2,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.op_Explicit",
+      "file": "Fix64.cs",
+      "line": 949,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 2,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.Equals",
+      "file": "Fix64.cs",
+      "line": 954,
+      "isStatic": false,
+      "category": "type: object",
+      "blocker": "Type \u0027object\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.GetHashCode",
+      "file": "Fix64.cs",
+      "line": 959,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027Int64\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.Equals",
+      "file": "Fix64.cs",
+      "line": 964,
+      "isStatic": false,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.CompareTo",
+      "file": "Fix64.cs",
+      "line": 969,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027Int64\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.ToString",
+      "file": "Fix64.cs",
+      "line": 974,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "FixMath.NET.Fix64.FromRaw",
+      "file": "Fix64.cs",
+      "line": 980,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64.GenerateSinLut",
+      "file": "Fix64.cs",
+      "line": 985,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027StreamWriter\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 31
+    },
+    {
+      "method": "FixMath.NET.Fix64.GenerateTanLut",
+      "file": "Fix64.cs",
+      "line": 1017,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027StreamWriter\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 35
+    },
+    {
+      "method": "FixMath.NET.Fix64..ctor",
+      "file": "Fix64.cs",
+      "line": 1069,
+      "isStatic": false,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    },
+    {
+      "method": "FixMath.NET.Fix64..ctor",
+      "file": "Fix64.cs",
+      "line": 1074,
+      "isStatic": false,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 4
+    }
+  ]
+}
