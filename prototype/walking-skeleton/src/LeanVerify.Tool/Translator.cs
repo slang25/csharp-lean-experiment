@@ -552,7 +552,9 @@ sealed partial class Translator(Compilation compilation)
                 if (oc.Initializer is not null || ctor.Parameters.Length != fields.Count)
                     throw new TranslationException("Only positional record construction is supported", oc.Syntax.GetLocation());
                 var args = ArgumentValues(oc.Arguments, b);
-                return $"({TypeName((INamedTypeSymbol)oc.Type!)}.mk {string.Join(" ", args)})";
+                var built = $"({TypeName((INamedTypeSymbol)oc.Type!)}.mk {string.Join(" ", args)})";
+                CheckInvariantAt(built, oc.Type!, oc, b);
+                return built;
             }
             case IWithOperation w when IsRecord(w.Type):
             {
@@ -562,7 +564,9 @@ sealed partial class Translator(Compilation compilation)
                     ISimpleAssignmentOperation { Target: IPropertyReferenceOperation p } a => $"{Ident(p.Property.Name)} := {Expr(a.Value, b)}",
                     _ => throw new TranslationException("Unsupported 'with' initializer", i.Syntax.GetLocation()),
                 });
-                return $"{{ {src} with {string.Join(", ", sets)} }}";
+                var updated = $"{{ {src} with {string.Join(", ", sets)} }}";
+                CheckInvariantAt(updated, w.Type!, w, b);
+                return updated;
             }
             default:
                 throw new TranslationException($"Expression '{op.Kind}' ({op.Syntax}) is outside the walking-skeleton subset", op.Syntax.GetLocation());
