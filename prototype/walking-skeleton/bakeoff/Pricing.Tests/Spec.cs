@@ -14,10 +14,8 @@ internal static class Spec
 
     public static bool SpreadIsNonNegative(int bidPence, int askPence, int result) => result >= 0;
 
-    // NB: as written this predicate requires halves to round DOWN (result - amount < 0.005 is strict), which
-    // contradicts the doc comment ("£2.345 becomes £2.35"). Kept verbatim; the oracle tests check the doc comment.
     public static bool IsNearestPennyHalvesUp(decimal amount, decimal result) =>
-        Math.Round(result, 2) == result && result - amount < 0.005m && amount - result <= 0.005m;
+        Math.Round(result, 2) == result && amount - result < 0.005m && result - amount <= 0.005m;
 
     public static bool FreeFrom150(decimal orderTotal, decimal charge) =>
         (orderTotal >= 150m && charge == 0m) || (orderTotal < 150m && charge == 4.99m);
