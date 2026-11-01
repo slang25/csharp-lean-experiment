@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>NodaMoney FastMoney negation: failing test</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;color:#222}
+pre{background:#f5f5f5;padding:1em;overflow-x:auto;font-size:13px;border-radius:6px}
+.fail{color:#b00020;font-weight:600}.pass{color:#1b7f3b;font-weight:600}code{background:#f0f0f0;padding:0 .2em}
+</style></head><body>
+<h1>FastMoney negation wraps: a failing test</h1>
+<p>LeanVerify flagged <code>FastMoney.UnaryOperators.cs(42,91): negating MinValue silently wraps</code> with no annotations.
+This test is in NodaMoney's own style (xUnit and FluentAssertions, in a new <code>FastMoneyUnaryOperatorsSpec</code> folder). It compiles against NodaMoney's real source at <code>b27ca99</code>.</p>
+<p>FastMoney's documented range is <b>-922,337,203,685,477.5808</b> to 922,337,203,685,477.5807. The lowest value has no positive counterpart, so <code>-lowest</code> wraps back to itself.
+Add and Subtract in the same type use <code>checked(...)</code> and throw <code>OverflowException</code> at the edges. Negate doesn't.</p>
+<h2>The test</h2><pre>namespace NodaMoney.Tests.FastMoneyUnaryOperatorsSpec;
+
+public class NegateFastMoney
+{
+    private static readonly Currency Eur = CurrencyInfo.FromCode(&quot;EUR&quot;);
+
+    // FastMoney&#x27;s documented range is -922,337,203,685,477.5808 to 922,337,203,685,477.5807
+    // (OLE Automation Currency: a long scaled by 10,000), so the lowest value has no positive counterpart.
+
+    [Fact]
+    public void NegateOperator_OneEur_ReturnMinusOneEur()
+    {
+        // Arrange
+        var money = new FastMoney(1m, Eur);
+
+        // Act
+        var result = -money;
+
+        // Assert
+        result.Should().Be(new FastMoney(-1m, Eur));
+    }
+
+    [Fact]
+    public void NegateOperator_LowestDocumentedValue_ThrowOverflowExceptionWithFastMoneyMessage()
+    {
+        // Arrange
+        var lowest = new FastMoney(-922_337_203_685_477.5808m, Eur);
+
+        // Act
+        Action action = () =&gt; _ = -lowest;
+
+        // Assert: like Add/Subtract at the edges, overflow should throw, not wrap
+        action.Should().Throw&lt;OverflowException&gt;()
+            .WithMessage(&quot;Value was either too large or too small for a FastMoney.&quot;);
+    }
+
+    [Fact]
+    public void NegateOperator_LowestDocumentedValue_ResultMustNotBeNegative()
+    {
+        // Arrange
+        var lowest = new FastMoney(-922_337_203_685_477.5808m, Eur);
+
+        // Act
+        FastMoney? result = null;
+        try { result = -lowest; } catch (OverflowException) { /* acceptable */ }
+
+        // Assert: whatever happens, negating a negative amount must never return a negative amount
+        result?.Amount.Should().BeGreaterThanOrEqualTo(0m);
+    }
+}
+</pre>
+<h2 class=fail>Against NodaMoney as it is today: 2 of 3 fail</h2><pre>  Error Message:
+   Expected a &lt;System.OverflowException&gt; to be thrown, but no exception was thrown.
+--
+  Error Message:
+   Expected result?.Amount to be greater than or equal to 0M, but found -922337203685477.5808M (difference of -922337203685477.5808).
+--
+Failed!  - Failed:     2, Passed:     1, Skipped:     0, Total:     3, Duration: 69 ms - NodaMoney.FailingTest.dll (net10.0)
+</pre>
+<h2>The fix (mirrors Add/Subtract)</h2><pre>--- a/src/NodaMoney/FastMoney.UnaryOperators.cs	2026-10-31 19:39:02.480200793 +0000
++++ b/src/NodaMoney/FastMoney.UnaryOperators.cs	2026-10-31 23:19:10.810148798 +0000
+@@ -39,7 +39,17 @@
+     /// &lt;summary&gt;Negates the specified money.&lt;/summary&gt;
+     /// &lt;param name=&quot;money&quot;&gt;The money.&lt;/param&gt;
+     /// &lt;returns&gt;The result.&lt;/returns&gt;
+-    public static FastMoney Negate(in FastMoney money) =&gt; money with { OACurrencyAmount = -money.OACurrencyAmount};
++    public static FastMoney Negate(in FastMoney money)
++    {
++        try
++        {
++            return money with { OACurrencyAmount = checked(-money.OACurrencyAmount) };
++        }
++        catch (OverflowException ex)
++        {
++            throw WrapOverflow(ex);
++        }
++    }
+ 
+     /// &lt;summary&gt;Increments the specified money.&lt;/summary&gt;
+     /// &lt;param name=&quot;money&quot;&gt;The money.&lt;/param&gt;
+</pre>
+<h2 class=pass>With the fix: 3 of 3 pass</h2><pre>Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 61 ms - NodaMoney.FailingTest.dll (net10.0)
+</pre>
+</body></html>

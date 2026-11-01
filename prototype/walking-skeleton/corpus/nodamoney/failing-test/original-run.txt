@@ -1,0 +1,7 @@
+  Error Message:
+   Expected a <System.OverflowException> to be thrown, but no exception was thrown.
+--
+  Error Message:
+   Expected result?.Amount to be greater than or equal to 0M, but found -922337203685477.5808M (difference of -922337203685477.5808).
+--
+Failed!  - Failed:     2, Passed:     1, Skipped:     0, Total:     3, Duration: 69 ms - NodaMoney.FailingTest.dll (net10.0)

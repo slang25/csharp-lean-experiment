@@ -1,0 +1,21 @@
+--- a/src/NodaMoney/FastMoney.UnaryOperators.cs	2026-10-31 19:39:02.480200793 +0000
++++ b/src/NodaMoney/FastMoney.UnaryOperators.cs	2026-10-31 23:19:10.810148798 +0000
+@@ -39,7 +39,17 @@
+     /// <summary>Negates the specified money.</summary>
+     /// <param name="money">The money.</param>
+     /// <returns>The result.</returns>
+-    public static FastMoney Negate(in FastMoney money) => money with { OACurrencyAmount = -money.OACurrencyAmount};
++    public static FastMoney Negate(in FastMoney money)
++    {
++        try
++        {
++            return money with { OACurrencyAmount = checked(-money.OACurrencyAmount) };
++        }
++        catch (OverflowException ex)
++        {
++            throw WrapOverflow(ex);
++        }
++    }
+ 
+     /// <summary>Increments the specified money.</summary>
+     /// <param name="money">The money.</param>
