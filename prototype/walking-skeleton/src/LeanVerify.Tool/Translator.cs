@@ -693,6 +693,7 @@ sealed partial class Translator(Compilation compilation)
             if (bin.LeftOperand.Type is INamedTypeSymbol { IsRecord: true } && (IsRecord(bin.LeftOperand.Type) || IsModelType(bin.LeftOperand.Type))
                 && opm.IsImplicitlyDeclared && bin.OperatorKind is BinaryOperatorKind.Equals or BinaryOperatorKind.NotEquals)
             {
+                RequireFieldwiseEquality((INamedTypeSymbol)bin.LeftOperand.Type!, bin.Syntax.GetLocation());
                 var (rl, rr) = (Expr(bin.LeftOperand, b), Expr(bin.RightOperand, b));
                 var eq = RecordEquality((INamedTypeSymbol)bin.LeftOperand.Type!, rl, rr);
                 return bin.OperatorKind == BinaryOperatorKind.Equals ? eq : $"(!{eq})";

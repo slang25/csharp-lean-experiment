@@ -169,6 +169,23 @@ sealed partial class Translator
         return [];
     }));
 
+    /// <summary>The model compares records field by field. That only matches .NET when every field's own equality
+    /// is modelled: a plain class compares by reference, and any type can override Equals.</summary>
+    void RequireFieldwiseEquality(INamedTypeSymbol type, Location at)
+    {
+        if (!type.IsValueType && !type.IsSealed)
+            throw new TranslationException($"Equality on unsealed record '{type.Name}' also compares runtime types, which isn't modelled", at);
+        if (type.GetMembers("Equals").OfType<IMethodSymbol>().Any(e => !e.IsImplicitlyDeclared && e.Parameters.Length == 1
+                && SymbolEqualityComparer.Default.Equals(e.Parameters[0].Type.WithNullableAnnotation(NullableAnnotation.None), type)))
+            throw new TranslationException($"Record '{type.Name}' declares its own Equals, which isn't modelled", at);
+        foreach (var f in StructFields(type))
+        {
+            if (IsDecimal(f.Type) || IntPrefix(f.Type) is not null || f.Type.SpecialType == SpecialType.System_Boolean) continue;
+            if (f.Type is INamedTypeSymbol { IsRecord: true } n && (IsRecord(n) || IsModelType(n))) { RequireFieldwiseEquality(n, at); continue; }
+            throw new TranslationException($"Equality on record '{type.Name}' uses the .NET equality of field '{f.Name}' ({f.Type.ToDisplayString()}), which isn't modelled", at);
+        }
+    }
+
     /// <summary>C# record equality compares fields with their own equality, so decimal fields compare by value.</summary>
     string RecordEquality(INamedTypeSymbol type, string l, string r) =>
         StructFields(type).Any(f => IsDecimal(f.Type) || (f.Type is INamedTypeSymbol n && (IsRecord(n) || IsModelType(n))))
