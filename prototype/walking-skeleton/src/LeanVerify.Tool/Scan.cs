@@ -63,7 +63,7 @@ static class Scan
     {
         var xml = m.GetDocumentationCommentXml() ?? "";
         if (m.AssociatedSymbol is { } a) xml += a.GetDocumentationCommentXml() ?? "";
-        return System.Text.RegularExpressions.Regex.Matches(xml, "cref=\"T:System\\.(\\w+)\"").Select(x => x.Groups[1].Value).ToHashSet();
+        return System.Text.RegularExpressions.Regex.Matches(xml, "<exception\\b[^>]*\\bcref=\"T:System\\.(\\w+)\"").Select(x => x.Groups[1].Value).ToHashSet();
     }
 
     /// <summary>Everything callable with a body: methods, and also operators, conversions and constructors,
