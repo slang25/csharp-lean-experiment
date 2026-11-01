@@ -48,3 +48,18 @@ Stu's bar for usefulness (2026-10-31): "catch something that typical unit tests,
   - **Earlier results affected:** the first fix moves scan numbers (NodaMoney 12/244 → 30/370, NodaTime 90/1346 → 204/1716), and earlier hunts never used operators as entry points. NodaMoney strict was re-run and still gives its one alarm. **NodaTime hasn't been re-run, so its "0 unexplained alarms" only covers the old entry points.**
   - **Upstream:** nothing reported.
 - 2026-11-01, NodaTime re-run with operators and constructors as entry points, after the PR #1 review fixes: 110 methods, 31 obligations, 8 proven, 23 documented, no unexplained alarms, so the earlier result holds. The run also hit one tool bug (LV0003, `f_«end»` isn't a Lean identifier), now fixed. Only `Interval` was re-hunted after that fix (5 methods, clean).
+- 2026-11-01, round 5 (NodaTime, full re-run with operators and constructors). [Report](https://stu-devbox.mongoose-escalator.ts.net/share/2026-11-01-1411-leanverify-nodatime-operators.html). Results and tests in `prototype/walking-skeleton/corpus/nodatime/`.
+  - **Result: no bugs, and "0 unexplained alarms" still holds**, but it says little about operators.
+    - Plain: 110 entry points, 31 obligations, 8 proven, 23 documented, 0 alarms.
+    - Strict, first run with the spec: 34 obligations, 10 proven, 23 documented, 1 alarm.
+    - Strict with a new `LocalTime` invariant: 11 proven, 23 documented, 0 alarms.
+  - **The new entry points added nothing to check.** The 55 in reach (49 operators, 6 constructors) have no fault sites, so no obligations. 72 of the 121 public operators stay out of the subset, including all binary arithmetic on `Duration`, `Instant`, `Offset`, `Duration64` and `Instant64`. NodaTime declares no conversion operators.
+  - **Causes:** today's plain run matches the recorded run on all 31 obligations and outcomes, so neither the new entry points nor the soundness-review batch changed it. The batch's commits are squashed, so this compares outcomes and doesn't test each fix.
+  - **Triage:** the strict alarm, `Period.NanosecondsBetween`, is a false alarm from a missing invariant, on an old entry point. `Period.cs:908` is a second false alarm, hidden under the documented label: a timeout on a cast that can't overflow. The other 22 documented sites are reachable (49 of 49 triage tests pass, compiled with checked arithmetic on).
+  - **Limits:**
+    - All four invariants are assumed: no translated code constructs those types, so there are no LV0008 obligations.
+    - 15 of the 23 documented lines are heartbeat timeouts.
+    - Hunt can't tell whether a result is right.
+  - **Tool:** no changes. Friction is in `corpus/nodatime/experience-log.md`.
+  - **Upstream:** nothing reported.
+  - **Record correction:** round 4 says NodaTime hadn't been re-run, but the entry after it records a plain re-run at 110 methods. This round adds a clean full plain run after the LV0003 fix, and the first strict run with the spec.
