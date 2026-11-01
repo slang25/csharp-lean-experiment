@@ -152,7 +152,7 @@ sealed partial class Translator
             case IInvocationOperation inv when IsIntMath(inv.TargetMethod):
             {
                 var p = IntPrefix(inv.TargetMethod.Parameters[0].Type)!;
-                var args = inv.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)).ToList();
+                var args = ArgumentValues(inv.Arguments, b);
                 switch (inv.TargetMethod.Name)
                 {
                     case "Abs" when IsSigned(p):

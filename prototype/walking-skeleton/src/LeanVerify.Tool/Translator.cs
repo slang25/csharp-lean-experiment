@@ -539,7 +539,7 @@ sealed partial class Translator(Compilation compilation)
             {
                 var args = new List<string>();
                 if (inv.Instance is { } ins && !inv.TargetMethod.IsStatic) args.Add(Expr(ins, b));
-                args.AddRange(inv.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)));
+                args.AddRange(ArgumentValues(inv.Arguments, b));
                 return CallDef(inv.TargetMethod, args, inv, b);
             }
             case ISwitchExpressionOperation sw: return Switch(sw, b);
@@ -551,7 +551,7 @@ sealed partial class Translator(Compilation compilation)
                 var fields = RecordFields((INamedTypeSymbol)oc.Type!).ToList();
                 if (oc.Initializer is not null || ctor.Parameters.Length != fields.Count)
                     throw new TranslationException("Only positional record construction is supported", oc.Syntax.GetLocation());
-                var args = oc.Arguments.Select(a => Expr(a.Value, b));
+                var args = ArgumentValues(oc.Arguments, b);
                 return $"({TypeName((INamedTypeSymbol)oc.Type!)}.mk {string.Join(" ", args)})";
             }
             case IWithOperation w when IsRecord(w.Type):
@@ -568,6 +568,12 @@ sealed partial class Translator(Compilation compilation)
                 throw new TranslationException($"Expression '{op.Kind}' ({op.Syntax}) is outside the walking-skeleton subset", op.Syntax.GetLocation());
         }
     }
+
+    /// <summary>Roslyn lists arguments in evaluation order, which for named arguments is source order. Evaluate
+    /// them in that order (a fault or throw in one stops the rest), then pass the values in parameter order.</summary>
+    List<string> ArgumentValues(IEnumerable<IArgumentOperation> arguments, Block b) =>
+        arguments.Select(a => (Ordinal: a.Parameter?.Ordinal ?? 0, Term: Expr(a.Value, b))).ToList()
+            .OrderBy(a => a.Ordinal).Select(a => a.Term).ToList();
 
     bool HasRequires(IMethodSymbol m)
     {

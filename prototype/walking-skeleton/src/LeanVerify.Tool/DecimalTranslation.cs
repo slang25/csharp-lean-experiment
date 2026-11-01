@@ -124,6 +124,11 @@ sealed partial class Translator
     string DecimalIntrinsic(IInvocationOperation inv, Block b)
     {
         var m = inv.TargetMethod;
+        if (m.Name is "Max" or "Min")
+        {
+            var values = ArgumentValues(inv.Arguments, b);
+            return $"(Dec.{m.Name.ToLowerInvariant()} {values[0]} {values[1]})";
+        }
         var args = inv.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).ToList();
         var d = Expr(args[0].Value, b);
         switch (m.Name)
@@ -150,8 +155,6 @@ sealed partial class Translator
             case "Ceiling": return $"(Dec.ceiling {d})";
             case "Negate": return $"(Dec.negate {d})";
             case "Abs": return $"(Dec.abs {d})";
-            case "Max": return $"(Dec.max {d} {Expr(args[1].Value, b)})";
-            case "Min": return $"(Dec.min {d} {Expr(args[1].Value, b)})";
         }
         throw new TranslationException($"'{m.ContainingType.Name}.{m.Name}' has no Lean model", inv.Syntax.GetLocation());
     }

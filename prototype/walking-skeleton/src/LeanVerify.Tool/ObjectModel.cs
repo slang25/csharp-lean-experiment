@@ -170,7 +170,7 @@ sealed partial class Translator
                 else
                 {
                     if (oc.Initializer is not null) throw new TranslationException("Object initializers are not supported", oc.Syntax.GetLocation());
-                    term = CallDef(ctor, oc.Arguments.OrderBy(a => a.Parameter?.Ordinal ?? 0).Select(a => Expr(a.Value, b)).ToList(), oc, b);
+                    term = CallDef(ctor, ArgumentValues(oc.Arguments, b), oc, b);
                 }
                 CheckInvariantAt(term, oc.Type!, oc, b);
                 return true;
