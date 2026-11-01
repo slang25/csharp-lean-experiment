@@ -1,0 +1,6 @@
+name = "lean-hello"
+version = "0.1.0"
+defaultTargets = ["LeanHello"]
+
+[[lean_lib]]
+name = "LeanHello"

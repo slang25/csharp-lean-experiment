@@ -1,0 +1,2615 @@
+{
+  "srcDir": "/home/stu/lv-corpus/NodaMoney/src/NodaMoney",
+  "files": 43,
+  "compileErrors": 679,
+  "total": 244,
+  "ok": 8,
+  "blockers": [
+    {
+      "Key": "Translator crash: InvalidOperationException",
+      "Value": 70
+    },
+    {
+      "Key": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "Value": 25
+    },
+    {
+      "Key": "type: string",
+      "Value": 19
+    },
+    {
+      "Key": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "Value": 14
+    },
+    {
+      "Key": "type: byte",
+      "Value": 12
+    },
+    {
+      "Key": "OK",
+      "Value": 8
+    },
+    {
+      "Key": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "Value": 8
+    },
+    {
+      "Key": "type: double",
+      "Value": 7
+    },
+    {
+      "Key": "type: MidpointRounding",
+      "Value": 7
+    },
+    {
+      "Key": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "Value": 6
+    },
+    {
+      "Key": "type: NodaMoney.Context.MoneyContext",
+      "Value": 6
+    },
+    {
+      "Key": "type: string?",
+      "Value": 6
+    },
+    {
+      "Key": "type: object?",
+      "Value": 4
+    },
+    {
+      "Key": "type: System.Text.Json.Utf8JsonReader",
+      "Value": 4
+    },
+    {
+      "Key": "type: NodaMoney.CurrencyInfo",
+      "Value": 3
+    },
+    {
+      "Key": "type: IFormatProvider",
+      "Value": 3
+    },
+    {
+      "Key": "type: Dictionary\u003C\u2026\u003E",
+      "Value": 3
+    },
+    {
+      "Key": "type: System.Data.SqlTypes.SqlMoney",
+      "Value": 3
+    },
+    {
+      "Key": "expression: Conversion",
+      "Value": 3
+    },
+    {
+      "Key": "type: NodaMoney.Context.MoneyContextOptions",
+      "Value": 3
+    },
+    {
+      "Key": "type: Action\u003C\u2026\u003E",
+      "Value": 3
+    },
+    {
+      "Key": "type: System.Xml.XmlReader",
+      "Value": 2
+    },
+    {
+      "Key": "type: System.Xml.XmlWriter",
+      "Value": 2
+    },
+    {
+      "Key": "type: System.Runtime.Serialization.SerializationInfo",
+      "Value": 2
+    },
+    {
+      "Key": "type: IReadOnlyList\u003C\u2026\u003E",
+      "Value": 2
+    },
+    {
+      "Key": "Static readonly field \u0027\u2026\u0027 has no simple initializer",
+      "Value": 2
+    },
+    {
+      "Key": "type: Span\u003C\u2026\u003E",
+      "Value": 2
+    },
+    {
+      "Key": "type: System.Text.Json.Utf8JsonWriter",
+      "Value": 2
+    },
+    {
+      "Key": "type: System.Xml.Schema.XmlSchema?",
+      "Value": 1
+    },
+    {
+      "Key": "type: System.Globalization.RegionInfo",
+      "Value": 1
+    },
+    {
+      "Key": "type: System.Globalization.CultureInfo",
+      "Value": 1
+    },
+    {
+      "Key": "type: System.Globalization.NumberFormatInfo",
+      "Value": 1
+    },
+    {
+      "Key": "type: char",
+      "Value": 1
+    },
+    {
+      "Key": "type: string[]",
+      "Value": 1
+    },
+    {
+      "Key": "type: short",
+      "Value": 1
+    },
+    {
+      "Key": "type: System.Collections.Frozen.FrozenDictionary\u003C\u2026\u003E",
+      "Value": 1
+    },
+    {
+      "Key": "type: NodaMoney.CurrencyInfo[]",
+      "Value": 1
+    },
+    {
+      "Key": "type: OverflowException",
+      "Value": 1
+    },
+    {
+      "Key": "type: IFormatProvider?",
+      "Value": 1
+    },
+    {
+      "Key": "type: System.Xml.Schema.XmlSchema",
+      "Value": 1
+    },
+    {
+      "Key": "\u0027\u2026\u0027 is generic (not supported yet)",
+      "Value": 1
+    }
+  ],
+  "methods": [
+    {
+      "method": "NodaMoney.Currency.GetSchema",
+      "file": "Currency.Serializable.cs",
+      "line": 20,
+      "isStatic": false,
+      "category": "type: System.Xml.Schema.XmlSchema?",
+      "blocker": "Type \u0027System.Xml.Schema.XmlSchema?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Currency.ReadXml",
+      "file": "Currency.Serializable.cs",
+      "line": 23,
+      "isStatic": false,
+      "category": "type: System.Xml.XmlReader",
+      "blocker": "Type \u0027System.Xml.XmlReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 24
+    },
+    {
+      "method": "NodaMoney.Currency.WriteXml",
+      "file": "Currency.Serializable.cs",
+      "line": 49,
+      "isStatic": false,
+      "category": "type: System.Xml.XmlWriter",
+      "blocker": "Type \u0027System.Xml.XmlWriter\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Currency.GetObjectData",
+      "file": "Currency.Serializable.cs",
+      "line": 58,
+      "isStatic": false,
+      "category": "type: System.Runtime.Serialization.SerializationInfo",
+      "blocker": "Type \u0027System.Runtime.Serialization.SerializationInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Currency.Equals",
+      "file": "Currency.cs",
+      "line": 94,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Currency.GetHashCode",
+      "file": "Currency.cs",
+      "line": 98,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Currency.FromCode",
+      "file": "Currency.cs",
+      "line": 105,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Currency.Deconstruct",
+      "file": "Currency.cs",
+      "line": 116,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.CurrencyCache.Equals",
+      "file": "CurrencyInfo.cs",
+      "line": 55,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyCache\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.CurrencyCache.GetHashCode",
+      "file": "CurrencyInfo.cs",
+      "line": 56,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyCache\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.CultureCurrencyEntry.Resolve",
+      "file": "CurrencyInfo.cs",
+      "line": 105,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CultureCurrencyEntry\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Create",
+      "file": "CurrencyInfo.cs",
+      "line": 344,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Register",
+      "file": "CurrencyInfo.cs",
+      "line": 356,
+      "isStatic": true,
+      "category": "type: NodaMoney.CurrencyInfo",
+      "blocker": "Type \u0027NodaMoney.CurrencyInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Unregister",
+      "file": "CurrencyInfo.cs",
+      "line": 371,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.IsActiveOn",
+      "file": "CurrencyInfo.cs",
+      "line": 386,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 3
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetAllCurrencies",
+      "file": "CurrencyInfo.cs",
+      "line": 392,
+      "isStatic": true,
+      "category": "type: IReadOnlyList\u003C\u2026\u003E",
+      "blocker": "Type \u0027IReadOnlyList\u003CNodaMoney.CurrencyInfo\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetAllCurrencies",
+      "file": "CurrencyInfo.cs",
+      "line": 397,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.FromCode",
+      "file": "CurrencyInfo.cs",
+      "line": 404,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.TryFromCode",
+      "file": "CurrencyInfo.cs",
+      "line": 413,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetInstance",
+      "file": "CurrencyInfo.cs",
+      "line": 424,
+      "isStatic": true,
+      "category": "type: IFormatProvider",
+      "blocker": "Type \u0027IFormatProvider\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetInstance",
+      "file": "CurrencyInfo.cs",
+      "line": 439,
+      "isStatic": true,
+      "category": "type: System.Globalization.RegionInfo",
+      "blocker": "Type \u0027System.Globalization.RegionInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetInstance",
+      "file": "CurrencyInfo.cs",
+      "line": 445,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetFormat",
+      "file": "CurrencyInfo.cs",
+      "line": 448,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 13
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Format",
+      "file": "CurrencyInfo.cs",
+      "line": 463,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 27
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Format",
+      "file": "CurrencyInfo.cs",
+      "line": 493,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 66
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.FormatCompact",
+      "file": "CurrencyInfo.cs",
+      "line": 560,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 141
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.Deconstruct",
+      "file": "CurrencyInfo.cs",
+      "line": 706,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.FromCulture",
+      "file": "CurrencyInfo.cs",
+      "line": 721,
+      "isStatic": true,
+      "category": "type: System.Globalization.CultureInfo",
+      "blocker": "Type \u0027System.Globalization.CultureInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.FromNumberFormatInfo",
+      "file": "CurrencyInfo.cs",
+      "line": 739,
+      "isStatic": true,
+      "category": "type: System.Globalization.NumberFormatInfo",
+      "blocker": "Type \u0027System.Globalization.NumberFormatInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 10
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.ToNumberFormatInfo",
+      "file": "CurrencyInfo.cs",
+      "line": 772,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 28
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.BuildNumberFormatInfo",
+      "file": "CurrencyInfo.cs",
+      "line": 803,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 37
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.BuildDigitsFormats",
+      "file": "CurrencyInfo.cs",
+      "line": 847,
+      "isStatic": true,
+      "category": "type: char",
+      "blocker": "Type \u0027char\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.GetDigitsFormat",
+      "file": "CurrencyInfo.cs",
+      "line": 849,
+      "isStatic": true,
+      "category": "type: string[]",
+      "blocker": "Type \u0027string[]\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.TryFormatFast",
+      "file": "CurrencyInfo.cs",
+      "line": 855,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CurrencyInfo\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 54
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.ParseFormatSpecifier",
+      "file": "CurrencyInfo.cs",
+      "line": 911,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 83
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.ValidateCurrencyCode",
+      "file": "CurrencyInfo.cs",
+      "line": 995,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.CurrencyInfo.ValidateCurrencyNumber",
+      "file": "CurrencyInfo.cs",
+      "line": 1011,
+      "isStatic": true,
+      "category": "type: short",
+      "blocker": "Type \u0027short\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.Get",
+      "file": "CurrencyRegistry.cs",
+      "line": 50,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.TryGet",
+      "file": "CurrencyRegistry.cs",
+      "line": 69,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.Get",
+      "file": "CurrencyRegistry.cs",
+      "line": 90,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.GetAllCurrencies",
+      "file": "CurrencyRegistry.cs",
+      "line": 104,
+      "isStatic": true,
+      "category": "type: IReadOnlyList\u003C\u2026\u003E",
+      "blocker": "Type \u0027IReadOnlyList\u003CNodaMoney.CurrencyInfo\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.GetAllCurrencies",
+      "file": "CurrencyRegistry.cs",
+      "line": 116,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 10
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.TryAdd",
+      "file": "CurrencyRegistry.cs",
+      "line": 131,
+      "isStatic": true,
+      "category": "type: NodaMoney.CurrencyInfo",
+      "blocker": "Type \u0027NodaMoney.CurrencyInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 27
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.TryRemove",
+      "file": "CurrencyRegistry.cs",
+      "line": 163,
+      "isStatic": true,
+      "category": "type: NodaMoney.CurrencyInfo",
+      "blocker": "Type \u0027NodaMoney.CurrencyInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 24
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.PublishLookups",
+      "file": "CurrencyRegistry.cs",
+      "line": 190,
+      "isStatic": true,
+      "category": "type: Dictionary\u003C\u2026\u003E",
+      "blocker": "Type \u0027Dictionary\u003Cstring, NodaMoney.CurrencyInfo\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.PublishMaps",
+      "file": "CurrencyRegistry.cs",
+      "line": 208,
+      "isStatic": true,
+      "category": "type: Dictionary\u003C\u2026\u003E",
+      "blocker": "Type \u0027Dictionary\u003Cstring, NodaMoney.CurrencyInfo\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.GroupByCodeAndSymbol",
+      "file": "CurrencyRegistry.cs",
+      "line": 226,
+      "isStatic": true,
+      "category": "type: Dictionary\u003C\u2026\u003E",
+      "blocker": "Type \u0027Dictionary\u003Cstring, List\u003CNodaMoney.CurrencyInfo\u003E\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 19
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.CreateLookupByCodeAndSymbol",
+      "file": "CurrencyRegistry.cs",
+      "line": 247,
+      "isStatic": true,
+      "category": "type: System.Collections.Frozen.FrozenDictionary\u003C\u2026\u003E",
+      "blocker": "Type \u0027System.Collections.Frozen.FrozenDictionary\u003Cstring, NodaMoney.CurrencyInfo[]\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.CurrencyRegistry.InitializeCurrencies",
+      "file": "CurrencyRegistry.cs",
+      "line": 255,
+      "isStatic": true,
+      "category": "type: NodaMoney.CurrencyInfo[]",
+      "blocker": "Type \u0027NodaMoney.CurrencyInfo[]\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 324
+    },
+    {
+      "method": "NodaMoney.FastMoney.Add",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 131,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 20
+    },
+    {
+      "method": "NodaMoney.FastMoney.Add",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 156,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.FastMoney.Subtract",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 176,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 20
+    },
+    {
+      "method": "NodaMoney.FastMoney.Subtract",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 201,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.FastMoney.Multiply",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 221,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 29
+    },
+    {
+      "method": "NodaMoney.FastMoney.Multiply",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 256,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.FastMoney.Divide",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 277,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 34
+    },
+    {
+      "method": "NodaMoney.FastMoney.Divide",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 317,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 14
+    },
+    {
+      "method": "NodaMoney.FastMoney.Divide",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 337,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.Remainder",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 344,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "NodaMoney.FastMoney.TryGetFixedPointMantissa",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 360,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryGetFixedPointMantissa\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 27
+    },
+    {
+      "method": "NodaMoney.FastMoney.TryDivideFixedPoint",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 390,
+      "isStatic": true,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryDivideFixedPoint\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 24
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToSignedChecked",
+      "file": "FastMoney.BinaryOperators.cs",
+      "line": 418,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 2,
+      "lines": 12
+    },
+    {
+      "method": "NodaMoney.FastMoney.Compare",
+      "file": "FastMoney.Comparable.cs",
+      "line": 63,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.CompareTo",
+      "file": "FastMoney.Comparable.cs",
+      "line": 89,
+      "isStatic": false,
+      "category": "type: object?",
+      "blocker": "Type \u0027object?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 10
+    },
+    {
+      "method": "NodaMoney.FastMoney.CompareTo",
+      "file": "FastMoney.Comparable.cs",
+      "line": 123,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 14
+    },
+    {
+      "method": "NodaMoney.FastMoney.ResolveDefaultCurrency",
+      "file": "FastMoney.Constructors.cs",
+      "line": 41,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToMoney",
+      "file": "FastMoney.Convertible.cs",
+      "line": 15,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 13
+    },
+    {
+      "method": "NodaMoney.FastMoney.TryBuildMoneyFromTicks",
+      "file": "FastMoney.Convertible.cs",
+      "line": 34,
+      "isStatic": false,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 72
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToMinorUnits",
+      "file": "FastMoney.Convertible.cs",
+      "line": 112,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromMinorUnits",
+      "file": "FastMoney.Convertible.cs",
+      "line": 123,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToSqlMoney",
+      "file": "FastMoney.Convertible.cs",
+      "line": 139,
+      "isStatic": false,
+      "category": "type: System.Data.SqlTypes.SqlMoney",
+      "blocker": "Type \u0027System.Data.SqlTypes.SqlMoney\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromSqlMoney",
+      "file": "FastMoney.Convertible.cs",
+      "line": 140,
+      "isStatic": true,
+      "category": "type: System.Data.SqlTypes.SqlMoney",
+      "blocker": "Type \u0027System.Data.SqlTypes.SqlMoney\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromSqlMoney",
+      "file": "FastMoney.Convertible.cs",
+      "line": 141,
+      "isStatic": true,
+      "category": "type: System.Data.SqlTypes.SqlMoney",
+      "blocker": "Type \u0027System.Data.SqlTypes.SqlMoney\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToOACurrency",
+      "file": "FastMoney.Convertible.cs",
+      "line": 152,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromOACurrency",
+      "file": "FastMoney.Convertible.cs",
+      "line": 155,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromOACurrency",
+      "file": "FastMoney.Convertible.cs",
+      "line": 158,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToDouble",
+      "file": "FastMoney.Convertible.cs",
+      "line": 210,
+      "isStatic": false,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToDecimal",
+      "file": "FastMoney.Convertible.cs",
+      "line": 215,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToInt32",
+      "file": "FastMoney.Convertible.cs",
+      "line": 222,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.FastMoney.ToInt64",
+      "file": "FastMoney.Convertible.cs",
+      "line": 237,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.FastMoney.TryOACurrencyAmountToLongWithRounding",
+      "file": "FastMoney.Convertible.cs",
+      "line": 247,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.FastMoney.Plus",
+      "file": "FastMoney.UnaryOperators.cs",
+      "line": 37,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.Negate",
+      "file": "FastMoney.UnaryOperators.cs",
+      "line": 42,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.Increment",
+      "file": "FastMoney.UnaryOperators.cs",
+      "line": 47,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.Decrement",
+      "file": "FastMoney.UnaryOperators.cs",
+      "line": 52,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.FastMoney.AdjustByMinorUnit",
+      "file": "FastMoney.UnaryOperators.cs",
+      "line": 57,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 28
+    },
+    {
+      "method": "NodaMoney.FastMoney.FromTicks",
+      "file": "FastMoney.cs",
+      "line": 107,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.FastMoney.WrapOverflow",
+      "file": "FastMoney.cs",
+      "line": 114,
+      "isStatic": true,
+      "category": "type: OverflowException",
+      "blocker": "Type \u0027OverflowException\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.Equals",
+      "file": "FastMoney.cs",
+      "line": 117,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.GetHashCode",
+      "file": "FastMoney.cs",
+      "line": 120,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.FastMoney.Deconstruct",
+      "file": "FastMoney.cs",
+      "line": 123,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.FastMoney.ValidateCurrency",
+      "file": "FastMoney.cs",
+      "line": 132,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.FastMoney.ValidateContext",
+      "file": "FastMoney.cs",
+      "line": 146,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.FastMoney.ThrowIfCurrencyMismatch",
+      "file": "FastMoney.cs",
+      "line": 156,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.FastMoney.ThrowIfCurrencyIncompatible",
+      "file": "FastMoney.cs",
+      "line": 165,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 20
+    },
+    {
+      "method": "NodaMoney.FastMoney.ThrowIfContextMismatch",
+      "file": "FastMoney.cs",
+      "line": 186,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.GlobalizationExtensions.extension(System.Globalization.RegionInfo).GetCurrencyInfo",
+      "file": "GlobalizationExtensions.cs",
+      "line": 13,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.GlobalizationExtensions.extension(System.Globalization.CultureInfo).GetCurrencyInfo",
+      "file": "GlobalizationExtensions.cs",
+      "line": 25,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.IntegerRounding.TryRound",
+      "file": "IntegerRounding.cs",
+      "line": 28,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 37
+    },
+    {
+      "method": "NodaMoney.Money.Add",
+      "file": "Money.BinaryOperators.cs",
+      "line": 92,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 18
+    },
+    {
+      "method": "NodaMoney.Money.Add",
+      "file": "Money.BinaryOperators.cs",
+      "line": 115,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 14
+    },
+    {
+      "method": "NodaMoney.Money.Subtract",
+      "file": "Money.BinaryOperators.cs",
+      "line": 134,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 18
+    },
+    {
+      "method": "NodaMoney.Money.Subtract",
+      "file": "Money.BinaryOperators.cs",
+      "line": 157,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.Money.Multiply",
+      "file": "Money.BinaryOperators.cs",
+      "line": 177,
+      "isStatic": true,
+      "category": "Static readonly field \u0027\u2026\u0027 has no simple initializer",
+      "blocker": "Static readonly field \u0027One\u0027 has no simple initializer",
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "NodaMoney.Money.Divide",
+      "file": "Money.BinaryOperators.cs",
+      "line": 195,
+      "isStatic": true,
+      "category": "Static readonly field \u0027\u2026\u0027 has no simple initializer",
+      "blocker": "Static readonly field \u0027One\u0027 has no simple initializer",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Money.Divide",
+      "file": "Money.BinaryOperators.cs",
+      "line": 207,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Remainder",
+      "file": "Money.BinaryOperators.cs",
+      "line": 213,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Money.BuildAddOrSubtractResult",
+      "file": "Money.BinaryOperators.cs",
+      "line": 224,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 33
+    },
+    {
+      "method": "NodaMoney.Money.TargetScale",
+      "file": "Money.BinaryOperators.cs",
+      "line": 261,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 3
+    },
+    {
+      "method": "NodaMoney.Money.Compare",
+      "file": "Money.Comparable.cs",
+      "line": 63,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.CompareTo",
+      "file": "Money.Comparable.cs",
+      "line": 89,
+      "isStatic": false,
+      "category": "type: object?",
+      "blocker": "Type \u0027object?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 10
+    },
+    {
+      "method": "NodaMoney.Money.CompareTo",
+      "file": "Money.Comparable.cs",
+      "line": 123,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 31
+    },
+    {
+      "method": "NodaMoney.Money.ResolveDefaultCurrency",
+      "file": "Money.Constructors.cs",
+      "line": 18,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.Money.ToDouble",
+      "file": "Money.Convertible.cs",
+      "line": 46,
+      "isStatic": false,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ToDecimal",
+      "file": "Money.Convertible.cs",
+      "line": 51,
+      "isStatic": false,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ToInt32",
+      "file": "Money.Convertible.cs",
+      "line": 58,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryConvertMantissaToInt64WithRounding\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Money.ToInt64",
+      "file": "Money.Convertible.cs",
+      "line": 71,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryConvertMantissaToInt64WithRounding\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Money.TryConvertMantissaToInt64WithRounding",
+      "file": "Money.Convertible.cs",
+      "line": 83,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryConvertMantissaToInt64WithRounding\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 34
+    },
+    {
+      "method": "NodaMoney.Money.TryGetOACurrencyTicks",
+      "file": "Money.Convertible.cs",
+      "line": 121,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has ref/out parameters (not supported)",
+      "blocker": "\u0027TryGetOACurrencyTicks\u0027 has ref/out parameters (not supported)",
+      "faultSites": 0,
+      "lines": 30
+    },
+    {
+      "method": "NodaMoney.Money.ToMinorUnits",
+      "file": "Money.Convertible.cs",
+      "line": 155,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Money.FromMinorUnits",
+      "file": "Money.Convertible.cs",
+      "line": 166,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Money.Euro",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 8,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Euro",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 14,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.Euro",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 27,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Euro",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 32,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Euro",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 37,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.USDollar",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 43,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.USDollar",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 49,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.USDollar",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 62,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.USDollar",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 67,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.USDollar",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 72,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.Yen",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 78,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yen",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 84,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.Yen",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 97,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yen",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 102,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yen",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 107,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.PoundSterling",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 113,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.PoundSterling",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 119,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.PoundSterling",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 132,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.PoundSterling",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 137,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.PoundSterling",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 142,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.Yuan",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 148,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yuan",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 154,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.Yuan",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 167,
+      "isStatic": true,
+      "category": "type: double",
+      "blocker": "Type \u0027double\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yuan",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 172,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Yuan",
+      "file": "Money.FiveMostUsedCurrencies.cs",
+      "line": 177,
+      "isStatic": true,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.ToString",
+      "file": "Money.Formattable.cs",
+      "line": 19,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ToString",
+      "file": "Money.Formattable.cs",
+      "line": 25,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ToString",
+      "file": "Money.Formattable.cs",
+      "line": 31,
+      "isStatic": false,
+      "category": "type: IFormatProvider",
+      "blocker": "Type \u0027IFormatProvider\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ToString",
+      "file": "Money.Formattable.cs",
+      "line": 38,
+      "isStatic": false,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Format",
+      "file": "Money.Formattable.cs",
+      "line": 40,
+      "isStatic": false,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.Money.TryFormat",
+      "file": "Money.Formattable.cs",
+      "line": 47,
+      "isStatic": false,
+      "category": "type: Span\u003C\u2026\u003E",
+      "blocker": "Type \u0027Span\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 33
+    },
+    {
+      "method": "NodaMoney.Money.TryFormat",
+      "file": "Money.Formattable.cs",
+      "line": 82,
+      "isStatic": false,
+      "category": "type: Span\u003C\u2026\u003E",
+      "blocker": "Type \u0027Span\u003Cbyte\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 23
+    },
+    {
+      "method": "NodaMoney.Money.Abs",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 39,
+      "isStatic": true,
+      "category": "expression: Conversion",
+      "blocker": "Expression \u0027Conversion\u0027 (new(value._flags \u0026 ~SignMask, value._low, value._mid, value._high)) is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.IsNegative",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 42,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.IsPositive",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 46,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.IsZero",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 50,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.MinMagnitude",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 55,
+      "isStatic": true,
+      "category": "expression: Conversion",
+      "blocker": "Expression \u0027Conversion\u0027 (new(value._flags \u0026 ~SignMask, value._low, value._mid, value._high)) is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Money.MaxMagnitude",
+      "file": "Money.NumericInterfaces.cs",
+      "line": 74,
+      "isStatic": true,
+      "category": "expression: Conversion",
+      "blocker": "Expression \u0027Conversion\u0027 (new(value._flags \u0026 ~SignMask, value._low, value._mid, value._high)) is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Money.Parse",
+      "file": "Money.Parsable.cs",
+      "line": 22,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Parse",
+      "file": "Money.Parsable.cs",
+      "line": 26,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 3
+    },
+    {
+      "method": "NodaMoney.Money.Parse",
+      "file": "Money.Parsable.cs",
+      "line": 32,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 19
+    },
+    {
+      "method": "NodaMoney.Money.IUtf8SpanParsable\u003CNodaMoney.Money\u003E.Parse",
+      "file": "Money.Parsable.cs",
+      "line": 58,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cbyte\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 16
+    },
+    {
+      "method": "NodaMoney.Money.TryParse",
+      "file": "Money.Parsable.cs",
+      "line": 85,
+      "isStatic": true,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.TryParse",
+      "file": "Money.Parsable.cs",
+      "line": 90,
+      "isStatic": true,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.Money.TryParse",
+      "file": "Money.Parsable.cs",
+      "line": 104,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 34
+    },
+    {
+      "method": "NodaMoney.Money.IUtf8SpanParsable\u003CNodaMoney.Money\u003E.TryParse",
+      "file": "Money.Parsable.cs",
+      "line": 145,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cbyte\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Money.ParseCurrencyInfo",
+      "file": "Money.Parsable.cs",
+      "line": 188,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Money.TryParseCurrencyInfo",
+      "file": "Money.Parsable.cs",
+      "line": 213,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 71
+    },
+    {
+      "method": "NodaMoney.Money.RemoveCurrencySymbol",
+      "file": "Money.Parsable.cs",
+      "line": 285,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 50
+    },
+    {
+      "method": "NodaMoney.Money.ParseCurrencySymbol",
+      "file": "Money.Parsable.cs",
+      "line": 336,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 85
+    },
+    {
+      "method": "NodaMoney.Money.GetNumberFormatInfo",
+      "file": "Money.Parsable.cs",
+      "line": 422,
+      "isStatic": true,
+      "category": "type: IFormatProvider?",
+      "blocker": "Type \u0027IFormatProvider?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.Money.System.Runtime.Serialization.ISerializable.GetObjectData",
+      "file": "Money.Serializable.cs",
+      "line": 78,
+      "isStatic": false,
+      "category": "type: System.Runtime.Serialization.SerializationInfo",
+      "blocker": "Type \u0027System.Runtime.Serialization.SerializationInfo\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.Money.GetSchema",
+      "file": "Money.Serializable.cs",
+      "line": 91,
+      "isStatic": false,
+      "category": "type: System.Xml.Schema.XmlSchema",
+      "blocker": "Type \u0027System.Xml.Schema.XmlSchema\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.ReadXml",
+      "file": "Money.Serializable.cs",
+      "line": 94,
+      "isStatic": false,
+      "category": "type: System.Xml.XmlReader",
+      "blocker": "Type \u0027System.Xml.XmlReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 42
+    },
+    {
+      "method": "NodaMoney.Money.WriteXml",
+      "file": "Money.Serializable.cs",
+      "line": 138,
+      "isStatic": false,
+      "category": "type: System.Xml.XmlWriter",
+      "blocker": "Type \u0027System.Xml.XmlWriter\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 16
+    },
+    {
+      "method": "NodaMoney.Money.Plus",
+      "file": "Money.UnaryOperators.cs",
+      "line": 37,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Negate",
+      "file": "Money.UnaryOperators.cs",
+      "line": 42,
+      "isStatic": true,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.Money.Increment",
+      "file": "Money.UnaryOperators.cs",
+      "line": 55,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Decrement",
+      "file": "Money.UnaryOperators.cs",
+      "line": 60,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.AdjustByMinorUnit",
+      "file": "Money.UnaryOperators.cs",
+      "line": 62,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 25
+    },
+    {
+      "method": "NodaMoney.Money.Equals",
+      "file": "Money.cs",
+      "line": 194,
+      "isStatic": false,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 30
+    },
+    {
+      "method": "NodaMoney.Money.Equals",
+      "file": "Money.cs",
+      "line": 229,
+      "isStatic": false,
+      "category": "type: object?",
+      "blocker": "Type \u0027object?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.Equals",
+      "file": "Money.cs",
+      "line": 235,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Money.GetHashCode",
+      "file": "Money.cs",
+      "line": 239,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 14
+    },
+    {
+      "method": "NodaMoney.Money.Deconstruct",
+      "file": "Money.cs",
+      "line": 257,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.Money.EqualCurrency",
+      "file": "Money.cs",
+      "line": 263,
+      "isStatic": false,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.ThrowIfCurrencyMismatch",
+      "file": "Money.cs",
+      "line": 266,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.Money.ThrowIfCurrencyIncompatible",
+      "file": "Money.cs",
+      "line": 275,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 22
+    },
+    {
+      "method": "NodaMoney.Money.EqualContext",
+      "file": "Money.cs",
+      "line": 298,
+      "isStatic": false,
+      "category": "OK",
+      "blocker": null,
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Money.ThrowIfContextMismatch",
+      "file": "Money.cs",
+      "line": 301,
+      "isStatic": false,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 8
+    },
+    {
+      "method": "NodaMoney.MoneyExtensions.extension(NodaMoney.Money).Split",
+      "file": "MoneyExtensions.cs",
+      "line": 18,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.MoneyExtensions.extension(NodaMoney.Money).Split",
+      "file": "MoneyExtensions.cs",
+      "line": 25,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 23
+    },
+    {
+      "method": "NodaMoney.MoneyExtensions.extension(NodaMoney.Money).Split",
+      "file": "MoneyExtensions.cs",
+      "line": 57,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.MoneyExtensions.extension(NodaMoney.Money).Split",
+      "file": "MoneyExtensions.cs",
+      "line": 65,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 26
+    },
+    {
+      "method": "NodaMoney.MoneyExtensions.extension(NodaMoney.Money).Apply",
+      "file": "MoneyExtensions.cs",
+      "line": 92,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Price\u003CT\u003E.Multiple",
+      "file": "Price.cs",
+      "line": 41,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 is generic (not supported yet)",
+      "blocker": "\u0027Multiple\u0027 is generic (not supported yet)",
+      "faultSites": 0,
+      "lines": 5
+    },
+    {
+      "method": "NodaMoney.Context.CashDenominationRounding.Round",
+      "file": "Context/CashDenominationRounding.cs",
+      "line": 12,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027CashDenominationRounding\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Round",
+      "file": "Context/MoneyContext.cs",
+      "line": 123,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027MoneyContext\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Create",
+      "file": "Context/MoneyContext.cs",
+      "line": 155,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContextOptions",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContextOptions\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 41
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Create",
+      "file": "Context/MoneyContext.cs",
+      "line": 197,
+      "isStatic": true,
+      "category": "type: Action\u003C\u2026\u003E",
+      "blocker": "Type \u0027Action\u003CNodaMoney.Context.MoneyContextOptions\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Create",
+      "file": "Context/MoneyContext.cs",
+      "line": 207,
+      "isStatic": true,
+      "category": "type: MidpointRounding",
+      "blocker": "Type \u0027MidpointRounding\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateAndSetDefault",
+      "file": "Context/MoneyContext.cs",
+      "line": 217,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContextOptions",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContextOptions\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateAndSetDefault",
+      "file": "Context/MoneyContext.cs",
+      "line": 224,
+      "isStatic": true,
+      "category": "type: Action\u003C\u2026\u003E",
+      "blocker": "Type \u0027Action\u003CNodaMoney.Context.MoneyContextOptions\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Get",
+      "file": "Context/MoneyContext.cs",
+      "line": 270,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 7
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.Get",
+      "file": "Context/MoneyContext.cs",
+      "line": 282,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 15
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.RegisterContext",
+      "file": "Context/MoneyContext.cs",
+      "line": 298,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateScope",
+      "file": "Context/MoneyContext.cs",
+      "line": 319,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContext",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContext\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateScope",
+      "file": "Context/MoneyContext.cs",
+      "line": 329,
+      "isStatic": true,
+      "category": "type: Action\u003C\u2026\u003E",
+      "blocker": "Type \u0027Action\u003CNodaMoney.Context.MoneyContextOptions\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateScope",
+      "file": "Context/MoneyContext.cs",
+      "line": 335,
+      "isStatic": true,
+      "category": "type: NodaMoney.Context.MoneyContextOptions",
+      "blocker": "Type \u0027NodaMoney.Context.MoneyContextOptions\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.CreateScope",
+      "file": "Context/MoneyContext.cs",
+      "line": 338,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContext.ContextScope.Dispose",
+      "file": "Context/MoneyContext.cs",
+      "line": 343,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027ContextScope\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContextIndex.New",
+      "file": "Context/MoneyContextIndex.cs",
+      "line": 26,
+      "isStatic": true,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContextIndex.Equals",
+      "file": "Context/MoneyContextIndex.cs",
+      "line": 43,
+      "isStatic": false,
+      "category": "type: object?",
+      "blocker": "Type \u0027object?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContextIndex.GetHashCode",
+      "file": "Context/MoneyContextIndex.cs",
+      "line": 46,
+      "isStatic": false,
+      "category": "type: byte",
+      "blocker": "Type \u0027byte\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Context.MoneyContextIndex.ToString",
+      "file": "Context/MoneyContextIndex.cs",
+      "line": 60,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Context.NoRounding.Round",
+      "file": "Context/NoRounding.cs",
+      "line": 16,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027NoRounding\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Context.StandardRounding.Round",
+      "file": "Context/StandardRounding.cs",
+      "line": 20,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027StandardRounding\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 12
+    },
+    {
+      "method": "NodaMoney.Context.StandardRounding.Round",
+      "file": "Context/StandardRounding.cs",
+      "line": 36,
+      "isStatic": false,
+      "category": "\u0027\u2026\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "blocker": "\u0027StandardRounding\u0027 has mutable state, so its instance methods are outside the pure subset",
+      "faultSites": 0,
+      "lines": 35
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.Deconstruct",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 68,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 6
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.ToString",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 90,
+      "isStatic": false,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.ToString",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 94,
+      "isStatic": false,
+      "category": "type: IFormatProvider",
+      "blocker": "Type \u0027IFormatProvider\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.Parse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 102,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 1
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.Parse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 106,
+      "isStatic": true,
+      "category": "type: string",
+      "blocker": "Type \u0027string\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 3
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.Parse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 112,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 13
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.TryParse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 134,
+      "isStatic": true,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.TryParse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 139,
+      "isStatic": true,
+      "category": "type: string?",
+      "blocker": "Type \u0027string?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.TryParse",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 153,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 33
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.Convert",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 191,
+      "isStatic": false,
+      "category": "Translator crash: InvalidOperationException",
+      "blocker": "Translator crash: InvalidOperationException",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.Exchange.ExchangeRate.ParseNumericInput",
+      "file": "Exchange/ExchangeRate.cs",
+      "line": 203,
+      "isStatic": true,
+      "category": "type: ReadOnlySpan\u003C\u2026\u003E",
+      "blocker": "Type \u0027ReadOnlySpan\u003Cchar\u003E\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 18
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyJsonConverter.Read",
+      "file": "Serialization/CurrencyJsonConverter.cs",
+      "line": 13,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonReader",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 20
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyJsonConverter.Write",
+      "file": "Serialization/CurrencyJsonConverter.cs",
+      "line": 35,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonWriter",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonWriter\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyTypeConverter.CanConvertFrom",
+      "file": "Serialization/CurrencyTypeConverter.cs",
+      "line": 14,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyTypeConverter.CanConvertTo",
+      "file": "Serialization/CurrencyTypeConverter.cs",
+      "line": 21,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyTypeConverter.ConvertFrom",
+      "file": "Serialization/CurrencyTypeConverter.cs",
+      "line": 30,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 17
+    },
+    {
+      "method": "NodaMoney.Serialization.CurrencyTypeConverter.ConvertTo",
+      "file": "Serialization/CurrencyTypeConverter.cs",
+      "line": 56,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 11
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyJsonConverter.Read",
+      "file": "Serialization/MoneyJsonConverter.cs",
+      "line": 36,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonReader",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 10
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyJsonConverter.Write",
+      "file": "Serialization/MoneyJsonConverter.cs",
+      "line": 48,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonWriter",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonWriter\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyJsonConverter.ParseMoneyFromString",
+      "file": "Serialization/MoneyJsonConverter.cs",
+      "line": 56,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonReader",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 56
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyJsonConverter.ParseMoneyFromJsonObject",
+      "file": "Serialization/MoneyJsonConverter.cs",
+      "line": 119,
+      "isStatic": false,
+      "category": "type: System.Text.Json.Utf8JsonReader",
+      "blocker": "Type \u0027System.Text.Json.Utf8JsonReader\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 66
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyTypeConverter.CanConvertFrom",
+      "file": "Serialization/MoneyTypeConverter.cs",
+      "line": 16,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyTypeConverter.CanConvertTo",
+      "file": "Serialization/MoneyTypeConverter.cs",
+      "line": 20,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 2
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyTypeConverter.ConvertFrom",
+      "file": "Serialization/MoneyTypeConverter.cs",
+      "line": 24,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 47
+    },
+    {
+      "method": "NodaMoney.Serialization.MoneyTypeConverter.ConvertTo",
+      "file": "Serialization/MoneyTypeConverter.cs",
+      "line": 73,
+      "isStatic": false,
+      "category": "type: System.ComponentModel.ITypeDescriptorContext?",
+      "blocker": "Type \u0027System.ComponentModel.ITypeDescriptorContext?\u0027 is outside the walking-skeleton subset",
+      "faultSites": 0,
+      "lines": 9
+    }
+  ]
+}

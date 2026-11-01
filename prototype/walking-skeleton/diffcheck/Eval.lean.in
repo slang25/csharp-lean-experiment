@@ -1,0 +1,4 @@
+#eval Samples.Shapes.SafeDiv (-2147483648) (-1)
+#eval Samples.Shapes.SafeDiv 7 0
+#eval Samples.Shapes.SignNoZero 0
+#eval Samples.Shapes.MidNaive 2000000000 2100000000

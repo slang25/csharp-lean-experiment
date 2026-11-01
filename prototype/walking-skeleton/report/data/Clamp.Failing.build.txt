@@ -1,0 +1,5 @@
+samples/Clamp.Failing/MathUtil.cs(24,6,24,37): error LV0001: Postcondition 'AtTopWhenAbove' of 'ClampSwapped' could not be proven: `grind` failed [Lean: Samples.MathUtil.ClampSwapped.ensures_AtTopWhenAbove]
+samples/Clamp.Failing/MathUtil.cs(42,6,42,30): error LV0001: Postcondition 'InRange' of 'ClampNoRequires' could not be proven. Counterexample (confirmed by running the model): x = int.MinValue, lo = 0, hi = int.MinValue [Lean: Samples.MathUtil.ClampNoRequires.ensures_InRange]
+samples/Clamp.Failing/MathUtil.cs(47,6,47,28): error LV0001: Postcondition 'Grows' of 'Increment' could not be proven. Counterexample (confirmed by running the model): x = int.MaxValue [Lean: Samples.MathUtil.Increment.ensures_Grows]
+samples/Clamp.Failing/MathUtil.cs(9,6,9,30): error LV0001: Postcondition 'InRange' of 'Clamp' could not be proven. Counterexample (confirmed by running the model): x = 0, lo = int.MinValue, hi = int.MinValue [Lean: Samples.MathUtil.Clamp.ensures_InRange]
+  leanverify: 4 verified method(s), 3/7 obligation(s) proven in 3.6s (Lean project: samples/Clamp.Failing/obj/Debug/net10.0/leanverify/lean)

@@ -1,0 +1,10 @@
+leanverify: compiling /home/stu/lv-corpus/FixedMath.Net/src with checked arithmetic off (from the repo's build files)
+leanverify: hunt: 27 methods, 8 obligations
+Fix64.cs(366,17,366,44): error LV0006: Could not prove this never throws: '%' may divide by zero (DivideByZeroException): `grind` failed [Lean: FixMath.NET.Fix64.op_Modulus.safe_s1_divideByZero]
+Fix64.cs(375,30,375,57): error LV0006: Could not prove this never throws: '%' may divide by zero (DivideByZeroException): `grind` failed [Lean: FixMath.NET.Fix64.FastMod.safe_s2_divideByZero]
+Fix64.cs(375,30,375,57): error LV0006: Could not prove this never throws: '%' may overflow on MinValue % -1 (OverflowException): `grind` failed [Lean: FixMath.NET.Fix64.FastMod.safe_s2_overflow]
+Fix64.cs(947,37,947,48): error LV0006: Could not prove this never throws: decimal '*' may throw (OverflowException). Counterexample (found by boundary search, confirmed by running the model): value = 79228162514264337593543950335m [Lean: FixMath.NET.Fix64.op_Explicit_decimal_FixMath_NET_Fix64.safe_s3_overflow]
+Fix64.cs(947,30,947,49): error LV0006: Could not prove this never throws: (long) conversion of a decimal may overflow (OverflowException): `grind` failed [Lean: FixMath.NET.Fix64.op_Explicit_decimal_FixMath_NET_Fix64.safe_s4_overflow]
+Fix64.cs(951,20,951,51): error LV0006: Could not prove this never throws: decimal '/' may throw (DivideByZeroException): `grind` failed [Lean: FixMath.NET.Fix64.op_Explicit_FixMath_NET_Fix64_decimal.safe_s5_divideByZero]
+Fix64.cs(951,20,951,51): error LV0006: Could not prove this never throws: decimal '/' may throw (OverflowException): `grind` failed [Lean: FixMath.NET.Fix64.op_Explicit_FixMath_NET_Fix64_decimal.safe_s5_overflow]
+leanverify: 27 verified method(s), 1/8 obligation(s) proven in 6.7s (Lean project: /home/stu/lv-corpus/hunt/fixedmath-2)

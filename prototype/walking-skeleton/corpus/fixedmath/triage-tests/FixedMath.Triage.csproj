@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles FixedMath.Net's own src (as its csproj would: no CheckForOverflowUnderflow, nullable off) plus
+       test files. Avoids building FixedMath.Net's projects/scripts directly. The upstream targets net45;
+       this runs on net10.0 x64. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <FixSrc Condition="'$(FixSrc)' == ''">$(HOME)/lv-corpus/FixedMath.Net/src</FixSrc>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS1591;CS0659;CS0661;xUnit2013;xUnit2024</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(FixSrc)/Fix64.cs" />
+    <Compile Include="$(FixSrc)/Fix64SinLut.cs" />
+    <Compile Include="$(FixSrc)/Fix64TanLut.cs" />
+    <Compile Include="Triage/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="true" />
+  </ItemGroup>
+</Project>

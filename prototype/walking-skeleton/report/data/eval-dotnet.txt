@@ -1,0 +1,4 @@
+SafeDiv(MinValue,-1) throws OverflowException
+SafeDiv(7,0) = 0
+SignNoZero(0) throws SwitchExpressionException
+MidNaive(2e9,2.1e9) = -97483648

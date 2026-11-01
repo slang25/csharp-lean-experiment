@@ -1,0 +1,318 @@
+{
+  "obligations": [
+    {
+      "LeanName": "Samples.Shapes.Mid.safe_s1_divideByZero",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may divide by zero (DivideByZeroException)",
+      "leanLines": [
+        82,
+        85
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 15,
+        "column": 21
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Mid.safe_s1_overflow",
+      "kind": "Safety",
+      "Description": "\u0027/\u0027 may overflow on int.MinValue / -1 (OverflowException)",
+      "leanLines": [
+        87,
+        90
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 15,
+        "column": 21
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.AddSmall.safe_s2_overflow",
+      "kind": "Safety",
+      "Description": "checked \u0027\u002B\u0027 may overflow (OverflowException)",
+      "leanLines": [
+        92,
+        95
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 26,
+        "column": 24
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo.safe_s3_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027SumTo\u0027 may not hold at this call",
+      "leanLines": [
+        97,
+        99
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 48,
+        "column": 33
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Centre.safe_s4_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027Mid\u0027 may not hold at this call",
+      "leanLines": [
+        101,
+        104
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 69,
+        "column": 26
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Centre.safe_s5_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027Mid\u0027 may not hold at this call",
+      "leanLines": [
+        106,
+        109
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 69,
+        "column": 41
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Mid.ensures_Between",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027Between\u0027 of \u0027Mid\u0027",
+      "leanLines": [
+        111,
+        115
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 11,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Sign.ensures_IsSign",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IsSign\u0027 of \u0027Sign\u0027",
+      "leanLines": [
+        117,
+        121
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 31,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo.ensures_SumBound",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027SumBound\u0027 of \u0027SumTo\u0027",
+      "leanLines": [
+        123,
+        125
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 43,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MoveRight.ensures_SameRow",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027SameRow\u0027 of \u0027MoveRight\u0027",
+      "leanLines": [
+        127,
+        131
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 55,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MoveRight.ensures_ZeroMoveIsIdentity",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027ZeroMoveIsIdentity\u0027 of \u0027MoveRight\u0027",
+      "leanLines": [
+        133,
+        137
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 56,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Centre.ensures_CentreInside",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027CentreInside\u0027 of \u0027Centre\u0027",
+      "leanLines": [
+        139,
+        143
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 64,
+        "column": 6
+      }
+    }
+  ],
+  "defs": [
+    {
+      "LeanName": "Samples.Shapes.Mid",
+      "leanLines": [
+        16,
+        21
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 12,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Between",
+      "leanLines": [
+        23,
+        24
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 18,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.AddSmall",
+      "leanLines": [
+        26,
+        30
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 22,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Sign",
+      "leanLines": [
+        32,
+        40
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 32,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.IsSign",
+      "leanLines": [
+        42,
+        43
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 39,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumTo",
+      "leanLines": [
+        45,
+        57
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 44,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SumBound",
+      "leanLines": [
+        59,
+        60
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 51,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.MoveRight",
+      "leanLines": [
+        62,
+        63
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 57,
+        "column": 25
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.SameRow",
+      "leanLines": [
+        65,
+        66
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 59,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.ZeroMoveIsIdentity",
+      "leanLines": [
+        68,
+        69
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 60,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.Centre",
+      "leanLines": [
+        71,
+        77
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 65,
+        "column": 25
+      }
+    },
+    {
+      "LeanName": "Samples.Shapes.CentreInside",
+      "leanLines": [
+        79,
+        80
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Proven/Shapes.cs",
+        "line": 72,
+        "column": 17
+      }
+    }
+  ]
+}

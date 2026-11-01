@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeanVerify finds a real bug in NodaMoney</title><style>
+:root{--bg:#fbfaf8;--fg:#1d1d1f;--muted:#6b6b70;--line:#e6e3de;--ok:#1f7a4d;--bad:#b3261e;--card:#fff;--code:#f6f4f0}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#e8e6e3;--muted:#9a9aa2;--line:#2c2c33;--ok:#5cc08a;--bad:#ff8a80;--card:#1d1d22;--code:#202027}}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--fg)} main{max-width:1000px;margin:0 auto;padding:28px 20px}
+table{border-collapse:collapse;font-size:13.5px;width:100%;margin:10px 0} td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)} .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:14px 18px;margin:14px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace}
+code{font:12.5px ui-monospace,monospace} .hit{color:var(--ok);font-weight:600} .miss{color:var(--bad);font-weight:600} .muted{color:var(--muted)} li{margin-bottom:8px}</style></head><body><main>
+<p class="muted">PROTOTYPE · wayfinder ticket <b>Bake-off: does LeanVerify find bugs that unit, property and mutation testing miss?</b> (round 3) · 2026-10-31 · NodaMoney @ b27ca99</p>
+<h1>LeanVerify finds a real bug in NodaMoney</h1>
+<div class="card"><b>Negating a <code>FastMoney</code> can silently return the same negative amount.</b> LeanVerify found it with
+zero annotations, as the <i>only</i> alarm over NodaMoney's in-subset public API. It is confirmed on the real library. NodaMoney's own
+test suite misses it, FsCheck misses it, and property tests over money amounts miss it. A CsCheck property over raw tick counts does find
+it, because CsCheck's <code>long</code> generator is edge-biased.</div>
+<h2>The bug</h2>
+<pre>// FastMoney.UnaryOperators.cs:42 — NodaMoney compiles unchecked
+public static FastMoney Negate(in FastMoney money) => money with { OACurrencyAmount = -money.OACurrencyAmount};</pre>
+<p><code>FastMoney</code> stores its amount as a <code>long</code> count of 1/10,000ths (OACurrency). Negating <code>long.MinValue</code> wraps to
+itself. That value is legitimate: NodaMoney's own tests construct it with <code>FastMoney.FromOACurrency(long.MinValue, Eur)</code> and
+round-trip it. The other arithmetic in the type is deliberately <code>checked</code> ("Use checked for overflow") and throws
+<code>OverflowException</code>; negation silently returns the wrong sign. Observed on the real code:</p>
+<pre>min         = FastMoney { Amount = -922337203685477.5808 EUR }
+-min        = FastMoney { Amount = -922337203685477.5808 EUR }
+-min == min → True</pre>
+<p>Suggested fix: <code>checked(-money.OACurrencyAmount)</code> with the same <code>WrapOverflow</code> handling as <code>Add</code>/<code>Subtract</code>.</p>
+<h2>How LeanVerify found it</h2>
+<pre>$ leanverify --hunt NodaMoney/src/NodaMoney --strict true
+leanverify: hunt: 10 methods, 1 obligations (strict overflow)
+FastMoney.UnaryOperators.cs(42,91): error LV0006: negating MinValue silently wraps [NodaMoney.FastMoney.Negate]</pre>
+<p>Strict mode treats unchecked arithmetic that wraps as a fault. The proof that <code>Negate</code> never wraps fails for every
+<code>FastMoney</code> whose amount is <code>long.MinValue</code>. There was no spec, no annotation and no hint about where to look.</p>
+<h2>Would tests have found it?</h2>
+<table><tr><th>approach</th><th>result</th></tr>
+<tr><td>NodaMoney's own suite (139 test files, xUnit, no property tests)</td><td class="miss">missed: no test negates a <code>FastMoney</code> at all; unary-operator specs cover only <code>Money</code></td></tr>
+<tr><td>A typical unit test: <code>-(10 EUR) == -10 EUR</code></td><td class="miss">passes, and kills Stryker's <code>-x → x</code> mutant, so mutation testing reports the code as tested while the bug remains</td></tr>
+<tr><td>FsCheck, property "negation flips the sign", over raw ticks</td><td class="miss">missed in 10/10 runs (100 and 10,000 iterations)</td></tr>
+<tr><td>FsCheck, same property over decimal amounts</td><td class="miss">missed in 10/10 runs</td></tr>
+<tr><td>CsCheck, same property over decimal amounts</td><td class="miss">missed in 10/10 runs</td></tr>
+<tr><td>CsCheck, same property over raw ticks (<code>Gen.Long</code>)</td><td class="hit">found: 1/5 runs at 100 iterations, 5/5 at 10,000. <code>Gen.Long</code> draws <code>long.MinValue</code> about 0.7% of the time.</td></tr>
+<tr><td>LeanVerify, zero annotations</td><td class="hit">found: the only alarm, deterministic, every build</td></tr></table>
+<p class="muted">Measurement code: <code>corpus/nodamoney/PbtMeasurement.cs</code>, run against NodaMoney compiled from source.</p>
+<h2>Honest caveats</h2>
+<ul><li>It's an edge value, the most negative <code>FastMoney</code>, so the impact is low. But it is a silent sign error in money code, and inconsistent
+with the type's own overflow policy.</li>
+<li>A property test written <i>at the right level</i> (raw ticks) with an edge-biased generator finds it. LeanVerify's advantage is that no one
+had to think of that property or that generator.</li>
+<li>Reach is still small (NodaMoney: 10 public methods in the subset). <code>Money</code>'s arithmetic depends on an ambient rounding context
+and polymorphic strategies, which aren't modelled yet.</li></ul>
+</main></body></html>

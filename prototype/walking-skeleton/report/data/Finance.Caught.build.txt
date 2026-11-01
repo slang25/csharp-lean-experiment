@@ -1,0 +1,7 @@
+samples/Finance.Caught/Billing.cs(12,6,12,33): error LV0001: Postcondition 'PartsAddUp' of 'SplitThreeWaysNaive' could not be proven: `grind` failed [Lean: Samples.Billing.SplitThreeWaysNaive.ensures_PartsAddUp]
+samples/Finance.Caught/Billing.cs(28,16,28,35): error LV0006: Could not prove this never throws: decimal '/' may throw (DivideByZeroException). Counterexample (confirmed by running the model): totalSpend = 0m, orders = 0 [Lean: Samples.Billing.AveragePerOrder.safe_s4_divideByZero]
+samples/Finance.Caught/Billing.cs(28,16,28,35): error LV0006: Could not prove this never throws: decimal '/' may throw (OverflowException): `grind` failed [Lean: Samples.Billing.AveragePerOrder.safe_s4_overflow]
+samples/Finance.Caught/Billing.cs(33,6,33,39): error LV0001: Postcondition 'HalfCentRoundsUp' of 'ToCents' could not be proven. Counterexample (confirmed by running the model): amount = 0.005m [Lean: Samples.Billing.ToCents.ensures_HalfCentRoundsUp]
+samples/Finance.Caught/Billing.cs(48,16,48,27): error LV0006: Could not prove this never throws: decimal '*' may throw (OverflowException): `grind` failed [Lean: Samples.Billing.AddVat.safe_s6_overflow]
+samples/Finance.Caught/Billing.cs(56,16,56,27): error LV0006: Could not prove this never throws: (int) conversion of a decimal may overflow (OverflowException): `grind` failed [Lean: Samples.Billing.WholePounds.safe_s7_overflow]
+  leanverify: 5 verified method(s), 2/8 obligation(s) proven in 6.8s (Lean project: samples/Finance.Caught/obj/Debug/net10.0/leanverify/lean)

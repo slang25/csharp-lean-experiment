@@ -1,0 +1,9 @@
+name = "decimal"
+defaultTargets = ["LeanVerify", "difftest"]
+
+[[lean_lib]]
+name = "LeanVerify"
+
+[[lean_exe]]
+name = "difftest"
+root = "DiffTest"

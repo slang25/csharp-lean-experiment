@@ -1,0 +1,1525 @@
+✔ [2/7] Built LeanVerify.Decimal (283ms)
+ℹ [3/7] Built LeanVerify.DecimalLemmas (1.6s)
+info: LeanVerify/DecimalLemmas.lean:939:0: 'LeanVerify.Dec.div_ok' depends on axioms: [propext, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:940:0: 'LeanVerify.Dec.add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:941:0: 'LeanVerify.Dec.mul_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanVerify/DecimalLemmas.lean:942:0: 'LeanVerify.Dec.round_units_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/7] Built Prelude (345ms)
+✔ [5/7] Built Defs (196ms)
+✖ [6/7] Building Generated (25s)
+trace: .> LEAN_PATH=/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean /home/stu/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/Generated.lean -o /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.olean -i /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/lib/lean/Generated.ilean -c /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.c --setup /home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Phase2.Caught/obj/Debug/net10.0/leanverify/lean/.lake/build/ir/Generated.setup.json --json
+error: Generated.lean:69:2: `grind` failed
+case grind.1.1.1.1.2
+n : Int32
+h : ¬n = 0
+h_1 :
+  n.toInt.toNat ≤
+    (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+        (n.toInt + -1) % 4294967296).toNat
+h_2 : n.toInt ≤ 0
+h_3 :
+  -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + (n.toInt + -1) % 4294967296 ≤
+    0
+h_4 : -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0
+h_5 : -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left : n.toBitVec.msb = true
+right : 4294967296 ≤ 2 * n.toBitVec.toNat
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬n = 0
+    [prop] n.toInt.toNat ≤
+          (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296).toNat
+    [prop] ↑(-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (n.toInt + -1) % 4294967296).toNat =
+          if
+              -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (n.toInt + -1) % 4294967296 ≤
+                0 then
+            0
+          else
+            -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296
+    [prop] (n.toInt + -1) % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * ((n.toInt + -1) % 4294967296) ≤ 0
+    [prop] -1 * n.toInt + 4294967296 * ((n.toInt + -1) / 4294967296) + (n.toInt + -1) % 4294967296 + 1 = 0
+    [prop] ↑n.toInt.toNat = if n.toInt ≤ 0 then 0 else n.toInt
+    [prop] ¬n.toBitVec.toNat = 0
+    [prop] n.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * n.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] n.toBitVec.toNat ≤ 4294967295
+    [prop] max
+            (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296)
+            0 =
+          if
+              -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (n.toInt + -1) % 4294967296 ≤
+                0 then
+            0
+          else
+            -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296
+    [prop] max n.toBitVec.toInt 0 = if n.toBitVec.toInt ≤ 0 then 0 else n.toBitVec.toInt
+    [prop] n.toBitVec.msb = false → n.toBitVec.toInt = ↑n.toBitVec.toNat
+    [prop] n.toBitVec.toInt + ↑(if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            -1 * (↑n.toBitVec.toNat % 4294967296) =
+          0
+    [prop] ↑n.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * (↑n.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ↑n.toBitVec.toNat + 4294967296 * (↑n.toBitVec.toNat / 4294967296) + ↑n.toBitVec.toNat % 4294967296 = 0
+    [prop] (n.toBitVec.msb = false) = (2 * n.toBitVec.toNat ≤ 4294967295)
+    [prop] n.toBitVec.msb = n.toBitVec.getMsbD 0
+    [prop] (n.toBitVec.getMsbD 0 = true) = (2147483648 ≤ n.toBitVec.toNat)
+    [prop] n.toBitVec.getMsbD 0 = n.toBitVec[31]
+    [prop] n.toInt ≤ 0
+    [prop] -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296 ≤
+          0
+    [prop] -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] n.toBitVec.msb = true
+    [prop] 4294967296 ≤ 2 * n.toBitVec.toNat
+  [eqc] True propositions
+    [prop] n.toInt ≤ 0
+    [prop] n.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] ↑n.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] (n.toInt + -1) % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * n.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296 ≤
+          0
+    [prop] -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 * (↑n.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ((n.toInt + -1) % 4294967296) ≤ 0
+    [prop] n.toInt.toNat ≤
+          (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296).toNat
+    [prop] n.toBitVec.toNat ≤ 4294967295
+    [prop] n.toBitVec.toInt ≤ 0
+    [prop] -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] n.toBitVec.msb = false → n.toBitVec.toInt = ↑n.toBitVec.toNat
+    [prop] (n.toBitVec.msb = false) = (2 * n.toBitVec.toNat ≤ 4294967295)
+    [prop] (n.toBitVec.getMsbD 0 = true) = (2147483648 ≤ n.toBitVec.toNat)
+    [prop] n.toBitVec.getMsbD 0 = true
+    [prop] 2147483648 ≤ n.toBitVec.toNat
+    [prop] 4294967296 ≤ 2 * n.toBitVec.toNat
+    [prop] 31 < 32
+  [eqc] False propositions
+    [prop] n = 0
+    [prop] n.toBitVec.toNat = 0
+    [prop] n.toBitVec.msb = false
+    [prop] 2 * n.toBitVec.toNat ≤ 4294967295
+  [eqc] Equivalence classes
+    [eqc] {true, n.toBitVec.msb, n.toBitVec.getMsbD 0, n.toBitVec[31]}
+    [eqc] {n.toInt, n.toBitVec.toInt}
+    [eqc] {0,
+        max n.toBitVec.toInt 0,
+        max
+          (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296)
+          0,
+        -1 * n.toInt + 4294967296 * ((n.toInt + -1) / 4294967296) + (n.toInt + -1) % 4294967296 + 1,
+        n.toBitVec.toInt + ↑(if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑n.toBitVec.toNat % 4294967296)}
+      [eqc] {↑n.toInt.toNat,
+          ↑(-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (n.toInt + -1) % 4294967296).toNat,
+          ↑0,
+          if n.toInt ≤ 0 then 0 else n.toInt,
+          if
+              -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (n.toInt + -1) % 4294967296 ≤
+                0 then
+            0
+          else
+            -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (n.toInt + -1) % 4294967296,
+          -1 * ↑n.toBitVec.toNat + 4294967296 * (↑n.toBitVec.toNat / 4294967296) + ↑n.toBitVec.toNat % 4294967296,
+          if n.toBitVec.toInt ≤ 0 then 0 else n.toBitVec.toInt}
+    [eqc] {-1 * n.toInt, -1 * n.toBitVec.toInt}
+    [eqc] others
+      [eqc] {↑4294967296,
+          ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
+      [eqc] {4294967296,
+          if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+  [cases] Case analyses
+    [cases] [1/2]: if n.toInt ≤ 0 then 0 else n.toInt
+      [cases] source: Initial goal
+    [cases] [1/2]: if
+            -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (n.toInt + -1) % 4294967296 ≤
+              0 then
+          0
+        else
+          -1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296
+      [cases] source: Initial goal
+    [cases] [1/2]: if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: Initial goal
+    [cases] [1/2]: if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
+    [cases] [2/2]: (n.toBitVec.msb = false) = (2 * n.toBitVec.toNat ≤ 4294967295)
+      [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
+  [ematch] E-matching patterns
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] Rat.max_def: [@max `[Rat] `[Rat.instMax] #1 #0]
+    [thm] Int.max_def: [@max `[Int] `[Int.instMax] #1 #0]
+    [thm] Nat.max_def: [@max `[Nat] `[Nat.instMax] #1 #0]
+    [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
+    [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
+    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
+    [thm] BitVec.msb_eq_false_iff_two_mul_lt: [@BitVec.msb #1 #0, @BitVec.toNat #1 #0]
+    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.msb #1 #0]
+    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.getMsbD #1 #0 `[0]]
+    [thm] BitVec.getMsbD_last: [@BitVec.getMsbD #1 #0 `[0]]
+    [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
+    [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
+    [thm] BitVec.getElem_zero: [@getElem (BitVec #1) `[Nat] `[Bool] _ _ (@OfNat.ofNat (BitVec _) `[0] _) #2 _]
+    [thm] BitVec.getElem_one: [@getElem (BitVec #1) `[Nat] `[Bool] _ _ (@OfNat.ofNat (BitVec _) `[1] _) #2 _]
+    [thm] BitVec.getMsbD_zero: [@BitVec.getMsbD #1 (@OfNat.ofNat (BitVec _) `[0] _) #0]
+    [thm] BitVec.toNat_zero: [@BitVec.toNat #0 (@OfNat.ofNat (BitVec _) `[0] _)]
+    [thm] BitVec.toNat_one: [@BitVec.toNat #1 (@OfNat.ofNat (BitVec _) `[1] _)]
+    [thm] BitVec.toInt_zero: [@BitVec.toInt #0 (@OfNat.ofNat (BitVec _) `[0] _)]
+    [thm] BitVec.toInt_one: [@BitVec.toInt #1 (@OfNat.ofNat (BitVec _) `[1] _)]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 2147483649
+    [assign] n.toInt.toNat := 0
+    [assign] (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296).toNat := 0
+    [assign] n.toBitVec := 2147483649
+    [assign] n.toInt := -2147483647
+    [assign] max n.toBitVec.toInt 0 := 0
+    [assign] max
+          (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (n.toInt + -1) % 4294967296)
+          0 := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] n.toInt + -1 * ((n.toInt + -1) % 4294967296) + -4294967296 * ((n.toInt + -1) / 4294967296) + -1 = 0
+      [_] (n.toInt + -1) % 4294967296 + 4294967296 * ((n.toInt + -1) / 4294967296) + -1 * n.toBitVec.toInt + 1 = 0
+      [_] ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
+      [_] ↑n.toInt.toNat = 0
+      [_] ↑(-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (n.toInt + -1) % 4294967296).toNat =
+            0
+      [_] n.toBitVec.toInt + -1 * (↑n.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] ↑n.toBitVec.toNat + -1 * (↑n.toBitVec.toNat % 4294967296) + -4294967296 * (↑n.toBitVec.toNat / 4294967296) = 0
+      [_] ↑(if -1 * (↑n.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) + -4294967296 = 0
+  [assoc] Operator `max`
+    [basis] Basis
+      [_] max 0
+              (-1 * ↑(if -1 * ((n.toInt + -1) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (n.toInt + -1) % 4294967296) =
+            0
+      [_] max n.toBitVec.toInt 0 = 0
+    [properties] Properties
+      [_] commutative
+      [_] idempotent
+[grind] Diagnostics
+  [ematch] E-matching Diagnostics
+    [thm] Theorem Instance Count
+      [thm] Int.max_def ↦ 2
+      [thm] BitVec.getMsbD_eq_getElem ↦ 1
+      [thm] BitVec.getMsbD_last ↦ 1
+      [thm] BitVec.getMsbD_of_ge ↦ 1
+      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 1
+      [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
+      [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
+      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
+error: Generated.lean:99:2: `grind` failed
+case grind
+a b : Int32
+h : a = Int32.minValue ∧ b = -1
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] a = -2147483648 ∧ b = -1
+    [prop] b.toBitVec.toNat = 4294967295
+    [prop] a.toBitVec.toNat = 2147483648
+    [prop] b.toBitVec.toNat ≤ 4294967295
+    [prop] a.toBitVec.toNat ≤ 4294967295
+  [eqc] True propositions
+    [prop] a = -2147483648 ∧ b = -1
+    [prop] a = -2147483648
+    [prop] b = -1
+    [prop] a.toBitVec.toNat ≤ 4294967295
+    [prop] b.toBitVec.toNat ≤ 4294967295
+  [eqc] Equivalence classes
+    [eqc] {a, -2147483648}
+    [eqc] {b, -1}
+    [eqc] {a.toBitVec.toNat, 2147483648}
+    [eqc] {b.toBitVec.toNat, 4294967295}
+    [eqc] others
+      [eqc] {↑a.toBitVec.toNat, ↑2147483648}
+      [eqc] {↑b.toBitVec.toNat, ↑4294967295}
+  [ematch] E-matching patterns
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a.toBitVec := 2147483648
+    [assign] b.toBitVec := 4294967295
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] ↑b.toBitVec.toNat + -4294967295 = 0
+      [_] ↑a.toBitVec.toNat + -2147483648 = 0
+error: Generated.lean:104:2: `grind` failed
+case grind
+x : Int32
+h : Int32.toInt 0 ≤ x.toInt
+h_1 : x.toInt ≤ Int32.toInt 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * x.toInt ≤ 0
+    [prop] x.toInt ≤ 0
+    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+  [eqc] True propositions
+    [prop] x.toInt ≤ 0
+    [prop] x.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * x.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * x.toInt ≤ 0
+  [eqc] Equivalence classes
+    [eqc] {x.toInt, x.toBitVec.toInt, 0}
+    [eqc] {-1 * x.toInt, -1 * x.toBitVec.toInt}
+  [ematch] E-matching patterns
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] x.toBitVec := 0
+    [assign] x.toInt := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] x.toInt + -1 * x.toBitVec.toInt = 0
+error: Generated.lean:109:2: `grind` failed
+case grind.1
+a b : Int32
+h : a.toBitVec.saddOverflow b.toBitVec = true
+hpre : Int32.toInt 0 ≤ a.toInt ∧ Int32.toInt 0 ≤ b.toInt
+h_1 : -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] a.toBitVec.saddOverflow b.toBitVec = true
+    [prop] -1 * a.toInt ≤ 0 ∧ -1 * b.toInt ≤ 0
+    [prop] a.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * a.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] b.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * b.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] (a.toBitVec.saddOverflow b.toBitVec = true) =
+          (-1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0 ∨
+            a.toBitVec.toInt + b.toBitVec.toInt + 2147483649 ≤ 0)
+    [prop] -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0
+  [eqc] True propositions
+    [prop] -1 * a.toInt ≤ 0 ∧ -1 * b.toInt ≤ 0
+    [prop] a.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] b.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * a.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * b.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * a.toInt ≤ 0
+    [prop] -1 * b.toInt ≤ 0
+    [prop] -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0 ∨
+          a.toBitVec.toInt + b.toBitVec.toInt + 2147483649 ≤ 0
+    [prop] (a.toBitVec.saddOverflow b.toBitVec = true) =
+          (-1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0 ∨
+            a.toBitVec.toInt + b.toBitVec.toInt + 2147483649 ≤ 0)
+    [prop] a.toBitVec.saddOverflow b.toBitVec = true
+    [prop] -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0
+  [eqc] False propositions
+    [prop] a.toBitVec.toInt + b.toBitVec.toInt + 2147483649 ≤ 0
+  [eqc] Equivalence classes
+    [eqc] {true, a.toBitVec.saddOverflow b.toBitVec}
+    [eqc] {a.toInt, a.toBitVec.toInt}
+    [eqc] {b.toInt, b.toBitVec.toInt}
+    [eqc] {-1 * a.toInt, -1 * a.toBitVec.toInt}
+    [eqc] {-1 * b.toInt, -1 * b.toBitVec.toInt}
+  [cases] Case analyses
+    [cases] [1/2]: -1 * a.toBitVec.toInt + -1 * b.toBitVec.toInt + 2147483648 ≤ 0 ∨
+          a.toBitVec.toInt + b.toBitVec.toInt + 2147483649 ≤ 0
+      [cases] source: E-matching `BitVec.saddOverflow.eq_1`
+  [ematch] E-matching patterns
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a := 2147483647
+    [assign] b := 1
+    [assign] a.toBitVec := 2147483647
+    [assign] b.toBitVec := 1
+    [assign] a.toInt := 2147483647
+    [assign] b.toInt := 1
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] a.toInt + -1 * a.toBitVec.toInt = 0
+      [_] b.toInt + -1 * b.toBitVec.toInt = 0
+[grind] Diagnostics
+  [ematch] E-matching Diagnostics
+    [thm] Theorem Instance Count
+      [thm] BitVec.saddOverflow.eq_1 ↦ 1
+error: Generated.lean:118:2: `grind` failed
+case grind.1
+a b : Int32
+h : Int32.toInt 0 ≤ a.toInt → b.toInt < a.toInt
+h_1 : -1 * a.toInt ≤ 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * a.toInt ≤ 0 → -1 * a.toInt + b.toInt + 1 ≤ 0
+    [prop] a.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * a.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] b.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * b.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * a.toInt ≤ 0
+  [eqc] True propositions
+    [prop] a.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] b.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * a.toInt + b.toInt + 1 ≤ 0
+    [prop] -1 * a.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * b.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * a.toInt ≤ 0
+    [prop] -1 * a.toInt ≤ 0 → -1 * a.toInt + b.toInt + 1 ≤ 0
+  [eqc] Equivalence classes
+    [eqc] {a.toInt, a.toBitVec.toInt}
+    [eqc] {b.toInt, b.toBitVec.toInt}
+    [eqc] {-1 * a.toInt, -1 * a.toBitVec.toInt}
+  [cases] Case analyses
+    [cases] [1/2]: -1 * a.toInt ≤ 0
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a.toBitVec := 0
+    [assign] b.toBitVec := -2147483648
+    [assign] a.toInt := 0
+    [assign] b.toInt := -2147483648
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] a.toInt + -1 * a.toBitVec.toInt = 0
+      [_] b.toInt + -1 * b.toBitVec.toInt = 0
+error: Generated.lean:134:2: `grind` failed
+case grind.1.1.2.1.1.1.2.1
+lo hi : Int32
+hpre : Int32.toInt 0 ≤ lo.toInt ∧ lo.toInt ≤ hi.toInt
+h_1 : -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0
+h_3 :
+  2 ∣
+    -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+      (lo.toInt + hi.toInt) % 4294967296
+h_4 :
+  -1 *
+        (((if
+                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                    0 ∨
+                  2 ∣
+                    -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296 then
+              0
+            else 1) +
+            (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) /
+              2) %
+          4294967296) +
+      2147483648 ≤
+    0
+h_5 :
+  -1 * lo.toInt +
+          -1 *
+            ↑(if
+                  -1 *
+                        (((if
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                        else 0) +
+                                      -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                    0 ∨
+                                  2 ∣
+                                    -1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296 then
+                              0
+                            else 1) +
+                            (-1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296) /
+                              2) %
+                          4294967296) +
+                      2147483648 ≤
+                    0 then
+                4294967296
+              else 0) +
+        ((if
+                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                    0 ∨
+                  2 ∣
+                    -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296 then
+              0
+            else 1) +
+            (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) /
+              2) %
+          4294967296 +
+      1 ≤
+    0
+h_6 : lo = hi
+h_7 : ¬-1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+left : hi.toBitVec.msb = false
+right : 2 * hi.toBitVec.toNat ≤ 4294967295
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * lo.toInt ≤ 0 ∧ lo.toInt + -1 * hi.toInt ≤ 0
+    [prop] -1 * lo.toInt +
+                  -1 *
+                    ↑(if
+                          -1 *
+                                (((if
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                                else 0) +
+                                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                            0 ∨
+                                          2 ∣
+                                            -1 *
+                                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                    4294967296
+                                                  else 0) +
+                                              (lo.toInt + hi.toInt) % 4294967296 then
+                                      0
+                                    else 1) +
+                                    (-1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296) /
+                                      2) %
+                                  4294967296) +
+                              2147483648 ≤
+                            0 then
+                        4294967296
+                      else 0) +
+                ((if
+                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                            0 ∨
+                          2 ∣
+                            -1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296 then
+                      0
+                    else 1) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) %
+                  4294967296 +
+              1 ≤
+            0 ∨
+          hi.toInt +
+                  ↑(if
+                        -1 *
+                              (((if
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                              else 0) +
+                                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                          0 ∨
+                                        2 ∣
+                                          -1 *
+                                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                  4294967296
+                                                else 0) +
+                                            (lo.toInt + hi.toInt) % 4294967296 then
+                                    0
+                                  else 1) +
+                                  (-1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296) /
+                                    2) %
+                                4294967296) +
+                            2147483648 ≤
+                          0 then
+                      4294967296
+                    else 0) +
+                -1 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) %
+                    4294967296) +
+              1 ≤
+            0
+    [prop] ((if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+                (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) %
+              4294967296 +
+            -4294967295 ≤
+          0
+    [prop] -1 *
+            (((if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+                (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) %
+              4294967296) ≤
+          0
+    [prop] (-1 *
+                  if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                4294967296 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) /
+                    4294967296) +
+              -1 *
+                ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) +
+            ((if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+                (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) %
+              4294967296 =
+          0
+    [prop] (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) %
+              2 +
+            -1 ≤
+          0
+    [prop] -1 *
+            ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) %
+              2) ≤
+          0
+    [prop] ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                2 *
+                  ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) +
+              -1 * ((lo.toInt + hi.toInt) % 4294967296) +
+            (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) %
+              2 =
+          0
+    [prop] (lo.toInt + hi.toInt) % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤ 0
+    [prop] -1 * lo.toInt + -1 * hi.toInt + 4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+            (lo.toInt + hi.toInt) % 4294967296 =
+          0
+    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0
+    [prop] ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+            0 ∨
+          2 ∣
+            -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (lo.toInt + hi.toInt) % 4294967296
+    [prop] 2 ∣
+          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (lo.toInt + hi.toInt) % 4294967296
+    [prop] -1 *
+              (((if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                  (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) %
+                4294967296) +
+            2147483648 ≤
+          0
+    [prop] -1 * lo.toInt +
+                -1 *
+                  ↑(if
+                        -1 *
+                              (((if
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                              else 0) +
+                                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                          0 ∨
+                                        2 ∣
+                                          -1 *
+                                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                  4294967296
+                                                else 0) +
+                                            (lo.toInt + hi.toInt) % 4294967296 then
+                                    0
+                                  else 1) +
+                                  (-1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296) /
+                                    2) %
+                                4294967296) +
+                            2147483648 ≤
+                          0 then
+                      4294967296
+                    else 0) +
+              ((if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                  (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) %
+                4294967296 +
+            1 ≤
+          0
+    [prop] lo = hi
+    [prop] lo.toBitVec.toNat = hi.toBitVec.toNat
+    [prop] lo.toBitVec.toNat = hi.toBitVec.toNat
+    [prop] lo.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            -1 * (↑hi.toBitVec.toNat % 4294967296) =
+          0
+    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296 =
+          0
+    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+    [prop] hi.toBitVec.msb = hi.toBitVec.getMsbD 0
+    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
+    [prop] hi.toBitVec.getMsbD 0 = hi.toBitVec[31]
+    [prop] ¬-1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] hi.toBitVec.msb = false
+    [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
+  [eqc] True propositions
+    [prop] -1 * lo.toInt ≤ 0 ∧ lo.toInt + -1 * hi.toInt ≤ 0
+    [prop] ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+            0 ∨
+          2 ∣
+            -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (lo.toInt + hi.toInt) % 4294967296
+    [prop] -1 * lo.toInt +
+                  -1 *
+                    ↑(if
+                          -1 *
+                                (((if
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                                else 0) +
+                                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                            0 ∨
+                                          2 ∣
+                                            -1 *
+                                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                    4294967296
+                                                  else 0) +
+                                              (lo.toInt + hi.toInt) % 4294967296 then
+                                      0
+                                    else 1) +
+                                    (-1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296) /
+                                      2) %
+                                  4294967296) +
+                              2147483648 ≤
+                            0 then
+                        4294967296
+                      else 0) +
+                ((if
+                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                            0 ∨
+                          2 ∣
+                            -1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296 then
+                      0
+                    else 1) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) %
+                  4294967296 +
+              1 ≤
+            0 ∨
+          hi.toInt +
+                  ↑(if
+                        -1 *
+                              (((if
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                              else 0) +
+                                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                          0 ∨
+                                        2 ∣
+                                          -1 *
+                                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                  4294967296
+                                                else 0) +
+                                            (lo.toInt + hi.toInt) % 4294967296 then
+                                    0
+                                  else 1) +
+                                  (-1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296) /
+                                    2) %
+                                4294967296) +
+                            2147483648 ≤
+                          0 then
+                      4294967296
+                    else 0) +
+                -1 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) %
+                    4294967296) +
+              1 ≤
+            0
+    [prop] lo = hi
+    [prop] 2 ∣
+          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+            (lo.toInt + hi.toInt) % 4294967296
+    [prop] lo.toInt + -1 * hi.toInt ≤ 0
+    [prop] lo.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] hi.toBitVec.toInt + -2147483647 ≤ 0
+    [prop] -1 * lo.toInt +
+                -1 *
+                  ↑(if
+                        -1 *
+                              (((if
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                              else 0) +
+                                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                          0 ∨
+                                        2 ∣
+                                          -1 *
+                                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                  4294967296
+                                                else 0) +
+                                            (lo.toInt + hi.toInt) % 4294967296 then
+                                    0
+                                  else 1) +
+                                  (-1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296) /
+                                    2) %
+                                4294967296) +
+                            2147483648 ≤
+                          0 then
+                      4294967296
+                    else 0) +
+              ((if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                  (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) %
+                4294967296 +
+            1 ≤
+          0
+    [prop] ↑hi.toBitVec.toNat % 4294967296 + -4294967295 ≤ 0
+    [prop] (lo.toInt + hi.toInt) % 4294967296 + -4294967295 ≤ 0
+    [prop] ((if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+                (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) %
+              4294967296 +
+            -4294967295 ≤
+          0
+    [prop] (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) %
+              2 +
+            -1 ≤
+          0
+    [prop] -1 * lo.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * hi.toBitVec.toInt + -2147483648 ≤ 0
+    [prop] -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0
+    [prop] -1 *
+              (((if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                  (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) %
+                4294967296) +
+            2147483648 ≤
+          0
+    [prop] -1 * lo.toInt ≤ 0
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) ≤ 0
+    [prop] -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤ 0
+    [prop] -1 *
+            (((if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+                (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) %
+              4294967296) ≤
+          0
+    [prop] -1 *
+            ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                (lo.toInt + hi.toInt) % 4294967296) %
+              2) ≤
+          0
+    [prop] lo.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.toNat ≤ 4294967295
+    [prop] hi.toBitVec.msb = false
+    [prop] hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] hi.toBitVec.msb = false → hi.toBitVec.toInt = ↑hi.toBitVec.toNat
+    [prop] (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+    [prop] 2 * hi.toBitVec.toNat ≤ 4294967295
+    [prop] (hi.toBitVec.getMsbD 0 = true) = (2147483648 ≤ hi.toBitVec.toNat)
+    [prop] 31 < 32
+  [eqc] False propositions
+    [prop] -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0
+    [prop] hi.toBitVec.getMsbD 0 = true
+    [prop] 2147483648 ≤ hi.toBitVec.toNat
+  [eqc] Equivalence classes
+    [eqc] {lo, hi}
+    [eqc] {false, hi.toBitVec.msb, hi.toBitVec.getMsbD 0, hi.toBitVec[31]}
+    [eqc] {lo.toBitVec, hi.toBitVec}
+    [eqc] {lo.toInt, hi.toInt, lo.toBitVec.toInt, hi.toBitVec.toInt}
+      [eqc] {↑lo.toBitVec.toNat, ↑hi.toBitVec.toNat, ↑hi.toBitVec.toNat % 4294967296}
+    [eqc] {lo.toBitVec.toNat, hi.toBitVec.toNat}
+    [eqc] {0,
+        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              2 *
+                ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) /
+                  2) +
+            -1 * ((lo.toInt + hi.toInt) % 4294967296) +
+          (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (lo.toInt + hi.toInt) % 4294967296) %
+            2,
+        -1 * lo.toInt + -1 * hi.toInt + 4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+          (lo.toInt + hi.toInt) % 4294967296,
+        (-1 *
+                if
+                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                        0 ∨
+                      2 ∣
+                        -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296 then
+                  0
+                else 1) +
+              4294967296 *
+                (((if
+                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                            0 ∨
+                          2 ∣
+                            -1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296 then
+                      0
+                    else 1) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) /
+                  4294967296) +
+            -1 *
+              ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (lo.toInt + hi.toInt) % 4294967296) /
+                2) +
+          ((if
+                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                      0 ∨
+                    2 ∣
+                      -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296 then
+                0
+              else 1) +
+              (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (lo.toInt + hi.toInt) % 4294967296) /
+                2) %
+            4294967296,
+        hi.toBitVec.toInt + ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+          -1 * (↑hi.toBitVec.toNat % 4294967296)}
+      [eqc] {↑0,
+          if
+              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                  0 ∨
+                2 ∣
+                  -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296 then
+            0
+          else 1,
+          -1 * ↑hi.toBitVec.toNat + 4294967296 * (↑hi.toBitVec.toNat / 4294967296) + ↑hi.toBitVec.toNat % 4294967296,
+          ↑hi.toBitVec.toNat / 4294967296,
+          ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0)}
+    [eqc] {lo.toBitVec.toInt + -2147483647, hi.toBitVec.toInt + -2147483647}
+    [eqc] {-1 * lo.toBitVec.toInt + -2147483648, -1 * hi.toBitVec.toInt + -2147483648}
+    [eqc] {-1 * lo.toInt, -1 * hi.toInt, -1 * lo.toBitVec.toInt, -1 * hi.toBitVec.toInt}
+      [eqc] {-1 * ↑hi.toBitVec.toNat, -1 * (↑hi.toBitVec.toNat % 4294967296)}
+    [eqc] others
+      [eqc] {↑4294967296,
+          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          ↑(if
+                -1 *
+                      (((if
+                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                    -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                  0 ∨
+                                2 ∣
+                                  -1 *
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                        else 0) +
+                                    (lo.toInt + hi.toInt) % 4294967296 then
+                            0
+                          else 1) +
+                          (-1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296) /
+                            2) %
+                        4294967296) +
+                    2147483648 ≤
+                  0 then
+              4294967296
+            else 0)}
+      [eqc] {0, if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0}
+      [eqc] {4294967296,
+          if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0,
+          if
+              -1 *
+                    (((if
+                            ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                  -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                0 ∨
+                              2 ∣
+                                -1 *
+                                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                      else 0) +
+                                  (lo.toInt + hi.toInt) % 4294967296 then
+                          0
+                        else 1) +
+                        (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296) /
+                          2) %
+                      4294967296) +
+                  2147483648 ≤
+                0 then
+            4294967296
+          else 0}
+      [eqc] {-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0),
+          -1 *
+            ↑(if
+                  -1 *
+                        (((if
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                        else 0) +
+                                      -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                    0 ∨
+                                  2 ∣
+                                    -1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296 then
+                              0
+                            else 1) +
+                            (-1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296) /
+                              2) %
+                          4294967296) +
+                      2147483648 ≤
+                    0 then
+                4294967296
+              else 0)}
+  [cases] Case analyses
+    [cases] [1/2]: if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: Initial goal
+    [cases] [1/2]: if
+            ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                0 ∨
+              2 ∣
+                -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  (lo.toInt + hi.toInt) % 4294967296 then
+          0
+        else 1
+      [cases] source: Initial goal
+    [cases] [2/2]: ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+            0 ∨
+          2 ∣
+            -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+              (lo.toInt + hi.toInt) % 4294967296
+      [cases] source: Initial goal
+    [cases] [1/2]: if
+            -1 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) %
+                    4294967296) +
+                2147483648 ≤
+              0 then
+          4294967296
+        else 0
+      [cases] source: Initial goal
+    [cases] [1/2]: -1 * lo.toInt +
+                  -1 *
+                    ↑(if
+                          -1 *
+                                (((if
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                                else 0) +
+                                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                            0 ∨
+                                          2 ∣
+                                            -1 *
+                                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                    4294967296
+                                                  else 0) +
+                                              (lo.toInt + hi.toInt) % 4294967296 then
+                                      0
+                                    else 1) +
+                                    (-1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296) /
+                                      2) %
+                                  4294967296) +
+                              2147483648 ≤
+                            0 then
+                        4294967296
+                      else 0) +
+                ((if
+                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                            0 ∨
+                          2 ∣
+                            -1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296 then
+                      0
+                    else 1) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) %
+                  4294967296 +
+              1 ≤
+            0 ∨
+          hi.toInt +
+                  ↑(if
+                        -1 *
+                              (((if
+                                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                              else 0) +
+                                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                          0 ∨
+                                        2 ∣
+                                          -1 *
+                                              ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                                  4294967296
+                                                else 0) +
+                                            (lo.toInt + hi.toInt) % 4294967296 then
+                                    0
+                                  else 1) +
+                                  (-1 *
+                                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                      (lo.toInt + hi.toInt) % 4294967296) /
+                                    2) %
+                                4294967296) +
+                            2147483648 ≤
+                          0 then
+                      4294967296
+                    else 0) +
+                -1 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) %
+                    4294967296) +
+              1 ≤
+            0
+      [cases] source: Initial goal
+    [cases] [1/2]: lo = hi
+      [cases] source: Model-based theory combination at argument #0 of
+            hi.toBitVec
+          and
+            lo.toBitVec
+    [cases] [2/2]: if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0
+      [cases] source: E-matching `BitVec.toInt_eq_toNat_bmod`
+    [cases] [1/2]: (hi.toBitVec.msb = false) = (2 * hi.toBitVec.toNat ≤ 4294967295)
+      [cases] source: E-matching `BitVec.msb_eq_false_iff_two_mul_lt`
+  [ematch] E-matching patterns
+    [thm] BitVec.toInt_zero_length: [@BitVec.toInt `[0] #0]
+    [thm] BitVec.saddOverflow.eq_1: [@BitVec.saddOverflow #2 #1 #0]
+    [thm] BitVec.ssubOverflow.eq_1: [@BitVec.ssubOverflow #2 #1 #0]
+    [thm] BitVec.smulOverflow.eq_1: [@BitVec.smulOverflow #2 #1 #0]
+    [thm] Nat.dvd_mul_right_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,
+         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #2 #0]
+    [thm] Nat.dvd_mul_left_of_dvd: [@Dvd.dvd `[Nat] `[Nat.instDvd] #3 #2,
+         @HMul.hMul `[Nat] `[Nat] `[Nat] `[instHMul] #0 #2]
+    [thm] BitVec.toInt_eq_toNat_of_msb: [@BitVec.toInt #2 #1, @BitVec.toNat #2 #1]
+    [thm] BitVec.toInt_eq_toNat_bmod: [@BitVec.toInt #1 #0, @BitVec.toNat #1 #0]
+    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]
+    [thm] BitVec.msb_eq_false_iff_two_mul_lt: [@BitVec.msb #1 #0, @BitVec.toNat #1 #0]
+    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.msb #1 #0]
+    [thm] BitVec.msb_eq_getMsbD_zero: [@BitVec.getMsbD #1 #0 `[0]]
+    [thm] BitVec.getMsbD_last: [@BitVec.getMsbD #1 #0 `[0]]
+    [thm] BitVec.getMsbD_eq_getElem: [@BitVec.getMsbD #3 #2 #1]
+    [thm] BitVec.getMsbD_of_ge: [@BitVec.getMsbD #3 #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] lo := 1073741824
+    [assign] hi := 1073741824
+    [assign] lo.toBitVec := 1073741824
+    [assign] hi.toBitVec := 1073741824
+    [assign] lo.toInt := 1073741824
+    [assign] hi.toInt := 1073741824
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] lo.toInt + hi.toInt +
+                    -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                  -2 *
+                    ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) +
+                -1 *
+                  ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) %
+                    2) +
+              -4294967296 * ((lo.toInt + hi.toInt) / 4294967296) =
+            0
+      [_] hi.toInt + -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    -2 *
+                      ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) +
+                  -1 *
+                    ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) %
+                      2) +
+                -4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+              lo.toBitVec.toInt =
+            0
+      [_] (lo.toInt + hi.toInt) % 4294967296 +
+                  -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                -2 *
+                  ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2) +
+              -1 *
+                ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                    (lo.toInt + hi.toInt) % 4294967296) %
+                  2) =
+            0
+      [_] ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      2 *
+                        ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296) /
+                          2) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) %
+                      2 +
+                  4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+                -1 * lo.toBitVec.toInt +
+              -1 * hi.toBitVec.toInt =
+            0
+      [_] (if
+                      ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                          0 ∨
+                        2 ∣
+                          -1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296 then
+                    0
+                  else 1) +
+                  (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                      (lo.toInt + hi.toInt) % 4294967296) /
+                    2 +
+                -1 *
+                  (((if
+                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                                -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                              0 ∨
+                            2 ∣
+                              -1 *
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                    else 0) +
+                                (lo.toInt + hi.toInt) % 4294967296 then
+                        0
+                      else 1) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) /
+                        2) %
+                    4294967296) +
+              -4294967296 *
+                (((if
+                        ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                              -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                            0 ∨
+                          2 ∣
+                            -1 *
+                                ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                  else 0) +
+                              (lo.toInt + hi.toInt) % 4294967296 then
+                      0
+                    else 1) +
+                    (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                        (lo.toInt + hi.toInt) % 4294967296) /
+                      2) /
+                  4294967296) =
+            0
+      [_] 2 *
+                        ((-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                            (lo.toInt + hi.toInt) % 4294967296) /
+                          2) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) %
+                        2 +
+                    4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+                  -1 * lo.toBitVec.toInt +
+                -1 * hi.toBitVec.toInt +
+              4294967296 =
+            0
+      [_] 2 *
+                          (((if
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                        -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                      0 ∨
+                                    2 ∣
+                                      -1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296 then
+                                0
+                              else 1) +
+                              (-1 *
+                                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                      else 0) +
+                                  (lo.toInt + hi.toInt) % 4294967296) /
+                                2) %
+                            4294967296) +
+                        8589934592 *
+                          (((if
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                        -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                      0 ∨
+                                    2 ∣
+                                      -1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296 then
+                                0
+                              else 1) +
+                              (-1 *
+                                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                      else 0) +
+                                  (lo.toInt + hi.toInt) % 4294967296) /
+                                2) /
+                            4294967296) +
+                      (-1 * ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) +
+                          (lo.toInt + hi.toInt) % 4294967296) %
+                        2 +
+                    4294967296 * ((lo.toInt + hi.toInt) / 4294967296) +
+                  -1 * lo.toBitVec.toInt +
+                -1 * hi.toBitVec.toInt +
+              4294967296 =
+            0
+      [_] ↑(if
+                    -1 *
+                          (((if
+                                  ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                          else 0) +
+                                        -1 * ((lo.toInt + hi.toInt) % 4294967296) ≤
+                                      0 ∨
+                                    2 ∣
+                                      -1 *
+                                          ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then
+                                              4294967296
+                                            else 0) +
+                                        (lo.toInt + hi.toInt) % 4294967296 then
+                                0
+                              else 1) +
+                              (-1 *
+                                    ↑(if -1 * ((lo.toInt + hi.toInt) % 4294967296) + 2147483648 ≤ 0 then 4294967296
+                                      else 0) +
+                                  (lo.toInt + hi.toInt) % 4294967296) /
+                                2) %
+                            4294967296) +
+                        2147483648 ≤
+                      0 then
+                  4294967296
+                else 0) +
+              -4294967296 =
+            0
+      [_] lo.toBitVec.toInt + -1 * hi.toBitVec.toInt = 0
+      [_] hi.toBitVec.toInt + -1 * (↑hi.toBitVec.toNat % 4294967296) +
+              ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) =
+            0
+      [_] ↑lo.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat = 0
+      [_] ↑hi.toBitVec.toNat + -1 * (↑hi.toBitVec.toNat % 4294967296) +
+              -4294967296 * (↑hi.toBitVec.toNat / 4294967296) =
+            0
+      [_] ↑(if -1 * (↑hi.toBitVec.toNat % 4294967296) + 2147483648 ≤ 0 then 4294967296 else 0) = 0
+      [_] ↑hi.toBitVec.toNat / 4294967296 = 0
+[grind] Diagnostics
+  [ematch] E-matching Diagnostics
+    [thm] Theorem Instance Count
+      [thm] BitVec.getMsbD_eq_getElem ↦ 1
+      [thm] BitVec.getMsbD_last ↦ 1
+      [thm] BitVec.getMsbD_of_ge ↦ 1
+      [thm] BitVec.msb_eq_false_iff_two_mul_lt ↦ 1
+      [thm] BitVec.msb_eq_getMsbD_zero ↦ 1
+      [thm] BitVec.toInt_eq_toNat_bmod ↦ 1
+      [thm] BitVec.toInt_eq_toNat_of_msb ↦ 1
+error: Generated.lean:138:128: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- Generated
+info: generated: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+error: build failed

@@ -1,0 +1,122 @@
+{
+  "obligations": [
+    {
+      "LeanName": "Samples.MathUtil.ClampPercent.safe_s1_precondition",
+      "kind": "Precondition",
+      "Description": "Precondition of \u0027Clamp\u0027 may not hold at this call",
+      "leanLines": [
+        35,
+        38
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 26,
+        "column": 46
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.Clamp.ensures_InRange",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027InRange\u0027 of \u0027Clamp\u0027",
+      "leanLines": [
+        40,
+        44
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 8,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.Clamp.ensures_IdentityWhenInRange",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IdentityWhenInRange\u0027 of \u0027Clamp\u0027",
+      "leanLines": [
+        46,
+        50
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 9,
+        "column": 6
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.ClampPercent.ensures_IsPercent",
+      "kind": "Ensures",
+      "Description": "Postcondition \u0027IsPercent\u0027 of \u0027ClampPercent\u0027",
+      "leanLines": [
+        52,
+        56
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 25,
+        "column": 6
+      }
+    }
+  ],
+  "defs": [
+    {
+      "LeanName": "Samples.MathUtil.Clamp",
+      "leanLines": [
+        11,
+        21
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 10,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.InRange",
+      "leanLines": [
+        23,
+        24
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 18,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.IdentityWhenInRange",
+      "leanLines": [
+        26,
+        27
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 20,
+        "column": 17
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.ClampPercent",
+      "leanLines": [
+        29,
+        30
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 26,
+        "column": 23
+      }
+    },
+    {
+      "LeanName": "Samples.MathUtil.IsPercent",
+      "leanLines": [
+        32,
+        33
+      ],
+      "csharp": {
+        "file": "/home/stu/.t3/projects/csharp-lean-experiment/prototype/walking-skeleton/samples/Clamp.Passing/MathUtil.cs",
+        "line": 28,
+        "column": 17
+      }
+    }
+  ]
+}

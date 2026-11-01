@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles NodaMoney's own src (as its csproj would: no overflow checking) plus one test file.
+       Avoids building NodaMoney's projects/scripts directly. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NodaSrc Condition="'$(NodaSrc)' == ''">$(HOME)/lv-corpus/NodaMoney/src/NodaMoney</NodaSrc>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS1591;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS0618;CS1574;CS1584;CS1658;CS1580;CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit"/>
+    <Using Include="FluentAssertions"/>
+    <Compile Include="$(NodaSrc)/**/*.cs" />
+    <Compile Include="FastMoneyUnaryOperatorsSpec/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="true" />
+    <PackageReference Include="FluentAssertions" Version="8.8.0" />
+  </ItemGroup>
+</Project>

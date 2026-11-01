@@ -1,0 +1,47 @@
+  Restored /home/stu/.cache/lvx/fixedmath-triage/FixedMath.Triage.csproj (in 128 ms).
+  FixedMath.Triage -> /home/stu/.cache/lvx/fixedmath-triage/bin/Debug/net10.0/FixedMath.Triage.dll
+Test run for /home/stu/.cache/lvx/fixedmath-triage/bin/Debug/net10.0/FixedMath.Triage.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/stu/.cache/lvx/fixedmath-triage/bin/Debug/net10.0/FixedMath.Triage.dll
+  Passed FixMath.NET.AlarmTriage.FastAdd_Wraps_AsDocumented [9 ms]
+  Passed FixMath.NET.AlarmTriage.FromDecimal_MostNegativeRepresentable_Works [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Division_ByZero_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FastMod_MinByMinusTiny_ThrowsAsItsSummarySays [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FromDouble_OutOfRange_Saturates_OnNet10 [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Modulus_MinByMinusTiny_ReturnsZero [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FromDecimal_TooLarge_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FromLong_Wraps_PinnedByTheProjectsOwnTest [1 ms]
+  Passed FixMath.NET.AlarmTriage.FromDecimal_MinValue_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FastAbs_MinValue_IsMinValue_DocumentedUndefined [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Add_Saturates [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Round_MaxValue_Saturates [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.ToDecimal_Extremes_NeverThrow [1 ms]
+  Passed FixMath.NET.AlarmTriage.Ceiling_MaxValue_Saturates [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Abs_MinValue_Saturates [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FromDecimal_MaxValue_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Modulus_ByZero_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FastMod_ByZero_Throws [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.FastSub_Wraps_AsDocumented [< 1 ms]
+  Passed FixMath.NET.AlarmTriage.Floor_Negative_KeepsSign [< 1 ms]
+  Passed FixMath.NET.Blackbox.Trig_AroundLutEdges_ThrowReport [3 s]
+  Standard Output Messages:
+ trig inputs: 10320129
+ no exceptions
+
+
+  Passed FixMath.NET.Blackbox.Unreachable_Methods_ThrowReport [1 s]
+  Standard Output Messages:
+ no undocumented exceptions
+
+
+  Passed FixMath.NET.Blackbox.Oracle_AddSubMulDivMod_Report [880 ms]
+  Standard Output Messages:
+ pairs checked: 1399489; add saturated in 47053; FastMul differs from the oracle in 587526 (control: oracle can see overflow)
+ no mismatches
+
+
+
+Test Run Successful.
+Total tests: 23
+     Passed: 23
+ Total time: 6.8942 Seconds
