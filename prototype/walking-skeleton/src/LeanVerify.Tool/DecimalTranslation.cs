@@ -141,6 +141,8 @@ sealed partial class Translator
                 }
                 if (decimals is < 0 or > 28)
                     throw new TranslationException("Math.Round decimals must be in 0..28 (otherwise ArgumentOutOfRangeException)", inv.Syntax.GetLocation());
+                if (mode < 0 || mode >= RoundingModes.Length)
+                    throw new TranslationException($"Math.Round mode {mode} is not a defined MidpointRounding (ArgumentException)", inv.Syntax.GetLocation());
                 return $"(Dec.round {d} {decimals} .{RoundingModes[mode]})";
             }
             case "Truncate": return $"(Dec.truncate {d})";
